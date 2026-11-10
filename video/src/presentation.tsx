@@ -18,7 +18,7 @@ import "./presentation.css";
 const slides = [
   { title: "Model", component: ModelSlide, frames: 180, description: "A model is a black box. The input ‘Say hello’ is split into illustrative tokens. With sampling, the model may produce different outputs, such as ‘Hello!’ or ‘Hi!’" },
   { title: "Context", component: ContextSlide, frames: 210, description: "The context window is the limited information a model can consider at once, measured in tokens. One example input is: ‘I live in Oslo. I enjoy hiking, cooking, and reading. What city do I live in?’ As the input appears, it fills part of the window; the fill level is illustrative. In long inputs, relevant details can be harder to use. At the limit, content may be trimmed or the request rejected." },
-  { title: "Harness", component: HarnessSlide, frames: 270, description: "The harness is software between the user and the model. First, the old message ‘I live in Oslo’ is sent to the model. Later, when the user asks ‘Where do I live?’, the harness resends the old message together with the new one. The model answers ‘Oslo,’ and the harness relays the answer to the user." },
+  { title: "Harness", component: HarnessSlide, frames: 270, description: "The harness is software between the user and the model. First, the user sends ‘I live in Oslo’ and the model replies, ‘Got it.’ Later, when the user asks ‘Where do I live?’, the harness resends the full conversation so far: the old message, the model's first reply, and the new question. The model answers ‘Oslo,’ and the harness relays that reply to the user. Click the slide or Continue to reveal each of the eight message exchanges one at a time." },
   { title: "System Prompt", component: SystemPromptSlide, frames: 240, description: "The harness includes a higher-priority system prompt: ‘You are a weather assistant. Answer weather questions only.’ It sends that instruction with the user's request, ‘What's your favorite movie?’ An example response is, ‘I can help with weather questions.’ The system prompt guides behaviour; it does not guarantee accuracy or compliance." },
   { title: "Instructions", component: InstructionsSlide, frames: 240, description: "The harness combines reusable Markdown instructions in writing-helper.md—use plain language and keep it under three sentences—with the current request, ‘Explain photosynthesis simply,’ and sends both to the model. The user could change the request next time to ‘Explain gravity simply’ while reusing the file. This is one pattern; harnesses may load instructions differently." },
   { title: "RAG", component: RAGSlide, frames: 270, description: "The user asks, ‘How many days can I work remotely?’ In this example, the harness retrieves the relevant SharePoint article ‘Remote work policy’ for each request and adds the excerpt ‘Up to 2 days per week, with manager approval’ to the context before asking the model. The model gives an example response and cites that article. RAG implementations vary." },
@@ -30,10 +30,15 @@ const slides = [
   { title: "Hosted Harness", component: HostedHarnessSlide, frames: 270, description: "An application sends a support-ticket summary request to a remote endpoint for a hosted agent service. Inside the service boundary, the hosted harness coordinates the request, context, and model call. The model returns an example summary to the harness, which sends the reply back to the application. This illustrates one hosted pattern; hosting arrangements, model options, and data handling vary by provider." },
 ];
 
+const harnessStepEndFrames = [39, 72, 102, 132, 162, 192, 222, 252];
+
 const Presentation = () => {
   const [index, setIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [animationStep, setAnimationStep] = useState(0);
+  const [isStepPlaying, setIsStepPlaying] = useState(false);
   const player = useRef<PlayerRef>(null);
+  const targetFrame = useRef<number | null>(null);
   const slide = slides[index];
 
   useEffect(() => {
@@ -57,7 +62,46 @@ const Presentation = () => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [move]);
 
+  useEffect(() => {
+    targetFrame.current = null;
+    setAnimationStep(0);
+    setIsStepPlaying(false);
+  }, [index, reducedMotion]);
+
+  useEffect(() => {
+    if (index !== 2 || reducedMotion || !player.current) return;
+    const currentPlayer = player.current;
+    const onFrameUpdate = ({ detail: { frame } }: { detail: { frame: number } }) => {
+      const target = targetFrame.current;
+      if (target !== null && frame >= target) {
+        targetFrame.current = null;
+        currentPlayer.pause();
+        setIsStepPlaying(false);
+        setAnimationStep((current) => current + 1);
+      }
+    };
+    currentPlayer.addEventListener("frameupdate", onFrameUpdate);
+    return () => currentPlayer.removeEventListener("frameupdate", onFrameUpdate);
+  }, [index, reducedMotion]);
+
+  const playNextStep = useCallback(() => {
+    if (index !== 2 || reducedMotion || isStepPlaying) return;
+    const endFrame = harnessStepEndFrames[animationStep];
+    if (endFrame === undefined || !player.current) return;
+    targetFrame.current = endFrame;
+    setIsStepPlaying(true);
+    player.current.play();
+  }, [animationStep, index, isStepPlaying, reducedMotion]);
+
   const replay = () => {
+    if (index === 2) {
+      targetFrame.current = null;
+      player.current?.pause();
+      player.current?.seekTo(0);
+      setAnimationStep(0);
+      setIsStepPlaying(false);
+      return;
+    }
     player.current?.seekTo(0);
     player.current?.play();
   };
@@ -66,18 +110,21 @@ const Presentation = () => {
     <main className="presentation">
       <header className="topbar"><span>AI AGENTS <span className="topbar-muted">/ THE BASICS</span></span><span>AN INTERACTIVE PRESENTATION</span></header>
       <section aria-label={`Slide ${index + 1}: ${slide.title}`} className="stage">
-        <div aria-hidden="true"><Player key={`${index}-${reducedMotion}`} ref={player} component={slide.component} durationInFrames={slide.frames} compositionWidth={1600} compositionHeight={900} fps={30} autoPlay={!reducedMotion} initialFrame={reducedMotion ? slide.frames - 1 : 0} moveToBeginningWhenEnded={false} style={{ width: "100%", aspectRatio: "16 / 9" }} /></div>
+        <div aria-hidden="true" onClick={index === 2 ? playNextStep : undefined}>
+          <Player key={`${index}-${reducedMotion}`} ref={player} component={slide.component} durationInFrames={slide.frames} compositionWidth={1600} compositionHeight={900} fps={30} autoPlay={!reducedMotion && index !== 2} initialFrame={reducedMotion ? slide.frames - 1 : 0} moveToBeginningWhenEnded={false} style={{ width: "100%", aspectRatio: "16 / 9", cursor: index === 2 && !reducedMotion && animationStep < harnessStepEndFrames.length ? "pointer" : "default" }} />
+        </div>
         <p className="sr-only">{slide.description}</p>
       </section>
       <nav className="controls" aria-label="Slide navigation">
         <div className="slide-status" aria-live="polite"><strong>{String(index + 1).padStart(2, "0")}</strong><span> / 12</span><span className="status-title">{slide.title}</span></div>
         <div className="buttons">
-          <button type="button" onClick={replay} disabled={reducedMotion}>Replay animation</button>
+          <button type="button" onClick={replay} disabled={reducedMotion}>{index === 2 ? "Restart steps" : "Replay animation"}</button>
+          {index === 2 && !reducedMotion && <button type="button" onClick={playNextStep} disabled={animationStep >= harnessStepEndFrames.length} aria-live="polite">{isStepPlaying ? `Playing step ${animationStep + 1}…` : animationStep >= harnessStepEndFrames.length ? "All steps shown" : `Continue · ${animationStep + 1}/8`}</button>}
           <button type="button" onClick={() => move(-1)} disabled={index === 0}>← Previous</button>
           <button className="next" type="button" onClick={() => move(1)} disabled={index === slides.length - 1}>Next →</button>
         </div>
       </nav>
-      <p className="hint">Use the arrow keys to navigate.</p>
+      <p className="hint">{index === 2 && !reducedMotion ? "Click the slide or Continue to play each exchange. Use arrow keys to navigate slides." : "Use the arrow keys to navigate."}</p>
     </main>
   );
 };
