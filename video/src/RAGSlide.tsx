@@ -8,7 +8,7 @@ const RAGFlow: React.FC = () => {
 
   return (
     <>
-      <div style={{ position: "absolute", left: 100, top: 345, width: 350, height: 235, padding: 22, boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 20, background: "#ffffff" }}>
+      <div style={{ position: "absolute", left: 100, top: 490, width: 350, height: 235, padding: 22, boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 20, background: "#ffffff" }}>
         <div style={{ color: "#425a69", fontSize: 17, fontWeight: 700, letterSpacing: 1.5 }}>SHAREPOINT · ARTICLES</div>
         <div style={{ position: "absolute", left: 20, top: 61, width: 306, height: 84, padding: "13px 15px", boxSizing: "border-box", border: "2px solid #86aaa5", borderRadius: 11, background: "#edf4f1" }}>
           <div style={{ color: "#006b62", fontSize: 19, fontWeight: 700 }}>Remote work policy</div>
@@ -20,7 +20,7 @@ const RAGFlow: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 100, top: 615, width: 350, height: 145, padding: "20px 22px", boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 20, background: "#ffffff" }}>
+      <div style={{ position: "absolute", left: 100, top: 325, width: 350, height: 145, padding: "20px 22px", boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 20, background: "#ffffff" }}>
         <div style={{ color: "#425a69", fontSize: 17, fontWeight: 700, letterSpacing: 1.5 }}>USER QUESTION</div>
         <div style={{ marginTop: 12, fontSize: 25, lineHeight: 1.2, fontWeight: 700 }}>“How many days can I work remotely?”</div>
       </div>
@@ -39,7 +39,7 @@ const RAGFlow: React.FC = () => {
           <div style={{ marginTop: 10, color: "#ffffff", fontSize: 21, lineHeight: 1.3, fontWeight: 700 }}>“Up to 2 days per week, with manager approval.”</div>
         </div>
         <div style={{ position: "absolute", left: 24, top: 365, width: 572, paddingTop: 10, borderTop: "1px solid #52656b", color: "#9de2d1", fontSize: 16, fontWeight: 700, letterSpacing: 1, textAlign: "center", opacity: appear(4.65) }}>
-          QUESTION + EXCERPT → MODEL
+          HARNESS SENDS QUESTION + EXCERPT → MODEL
         </div>
       </div>
 
@@ -50,9 +50,9 @@ const RAGFlow: React.FC = () => {
         <div style={{ marginTop: 12, color: "#425a69", fontSize: 14, opacity: appear(6.2) }}>Source: Remote work policy</div>
       </div>
 
-      <FlowArrow x1={450} y1={678} x2={520} y2={678} timings={[[0.85, 1.55]]} />
-      <FlowArrow x1={520} y1={455} x2={450} y2={455} timings={[[2.45, 3.05]]} />
-      <FlowArrow x1={450} y1={477} x2={520} y2={477} timings={[[3.35, 4.1]]} />
+      <FlowArrow x1={450} y1={397} x2={520} y2={401} timings={[[0.85, 1.55]]} />
+      <FlowArrow x1={520} y1={476} x2={450} y2={580} timings={[[2.45, 3.05]]} />
+      <FlowArrow x1={450} y1={625} x2={520} y2={578} timings={[[3.35, 4.1]]} />
       <FlowArrow x1={1140} y1={518} x2={1190} y2={518} timings={[[5.45, 6.05]]} />
 
       <div style={{ position: "absolute", left: 100, top: 790, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 18, fontSize: 27, fontWeight: 700, opacity: appear(7.05) }}>
