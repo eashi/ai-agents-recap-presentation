@@ -7,6 +7,8 @@ import { InstructionsSlide } from "./InstructionsSlide";
 import { RAGSlide } from "./RAGSlide";
 import { ToolsSlide } from "./ToolsSlide";
 import { MCPSlide } from "./MCPSlide";
+import { SessionSlide } from "./SessionSlide";
+import { AgentsSlide } from "./AgentsSlide";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -70,6 +72,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="08-MCP"
         component={MCPSlide}
+        durationInFrames={270}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="09-Session"
+        component={SessionSlide}
+        durationInFrames={270}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="10-Agents"
+        component={AgentsSlide}
         durationInFrames={270}
         fps={30}
         width={1600}

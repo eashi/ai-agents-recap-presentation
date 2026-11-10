@@ -21,21 +21,23 @@ const MCPFlow: React.FC = () => {
     <>
       <div style={{ position: "absolute", left: 565, top: 280, width: 450, height: 235, padding: 18, boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 20, background: "#ffffff" }}>
         <div style={{ color: "#425a69", fontSize: 19, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
-        <div style={{ position: "absolute", left: 18, top: 53, width: 410, height: 36, padding: "7px 10px", boxSizing: "border-box", borderRadius: 8, background: "#edf4f1", display: "flex", alignItems: "center", gap: 10, opacity: appear(0.75) }}>
-          <div style={{ width: 78, flexShrink: 0, color: "#006b62", fontSize: 11, fontWeight: 700, letterSpacing: 0.5 }}>INPUT 1</div>
-          <div style={{ fontSize: 15, fontWeight: 700 }}>Find a free room at 2pm</div>
+        <div style={{ position: "absolute", left: 18, top: 53, width: 410, height: 30, padding: "5px 8px", boxSizing: "border-box", borderRadius: 8, background: "#edf4f1", display: "flex", alignItems: "center", gap: 8, opacity: appear(0.75) }}>
+          <div style={{ width: 112, flexShrink: 0, color: "#006b62", fontSize: 10, fontWeight: 700, letterSpacing: 0.3 }}>INPUT 1 · FULL</div>
+          <div style={{ fontSize: 13, fontWeight: 700 }}>User: “Find a free room at 2pm.”</div>
         </div>
-        <div style={{ position: "absolute", left: 18, top: 94, width: 410, height: 36, padding: "7px 10px", boxSizing: "border-box", borderRadius: 8, border: "1px solid #c6d4d0", display: "flex", alignItems: "center", gap: 10, opacity: appear(2.15) }}>
+        <div style={{ position: "absolute", left: 18, top: 88, width: 410, height: 30, padding: "5px 8px", boxSizing: "border-box", borderRadius: 8, border: "1px solid #c6d4d0", display: "flex", alignItems: "center", gap: 10, opacity: appear(2.15) }}>
           <div style={{ width: 78, flexShrink: 0, color: "#425a69", fontSize: 11, fontWeight: 700, letterSpacing: 0.5 }}>OUTPUT 1</div>
-          <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 14, fontWeight: 700 }}>find_room({`{`} time: "2pm" {`}`})</div>
+          <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 13, fontWeight: 700 }}>find_room({`{`} time: "2pm" {`}`})</div>
         </div>
-        <div style={{ position: "absolute", left: 18, top: 135, width: 410, height: 36, padding: "7px 10px", boxSizing: "border-box", borderRadius: 8, background: "#edf4f1", display: "flex", alignItems: "center", gap: 10, opacity: appear(4.95) }}>
-          <div style={{ width: 78, flexShrink: 0, color: "#006b62", fontSize: 11, fontWeight: 700, letterSpacing: 0.5 }}>INPUT 2</div>
-          <div style={{ fontSize: 15, fontWeight: 700 }}>Cedar room · available</div>
+        <div style={{ position: "absolute", left: 18, top: 123, width: 410, height: 70, padding: "5px 8px", boxSizing: "border-box", borderRadius: 8, background: "#edf4f1", opacity: appear(4.95) }}>
+          <div style={{ color: "#006b62", fontSize: 10, fontWeight: 700, letterSpacing: 0.3 }}>INPUT 2 · FULL CONVERSATION SO FAR</div>
+          <div style={{ marginTop: 2, whiteSpace: "pre-line", fontSize: 12, lineHeight: 1.15, fontWeight: 700 }}>{`User: “Find a free room at 2pm.”
+Assistant tool call: find_room({time: "2pm"})
+Tool result: Cedar room · available`}</div>
         </div>
-        <div style={{ position: "absolute", left: 18, top: 176, width: 410, height: 36, padding: "7px 10px", boxSizing: "border-box", borderRadius: 8, border: "1px solid #c6d4d0", display: "flex", alignItems: "center", gap: 10, opacity: appear(6.05) }}>
+        <div style={{ position: "absolute", left: 18, top: 198, width: 410, height: 30, padding: "5px 8px", boxSizing: "border-box", borderRadius: 8, border: "1px solid #c6d4d0", display: "flex", alignItems: "center", gap: 10, opacity: appear(6.05) }}>
           <div style={{ width: 78, flexShrink: 0, color: "#425a69", fontSize: 11, fontWeight: 700, letterSpacing: 0.5 }}>OUTPUT 2</div>
-          <div style={{ color: "#006b62", fontSize: 15, fontWeight: 700 }}>Cedar room is free.</div>
+          <div style={{ color: "#006b62", fontSize: 13, fontWeight: 700 }}>Cedar room is free.</div>
         </div>
       </div>
 
@@ -63,8 +65,8 @@ const MCPFlow: React.FC = () => {
           <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 14, fontWeight: 700 }}>find_room(...) → MCP server</div>
         </div>
         <div style={{ position: "absolute", left: 18, top: 111, width: 619, height: 27, display: "flex", alignItems: "center", padding: "0 9px", borderRadius: 7, background: "#1c2b33", opacity: appear(4.75) }}>
-          <div style={{ width: 185, color: "#9de2d1", fontSize: 11, fontWeight: 700, letterSpacing: 0.5 }}>3 · SEND RESULT</div>
-          <div style={{ fontSize: 14, fontWeight: 700 }}>Cedar room · available → Model</div>
+          <div style={{ width: 185, color: "#9de2d1", fontSize: 11, fontWeight: 700, letterSpacing: 0.5 }}>3 · RESEND FULL HISTORY</div>
+          <div style={{ fontSize: 14, fontWeight: 700 }}>Request + tool call + result → Model</div>
         </div>
         <div style={{ position: "absolute", left: 18, top: 142, width: 619, height: 27, display: "flex", alignItems: "center", padding: "0 9px", borderRadius: 7, background: "#1c2b33", opacity: appear(6.55) }}>
           <div style={{ width: 185, color: "#9de2d1", fontSize: 11, fontWeight: 700, letterSpacing: 0.5 }}>4 · RELAY FINAL ANSWER</div>
@@ -111,7 +113,7 @@ const MCPFlow: React.FC = () => {
           <span style={{ padding: "6px 9px", borderRadius: 7, background: "#edf4f1", color: "#006b62" }}>Local process</span>
           <span style={{ marginLeft: 12, color: "#425a69" }}>Authentication · when required</span>
         </div>
-        <div style={{ marginTop: 8, color: "#172a3a", fontSize: 18, fontWeight: 700 }}>MCP standardizes client–server exchanges; servers can expose more than tools.</div>
+        <div style={{ marginTop: 8, color: "#172a3a", fontSize: 18, fontWeight: 700 }}>Each model input includes the conversation so far—not just the latest result. MCP servers may expose more than tools.</div>
       </div>
     </>
   );
