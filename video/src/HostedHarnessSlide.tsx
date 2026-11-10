@@ -5,12 +5,6 @@ const HostedHarnessFlow: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const appear = (start: number) => interpolate(frame, [start * fps, (start + 0.35) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const signal = (start: number, end: number, from: number, to: number, top: number, color: string) => ({
-    left: interpolate(frame, [start * fps, end * fps], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    top,
-    opacity: interpolate(frame, [start * fps, (start + 0.15) * fps, (end - 0.15) * fps, end * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    background: color,
-  });
 
   return (
     <>
@@ -60,15 +54,10 @@ const HostedHarnessFlow: React.FC = () => {
         </div>
       </div>
 
-      <FlowArrow x1={420} y1={470.5} x2={528} y2={470.5} />
-      <FlowArrow x1={528} y1={675.5} x2={420} y2={675.5} />
-      <FlowArrow x1={1028} y1={490.5} x2={1120} y2={490.5} />
-      <FlowArrow x1={1120} y1={560.5} x2={1028} y2={560.5} />
-
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", ...signal(0.9, 1.55, 420, 520, 464, "#006b62") }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", ...signal(2.25, 2.8, 1028, 1105, 484, "#006b62") }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", ...signal(4.85, 5.4, 1105, 1028, 554, "#b04a00") }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", ...signal(5.65, 6.3, 520, 420, 669, "#b04a00") }} />
+      <FlowArrow x1={420} y1={470.5} x2={528} y2={470.5} timings={[[0.9, 1.55]]} />
+      <FlowArrow x1={528} y1={675.5} x2={420} y2={675.5} timings={[[5.65, 6.3]]} />
+      <FlowArrow x1={1028} y1={490.5} x2={1120} y2={490.5} timings={[[2.25, 2.8]]} />
+      <FlowArrow x1={1120} y1={560.5} x2={1028} y2={560.5} timings={[[4.85, 5.4]]} />
 
       <div style={{ position: "absolute", left: 100, top: 790, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 14, fontSize: 19, fontWeight: 700, opacity: appear(7.5) }}>
         The service runs the harness; hosting, model options, and data handling vary by provider.

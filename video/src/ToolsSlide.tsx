@@ -5,11 +5,6 @@ const ToolsFlow: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const appear = (start: number) => interpolate(frame, [start * fps, (start + 0.35) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const signal = (start: number, end: number, from: number, to: number, top: number) => ({
-    left: interpolate(frame, [start * fps, end * fps], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    top,
-    opacity: interpolate(frame, [start * fps, (start + 0.15) * fps, (end - 0.15) * fps, end * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-  });
 
   return (
     <>
@@ -65,18 +60,12 @@ const ToolsFlow: React.FC = () => {
         </div>
       </div>
 
-      <FlowArrow x1={400} y1={424.5} x2={485} y2={424.5} />
-      <FlowArrow x1={1050} y1={424.5} x2={1170} y2={424.5} />
-      <FlowArrow x1={1170} y1={512.5} x2={1050} y2={512.5} />
-      <FlowArrow x1={1050} y1={595.5} x2={1170} y2={595.5} />
-      <FlowArrow x1={1170} y1={684.5} x2={1050} y2={684.5} />
-      <FlowArrow x1={485} y1={684.5} x2={400} y2={684.5} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", background: "#006b62", ...signal(0.65, 1.25, 400, 475, 418) }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", background: "#006b62", ...signal(1.25, 1.85, 1050, 1160, 418) }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", background: "#006b62", ...signal(2.35, 3.05, 1160, 1050, 506) }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", background: "#b04a00", ...signal(4.7, 5.4, 1050, 1160, 589) }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", background: "#b04a00", ...signal(6.45, 7.05, 1160, 1050, 678) }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", background: "#b04a00", ...signal(7.05, 7.65, 475, 400, 678) }} />
+      <FlowArrow x1={400} y1={424.5} x2={485} y2={424.5} timings={[[0.65, 1.25]]} />
+      <FlowArrow x1={1050} y1={424.5} x2={1170} y2={424.5} timings={[[1.25, 1.85]]} />
+      <FlowArrow x1={1170} y1={512.5} x2={1050} y2={512.5} timings={[[2.35, 3.05]]} />
+      <FlowArrow x1={1050} y1={595.5} x2={1170} y2={595.5} timings={[[4.7, 5.4]]} />
+      <FlowArrow x1={1170} y1={684.5} x2={1050} y2={684.5} timings={[[6.45, 7.05]]} />
+      <FlowArrow x1={485} y1={684.5} x2={400} y2={684.5} timings={[[7.05, 7.65]]} />
 
       <div style={{ position: "absolute", left: 100, top: 797, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 17, display: "flex", alignItems: "center", gap: 13, opacity: appear(7.7) }}>
         <div style={{ marginRight: 5, color: "#425a69", fontSize: 16, fontWeight: 700 }}>TOOLS CAN WRAP</div>

@@ -1,13 +1,10 @@
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { FlowArrow } from "./FlowArrow";
 
 const InstructionsFlow: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const appear = (start: number) => interpolate(frame, [start * fps, (start + 0.35) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const signal = (start: number, end: number, from: number, to: number) => ({
-    left: interpolate(frame, [start * fps, end * fps], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    opacity: interpolate(frame, [start * fps, (start + 0.15) * fps, (end - 0.15) * fps, end * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-  });
 
   return (
     <>
@@ -53,18 +50,9 @@ const InstructionsFlow: React.FC = () => {
         <div style={{ marginTop: 10, color: "#006b62", fontSize: 24, lineHeight: 1.3, fontWeight: 700, opacity: appear(6) }}>“Plants use sunlight to make food.”</div>
       </div>
 
-      <svg aria-hidden="true" style={{ position: "absolute", top: 429, left: 475 }} width="80" height="20" viewBox="0 0 80 20">
-        <path d="M 2 10 H 78 M 68 4 L 78 10 L 68 16" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <svg aria-hidden="true" style={{ position: "absolute", top: 649, left: 475 }} width="80" height="20" viewBox="0 0 80 20">
-        <path d="M 2 10 H 78 M 68 4 L 78 10 L 68 16" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <svg aria-hidden="true" style={{ position: "absolute", top: 509, left: 1080 }} width="100" height="20" viewBox="0 0 100 20">
-        <path d="M 2 10 H 98 M 88 4 L 98 10 L 88 16" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <div style={{ position: "absolute", top: 432, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(1.1, 1.9, 475, 545) }} />
-      <div style={{ position: "absolute", top: 652, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(2.4, 3.2, 475, 545) }} />
-      <div style={{ position: "absolute", top: 512, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(4.9, 5.8, 1080, 1170) }} />
+      <FlowArrow x1={475} y1={439} x2={555} y2={439} timings={[[1.1, 1.9]]} />
+      <FlowArrow x1={475} y1={659} x2={555} y2={659} timings={[[2.4, 3.2]]} />
+      <FlowArrow x1={1080} y1={519} x2={1180} y2={519} timings={[[4.9, 5.8]]} />
 
       <div style={{ position: "absolute", left: 100, top: 775, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 20, fontSize: 27, fontWeight: 700, opacity: appear(6.7) }}>
         Reuse the file; change the request. How it’s loaded varies by harness.

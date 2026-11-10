@@ -5,18 +5,6 @@ const MCPFlow: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const appear = (start: number) => interpolate(frame, [start * fps, (start + 0.35) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const signal = (start: number, end: number, from: number, to: number, top: number, color: string) => ({
-    left: interpolate(frame, [start * fps, end * fps], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    top,
-    opacity: interpolate(frame, [start * fps, (start + 0.15) * fps, (end - 0.15) * fps, end * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    background: color,
-  });
-  const verticalSignal = (start: number, end: number, from: number, to: number, left: number, color: string) => ({
-    left,
-    top: interpolate(frame, [start * fps, end * fps], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    opacity: interpolate(frame, [start * fps, (start + 0.15) * fps, (end - 0.15) * fps, end * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    background: color,
-  });
 
   return (
     <>
@@ -86,20 +74,12 @@ Tool result: Cedar room · available`}</div>
         <div style={{ position: "absolute", left: 18, top: 266, width: 290, color: "#006b62", fontSize: 14, fontWeight: 700, opacity: appear(4.45) }}>RESULT · Cedar room available</div>
       </div>
 
-      <FlowArrow x1={360} y1={626} x2={425} y2={626} />
-      <FlowArrow x1={425} y1={710} x2={360} y2={710} />
-      <FlowArrow x1={1080} y1={645} x2={1170} y2={645} />
-      <FlowArrow x1={1170} y1={700} x2={1080} y2={700} />
-      <FlowArrow x1={740} y1={565} x2={740} y2={515} />
-      <FlowArrow x1={845} y1={515} x2={845} y2={565} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(0.35, 0.75, 360, 415, 620, "#006b62") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...verticalSignal(0.7, 1.05, 558, 515, 734, "#006b62") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...verticalSignal(2.3, 2.65, 515, 558, 839, "#b04a00") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(3, 3.45, 1080, 1160, 639, "#b04a00") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(4.15, 4.6, 1160, 1080, 694, "#006b62") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...verticalSignal(4.75, 5.1, 558, 515, 734, "#006b62") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...verticalSignal(6.15, 6.5, 515, 558, 839, "#b04a00") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(7.05, 7.5, 425, 360, 704, "#b04a00") }} />
+      <FlowArrow x1={360} y1={626} x2={425} y2={626} timings={[[0.35, 0.75]]} />
+      <FlowArrow x1={425} y1={710} x2={360} y2={710} timings={[[7.05, 7.5]]} />
+      <FlowArrow x1={1080} y1={645} x2={1170} y2={645} timings={[[3, 3.45]]} />
+      <FlowArrow x1={1170} y1={700} x2={1080} y2={700} timings={[[4.15, 4.6]]} />
+      <FlowArrow x1={740} y1={565} x2={740} y2={515} timings={[[0.7, 1.05], [4.75, 5.1]]} />
+      <FlowArrow x1={845} y1={515} x2={845} y2={565} timings={[[2.3, 2.65], [6.15, 6.5]]} />
 
       <div style={{ position: "absolute", left: 100, top: 785, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 10, opacity: appear(7.3) }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 14, fontWeight: 700 }}>

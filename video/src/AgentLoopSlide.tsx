@@ -5,12 +5,6 @@ const AgentLoopFlow: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const appear = (start: number) => interpolate(frame, [start * fps, (start + 0.35) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const signal = (start: number, end: number, from: number, to: number, top: number, color: string) => ({
-    left: interpolate(frame, [start * fps, end * fps], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    top,
-    opacity: interpolate(frame, [start * fps, (start + 0.15) * fps, (end - 0.15) * fps, end * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    background: color,
-  });
 
   return (
     <>
@@ -57,21 +51,13 @@ const AgentLoopFlow: React.FC = () => {
         </div>
       </div>
 
-      <FlowArrow x1={350} y1={451} x2={400} y2={451} />
-      <FlowArrow x1={1010} y1={421} x2={1100} y2={421} />
-      <FlowArrow x1={1100} y1={468} x2={1010} y2={468} />
-      <FlowArrow x1={1010} y1={533} x2={1100} y2={533} />
-      <FlowArrow x1={1100} y1={580} x2={1010} y2={580} />
-      <FlowArrow x1={1010} y1={645} x2={1100} y2={645} />
-      <FlowArrow x1={1100} y1={692} x2={1010} y2={692} />
-
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(0.45, 1, 350, 388, 445, "#006b62") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(1.2, 1.7, 1010, 1088, 415, "#006b62") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(2.15, 2.65, 1100, 1010, 462, "#b04a00") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(3.25, 3.75, 1010, 1088, 527, "#006b62") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(4.25, 4.75, 1100, 1010, 574, "#b04a00") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(5.55, 6.05, 1010, 1088, 639, "#006b62") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(6.75, 7.25, 1100, 1010, 686, "#006b62") }} />
+      <FlowArrow x1={350} y1={451} x2={400} y2={451} timings={[[0.45, 1]]} />
+      <FlowArrow x1={1010} y1={421} x2={1100} y2={421} timings={[[1.2, 1.7]]} />
+      <FlowArrow x1={1100} y1={468} x2={1010} y2={468} timings={[[2.15, 2.65]]} />
+      <FlowArrow x1={1010} y1={533} x2={1100} y2={533} timings={[[3.25, 3.75]]} />
+      <FlowArrow x1={1100} y1={580} x2={1010} y2={580} timings={[[4.25, 4.75]]} />
+      <FlowArrow x1={1010} y1={645} x2={1100} y2={645} timings={[[5.55, 6.05]]} />
+      <FlowArrow x1={1100} y1={692} x2={1010} y2={692} timings={[[6.75, 7.25]]} />
 
       <div style={{ position: "absolute", left: 100, top: 790, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 14, fontSize: 20, fontWeight: 700, opacity: appear(7.5) }}>
         PASS → 10 km ≈ 6.2 mi. The loop can also stop for another reason or a limit.

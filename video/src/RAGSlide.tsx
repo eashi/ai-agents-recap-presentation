@@ -1,13 +1,10 @@
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { FlowArrow } from "./FlowArrow";
 
 const RAGFlow: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const appear = (start: number) => interpolate(frame, [start * fps, (start + 0.35) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const signal = (start: number, end: number, from: number, to: number) => ({
-    left: interpolate(frame, [start * fps, end * fps], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    opacity: interpolate(frame, [start * fps, (start + 0.15) * fps, (end - 0.15) * fps, end * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-  });
 
   return (
     <>
@@ -53,19 +50,10 @@ const RAGFlow: React.FC = () => {
         <div style={{ marginTop: 12, color: "#425a69", fontSize: 14, opacity: appear(6.2) }}>Source: Remote work policy</div>
       </div>
 
-      <svg aria-hidden="true" style={{ position: "absolute", top: 668, left: 450 }} width="70" height="20" viewBox="0 0 70 20">
-        <path d="M 2 10 H 68 M 58 4 L 68 10 L 58 16" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <svg aria-hidden="true" style={{ position: "absolute", top: 445, left: 450 }} width="70" height="42" viewBox="0 0 70 42">
-        <path d="M 68 10 H 2 M 12 4 L 2 10 L 12 16 M 2 32 H 68 M 58 26 L 68 32 L 58 38" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <svg aria-hidden="true" style={{ position: "absolute", top: 508, left: 1140 }} width="50" height="20" viewBox="0 0 50 20">
-        <path d="M 2 10 H 48 M 38 4 L 48 10 L 38 16" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <div style={{ position: "absolute", top: 671, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(0.85, 1.55, 450, 510) }} />
-      <div style={{ position: "absolute", top: 448, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(2.45, 3.05, 510, 450) }} />
-      <div style={{ position: "absolute", top: 470, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(3.35, 4.1, 450, 510) }} />
-      <div style={{ position: "absolute", top: 511, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(5.45, 6.05, 1140, 1180) }} />
+      <FlowArrow x1={450} y1={678} x2={520} y2={678} timings={[[0.85, 1.55]]} />
+      <FlowArrow x1={520} y1={455} x2={450} y2={455} timings={[[2.45, 3.05]]} />
+      <FlowArrow x1={450} y1={477} x2={520} y2={477} timings={[[3.35, 4.1]]} />
+      <FlowArrow x1={1140} y1={518} x2={1190} y2={518} timings={[[5.45, 6.05]]} />
 
       <div style={{ position: "absolute", left: 100, top: 790, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 18, fontSize: 27, fontWeight: 700, opacity: appear(7.05) }}>
         Retrieved context is added on each request here; RAG patterns vary.

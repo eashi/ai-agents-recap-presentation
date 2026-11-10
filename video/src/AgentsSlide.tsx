@@ -5,12 +5,6 @@ const AgentFlow: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const appear = (start: number) => interpolate(frame, [start * fps, (start + 0.35) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const signal = (start: number, end: number, from: number, to: number, top: number, color: string) => ({
-    left: interpolate(frame, [start * fps, end * fps], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    top,
-    opacity: interpolate(frame, [start * fps, (start + 0.15) * fps, (end - 0.15) * fps, end * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    background: color,
-  });
 
   return (
     <>
@@ -75,14 +69,10 @@ const AgentFlow: React.FC = () => {
         </div>
       </div>
 
-      <FlowArrow x1={320} y1={471} x2={380} y2={471} />
-      <FlowArrow x1={940} y1={655} x2={1010} y2={655} />
-      <FlowArrow x1={1010} y1={700} x2={940} y2={700} />
-      <FlowArrow x1={380} y1={655} x2={320} y2={655} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(0.65, 1.2, 320, 368, 465, "#006b62") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(2.35, 2.95, 940, 1000, 649, "#006b62") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(5.8, 6.4, 1000, 940, 694, "#b04a00") }} />
-      <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(6.75, 7.35, 380, 320, 649, "#b04a00") }} />
+      <FlowArrow x1={320} y1={471} x2={380} y2={471} timings={[[0.65, 1.2]]} />
+      <FlowArrow x1={940} y1={655} x2={1010} y2={655} timings={[[2.35, 2.95]]} />
+      <FlowArrow x1={1010} y1={700} x2={940} y2={700} timings={[[5.8, 6.4]]} />
+      <FlowArrow x1={380} y1={655} x2={320} y2={655} timings={[[6.75, 7.35]]} />
 
       <div style={{ position: "absolute", left: 100, top: 790, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 14, fontSize: 20, fontWeight: 700, opacity: appear(7.6) }}>
         Agents may use separate contexts; packaging and orchestration vary by system.

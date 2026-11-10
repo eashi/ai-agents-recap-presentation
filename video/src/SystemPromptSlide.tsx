@@ -1,13 +1,10 @@
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { FlowArrow } from "./FlowArrow";
 
 const SystemPromptFlow: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const appear = (start: number) => interpolate(frame, [start * fps, (start + 0.4) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const signal = (start: number, end: number, from: number, to: number) => ({
-    left: interpolate(frame, [start * fps, end * fps], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    opacity: interpolate(frame, [start * fps, (start + 0.15) * fps, (end - 0.15) * fps, end * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-  });
 
   return (
     <>
@@ -36,14 +33,8 @@ const SystemPromptFlow: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", left: 1081, top: 425, width: 101, textAlign: "center", color: "#425a69", fontSize: 14, lineHeight: 1.2, fontWeight: 700, opacity: appear(3.9) }}>INSTRUCTION<br />+ REQUEST</div>
-      <svg aria-hidden="true" width="38" height="20" viewBox="0 0 38 20" style={{ position: "absolute", left: 412, top: 474 }}>
-        <path d="M 2 10 H 36 M 26 4 L 36 10 L 26 16" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <svg aria-hidden="true" width="100" height="20" viewBox="0 0 100 20" style={{ position: "absolute", left: 1082, top: 474 }}>
-        <path d="M 2 10 H 98 M 88 4 L 98 10 L 88 16" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      <div style={{ position: "absolute", top: 477, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(2.3, 3, 408, 438) }} />
-      <div style={{ position: "absolute", top: 477, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(4.5, 5.4, 1090, 1167) }} />
+      <FlowArrow x1={412} y1={484} x2={450} y2={484} timings={[[2.3, 3]]} />
+      <FlowArrow x1={1082} y1={484} x2={1182} y2={484} timings={[[4.5, 5.4]]} />
 
       <div style={{ position: "absolute", left: 100, top: 730, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 27, fontSize: 32, fontWeight: 700, opacity: appear(6.6) }}>
         Guides behaviour — not a guarantee of accuracy or compliance.

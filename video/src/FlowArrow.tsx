@@ -1,5 +1,11 @@
-/** A directional connector between two diagram nodes. Coordinates are slide pixels. */
-export const FlowArrow: React.FC<{ x1: number; y1: number; x2: number; y2: number }> = ({ x1, y1, x2, y2 }) => {
+import { useId } from "react";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+
+/** A connector revealed in its direction of travel. Timings are in seconds. */
+export const FlowArrow: React.FC<{ x1: number; y1: number; x2: number; y2: number; timings: [number, number][] }> = ({ x1, y1, x2, y2, timings }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const id = useId().replace(/:/g, "");
   const dx = x2 - x1;
   const dy = y2 - y1;
   const length = Math.hypot(dx, dy);
@@ -13,10 +19,29 @@ export const FlowArrow: React.FC<{ x1: number; y1: number; x2: number; y2: numbe
   const endY = y2 - top - uy * 2;
   const headX = endX - ux * 10;
   const headY = endY - uy * 10;
+  const seconds = frame / fps;
+  const current = timings.reduce((index, timing, i) => seconds >= timing[0] ? i : index, -1);
+  const timing = timings[current];
+  const progress = timing ? interpolate(seconds, timing, [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  const next = timings[current + 1];
+  const opacity = current < 0 ? 0 : next ? interpolate(seconds, [next[0] - 0.2, next[0]], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  const fadeLength = Math.min(24, length / 2);
+  const edge = -8 + progress * (length + 16 + fadeLength);
+  const edgeX = startX + ux * edge;
+  const edgeY = startY + uy * edge;
 
   return (
-    <svg aria-hidden="true" style={{ position: "absolute", left, top, pointerEvents: "none" }} width={Math.abs(dx) + 16} height={Math.abs(dy) + 16}>
-      <path d={`M ${startX} ${startY} L ${endX} ${endY} M ${headX - uy * 6} ${headY + ux * 6} L ${endX} ${endY} L ${headX + uy * 6} ${headY - ux * 6}`} fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    <svg aria-hidden="true" style={{ position: "absolute", left, top, pointerEvents: "none", opacity }} width={Math.abs(dx) + 16} height={Math.abs(dy) + 16}>
+      <defs>
+        <linearGradient id={`${id}-fade`} gradientUnits="userSpaceOnUse" x1={edgeX - ux * fadeLength} y1={edgeY - uy * fadeLength} x2={edgeX} y2={edgeY}>
+          <stop offset="0" stopColor="white" />
+          <stop offset="1" stopColor="black" />
+        </linearGradient>
+        <mask id={`${id}-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width={Math.abs(dx) + 16} height={Math.abs(dy) + 16}>
+          <rect width={Math.abs(dx) + 16} height={Math.abs(dy) + 16} fill={`url(#${id}-fade)`} />
+        </mask>
+      </defs>
+      <path d={`M ${startX} ${startY} L ${endX} ${endY} M ${headX - uy * 6} ${headY + ux * 6} L ${endX} ${endY} L ${headX + uy * 6} ${headY - ux * 6}`} fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" mask={`url(#${id}-mask)`} />
     </svg>
   );
 };

@@ -1,13 +1,10 @@
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { FlowArrow } from "./FlowArrow";
 
 const HarnessFlow: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const fadeIn = (start: number) => interpolate(frame, [start * fps, (start + 0.4) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const signal = (start: number, end: number, from: number, to: number) => ({
-    left: interpolate(frame, [start * fps, end * fps], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    opacity: interpolate(frame, [start * fps, (start + 0.15) * fps, (end - 0.15) * fps, end * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-  });
 
   return (
     <>
@@ -60,17 +57,10 @@ const HarnessFlow: React.FC = () => {
       <div style={{ position: "absolute", left: 1010, top: 390, width: 160, textAlign: "center", color: "#425a69", fontSize: 17, fontWeight: 700, opacity: fadeIn(4) }}>OLD + NEW</div>
       <div style={{ position: "absolute", left: 430, top: 515, width: 160, textAlign: "center", color: "#425a69", fontSize: 20, fontWeight: 700 }}>ANSWER</div>
       <div style={{ position: "absolute", left: 1010, top: 515, width: 160, textAlign: "center", color: "#425a69", fontSize: 20, fontWeight: 700 }}>ANSWER</div>
-      {[440, 1020].map((x) => (
-        <svg key={x} aria-hidden="true" width="140" height="70" viewBox="0 0 140 70" style={{ position: "absolute", top: 435, left: x }}>
-          <path d="M 2 12 H 138 M 128 6 L 138 12 L 128 18 M 138 58 H 2 M 12 52 L 2 58 L 12 64" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ))}
-      <div style={{ position: "absolute", top: 439, width: 16, height: 16, borderRadius: "50%", background: "#006b62", ...signal(0.4, 1.3, 445, 565) }} />
-      <div style={{ position: "absolute", top: 439, width: 16, height: 16, borderRadius: "50%", background: "#006b62", ...signal(1.4, 2.4, 1025, 1145) }} />
-      <div style={{ position: "absolute", top: 439, width: 16, height: 16, borderRadius: "50%", background: "#006b62", ...signal(3.1, 4, 445, 565) }} />
-      <div style={{ position: "absolute", top: 439, width: 16, height: 16, borderRadius: "50%", background: "#006b62", ...signal(4.1, 5.2, 1025, 1145) }} />
-      <div style={{ position: "absolute", top: 485, width: 16, height: 16, borderRadius: "50%", background: "#006b62", ...signal(5.8, 6.4, 1145, 1025) }} />
-      <div style={{ position: "absolute", top: 485, width: 16, height: 16, borderRadius: "50%", background: "#006b62", ...signal(6.6, 7.2, 565, 445) }} />
+      <FlowArrow x1={440} y1={447} x2={580} y2={447} timings={[[0.4, 1.3], [3.1, 4]]} />
+      <FlowArrow x1={1020} y1={447} x2={1160} y2={447} timings={[[1.4, 2.4], [4.1, 5.2]]} />
+      <FlowArrow x1={1160} y1={493} x2={1020} y2={493} timings={[[5.8, 6.4]]} />
+      <FlowArrow x1={580} y1={493} x2={440} y2={493} timings={[[6.6, 7.2]]} />
     </>
   );
 };

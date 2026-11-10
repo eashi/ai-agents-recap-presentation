@@ -17,6 +17,8 @@
 
 ## Slides
 
+- [x] **done** — Across slides with moving circles, replace the signals with initially hidden arrows that fade in along their direction at each exchange and hold afterward. Repeated exchanges reveal again. Inspected representative initial, in-progress, repeated-exchange, and held final frames, including horizontal and vertical paths; lint and build pass. Navigation and reduced-motion behavior were reviewed in code; interactive browser checks and individual previews of every slide remain outstanding. **Awaiting review.**
+
 - [x] **done** — Replace the remaining directional connectors on slides 7–12 with integrated arrows and align their animated signals, including return paths on Session and Agents. Inspected initial, in-progress, and held final frames; lint and build pass. Navigation and reduced-motion behavior were reviewed in code; interactive browser checks remain outstanding. **Awaiting review.**
 
 1. **Model** — A black box accepts input tokens and produces output tokens. Animate a simple example, then show that the same prompt can produce different answers (depending on sampling/settings). **Implementation: done. Approved to proceed.**

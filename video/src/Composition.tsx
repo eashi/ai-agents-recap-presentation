@@ -1,4 +1,5 @@
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill } from "remotion";
+import { FlowArrow } from "./FlowArrow";
 
 const ink = "#172a3a";
 const muted = "#425a69";
@@ -23,30 +24,6 @@ const Token: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   </span>
 );
 
-const MovingSignals: React.FC = () => {
-  const frame = useCurrentFrame();
-  const left = interpolate(frame, [12, 65], [490, 604], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const right = interpolate(frame, [78, 135], [964, 1078], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
-  return (
-    <>
-      {[486, 960].map((x) => (
-        <svg key={x} aria-hidden="true" width="140" height="22" viewBox="0 0 140 22" style={{ position: "absolute", top: 428, left: x }}>
-          <path d="M 2 11 H 136 M 126 5 L 136 11 L 126 17" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      ))}
-      <div style={{ position: "absolute", top: 428, left, width: 22, height: 22, borderRadius: "50%", background: teal, opacity: interpolate(frame, [65, 74], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />
-      <div style={{ position: "absolute", top: 428, left: right, width: 22, height: 22, borderRadius: "50%", background: teal, opacity: frame >= 78 ? interpolate(frame, [135, 144], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0 }} />
-    </>
-  );
-};
-
 export const ModelSlide: React.FC = () => (
   <AbsoluteFill style={{ background: "#f6f7f2", color: ink, fontFamily: '"Arial", "Helvetica Neue", sans-serif' }}>
     <div style={{ position: "absolute", left: 100, top: 70, color: teal, fontSize: 22, fontWeight: 700, letterSpacing: 3 }}>
@@ -59,7 +36,8 @@ export const ModelSlide: React.FC = () => (
       Text in. Text out. In pieces called tokens.
     </div>
 
-    <MovingSignals />
+    <FlowArrow x1={486} y1={439} x2={624} y2={439} timings={[[0.4, 65 / 30]]} />
+    <FlowArrow x1={960} y1={439} x2={1098} y2={439} timings={[[2.6, 4.5]]} />
 
     <div style={{ position: "absolute", left: 100, top: 332, width: 380, height: 230, background: "#ffffff", border: "2px solid #c6d4d0", borderRadius: 20, padding: "26px 28px", boxSizing: "border-box" }}>
       <div style={{ color: muted, fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>INPUT</div>

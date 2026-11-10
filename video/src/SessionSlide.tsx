@@ -5,12 +5,6 @@ const SessionFlow: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const appear = (start: number) => interpolate(frame, [start * fps, (start + 0.35) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const signal = (start: number, end: number, from: number, to: number, top: number, color: string) => ({
-    left: interpolate(frame, [start * fps, end * fps], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    top,
-    opacity: interpolate(frame, [start * fps, (start + 0.15) * fps, (end - 0.15) * fps, end * fps], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-    background: color,
-  });
 
   return (
     <>
@@ -70,20 +64,13 @@ const SessionFlow: React.FC = () => {
         </div>
       </div>
 
-      <FlowArrow x1={400} y1={424.5} x2={470} y2={424.5} />
-      <FlowArrow x1={1110} y1={417.5} x2={1180} y2={417.5} />
-      <FlowArrow x1={1180} y1={482.5} x2={1110} y2={482.5} />
-      <FlowArrow x1={1110} y1={573.5} x2={1180} y2={573.5} />
-      <FlowArrow x1={1180} y1={669.5} x2={1110} y2={669.5} />
-      <FlowArrow x1={400} y1={588.5} x2={470} y2={588.5} />
-      <FlowArrow x1={470} y1={682} x2={400} y2={682} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", ...signal(0.65, 1.2, 400, 460, 418, "#006b62") }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", ...signal(1.25, 1.8, 1110, 1170, 411, "#006b62") }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", ...signal(2.05, 2.6, 1170, 1110, 476, "#b04a00") }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", ...signal(4.65, 5.2, 1110, 1170, 567, "#006b62") }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", ...signal(6.45, 7, 1170, 1110, 663, "#b04a00") }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", ...signal(3.45, 4, 400, 460, 582, "#006b62") }} />
-      <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", ...signal(7, 7.55, 460, 400, 675.5, "#b04a00") }} />
+      <FlowArrow x1={400} y1={424.5} x2={470} y2={424.5} timings={[[0.65, 1.2]]} />
+      <FlowArrow x1={1110} y1={417.5} x2={1180} y2={417.5} timings={[[1.25, 1.8]]} />
+      <FlowArrow x1={1180} y1={482.5} x2={1110} y2={482.5} timings={[[2.05, 2.6]]} />
+      <FlowArrow x1={1110} y1={573.5} x2={1180} y2={573.5} timings={[[4.65, 5.2]]} />
+      <FlowArrow x1={1180} y1={669.5} x2={1110} y2={669.5} timings={[[6.45, 7]]} />
+      <FlowArrow x1={400} y1={588.5} x2={470} y2={588.5} timings={[[3.45, 4]]} />
+      <FlowArrow x1={470} y1={682} x2={400} y2={682} timings={[[7, 7.55]]} />
 
       <div style={{ position: "absolute", left: 100, top: 790, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 15, fontSize: 21, fontWeight: 700, opacity: appear(7.4) }}>
         Session history or state may persist; the harness chooses what context to send. Retention varies.
