@@ -1,0 +1,60 @@
+# Demystifying AI Agents — presentation plan
+
+## Working agreement
+
+- Build one slide at a time, then pause for your review before moving on.
+- Mark completed implementation tasks **done**; review and approval remain separate.
+- Use short labels and concrete examples rather than paragraphs.
+- Slides are manually advanced: each animation plays once and holds until the presenter moves on. Provide clickable controls and keyboard navigation.
+- Design for readability: large, clear sans-serif type; high-contrast text and controls; generous spacing; visible focus; meaning not conveyed by colour alone. Keep motion gentle and support reduced motion.
+- Keep the story approachable without implying that every implementation works the same way.
+
+## Foundation
+
+- [x] **done** — Presentation shell: responsive Remotion player, manual previous/next controls, keyboard navigation, and reduced-motion support. Slides are added after review.
+- [x] **done** — Shared visual language and slide layout.
+- [x] **done** — Document how to run and present the deck.
+
+## Slides
+
+1. **Model** — A black box accepts input tokens and produces output tokens. Animate a simple example, then show that the same prompt can produce different answers (depending on sampling/settings). **Implementation: done. Approved to proceed.**
+2. **Context** — Visualize a finite context window filling with a single input; explain that relevant details can be harder to use in long inputs and that the window has limits. **Implementation: done. Approved to proceed.**
+    - [x] **done** — Fix playback to hold the final frame instead of resetting.
+   - [x] **done** — Revise the example and accessible description to focus on input without introducing conversation history; restore automatic playback on navigation.
+3. **Harness** — User ↔ harness ↔ model; show an old message sent first, then resent with a new message. **Implementation: done. Approved to proceed.**
+   - [x] **done** — Show the old message sent to the model first; then show the harness resending it with the new message, with the answer returning through the harness.
+   - [x] **done** — Keep the example focused on old and new chat messages, with no unrelated context.
+   - [x] **done** — Update the accessible description; verify animation, navigation, reduced motion, lint, and build.
+4. **System Prompt** — The harness sends a higher-priority instruction, such as “You are a weather assistant. Answer weather questions only.” It guides behaviour, but is not a guarantee of accuracy or compliance. **Implementation: done. Approved to proceed.**
+    - [x] **done** — Show the harness combining the higher-priority system instruction with a user request before sending both to the model.
+    - [x] **done** — Include a concise example and make clear the instruction guides behaviour, but does not guarantee accuracy or compliance.
+    - [x] **done** — Register the slide in Remotion Studio and the presentation player with an accessible description; review click/keyboard navigation and reduced-motion integration, and run lint and build.
+5. **Instructions** — Reusable Markdown instructions replace repeated prompt text, with a small example and a variable user request. **Implementation: done. Approved to proceed.**
+    - [x] **done** — Create a reusable Markdown instruction example and show it paired with a changeable user request.
+    - [x] **done** — Register the slide in Remotion Studio and the presentation player with an accessible description; verify navigation and reduced-motion integration.
+    - [x] **done** — Preview the initial, animated, and final frames; run lint and build checks. Interactive browser controls could not be exercised here. Pause for review.
+6. **RAG** — The harness retrieves relevant external content (for example a SharePoint article) and adds it to the context before asking the model. In this example retrieval is harness-driven on each request; RAG implementations can vary. **Implementation: done. Approved to proceed.**
+    - [x] **done** — Create a concrete example showing a user request, retrieval of a relevant SharePoint article, and the retrieved excerpt added to the model context.
+    - [x] **done** — Register the slide in Remotion Studio and the presentation player with an accessible description; the player uses the existing manual navigation and reduced-motion behavior. Interactive browser controls could not be exercised here.
+    - [x] **done** — Preview the initial, animated, and final frames; run lint and build checks. Pause for review.
+7. **Tools** — Keep the Model on the right, show the user request and final reply, and make the full Model exchange explicit: user request in, tool call out, tool result in, final answer out. The harness checks access and executes the tool. Also note that tools can wrap shell commands or external resources, with appropriate permissions. **Implementation: done. Awaiting your review.**
+    - [x] **done** — Keep the established layout with the Model on the right; show the user's request and the final reply.
+    - [x] **done** — Show both Model inputs (user request, tool result) and both outputs (tool call, final answer), in sequence through the harness.
+    - [x] **done** — Note that tools can wrap functions, shell commands, or external services, and access should be permissioned.
+    - [x] **done** — Preserve Remotion Studio and player registration, accessible description, manual navigation, keyboard controls, and reduced-motion behavior.
+    - [x] **done** — Preview the revised initial, in-progress, and final frames; run lint and build checks. Pause for review.
+8. **MCP** — Show a harness connecting to a third-party MCP server that exposes tools, often through HTTP or a local process. Show authentication where needed; it is not mandatory for all MCP servers. **Review after implementation.**
+9. **Session** — Show how related turns, history and state are grouped into a session and may persist between interactions. **Review after implementation.**
+10. **Agents** — Combine role, instructions, tools and context into an agent; show one agent delegating to another, each with its own context. Packaging and orchestration vary by system. **Review after implementation.**
+11. **Agent Loop** — Animate a cycle: model decides → tool runs → result returns → model continues, until a final answer or stopping condition. **Review after implementation.**
+12. **Hosted Harness** — Show the harness running as a managed/hosted service around the model, with the application connecting remotely. Define the example with the user during review if a particular platform is desired. **Review after implementation.**
+
+## Verification per slide
+
+- [ ] Check each slide in the browser, including its initial, animated and held states.
+- [ ] Check readability, contrast, keyboard controls and reduced-motion behaviour.
+- [x] **done for Slide 1** — Run the project checks; invite review before starting the next slide.
+- [x] **done for Slide 2** — Check animated and final frames, browser navigation and reduced-motion behaviour; run lint and build checks.
+- [x] **done for Slide 3** — Check the old-message send, follow-up send, held final frame, browser navigation and reduced-motion behaviour; run lint and build checks. Awaiting review.
+- [x] **done for Slide 4** — Render and inspect initial, in-progress, and final frames; review navigation and reduced-motion integration; run lint and build checks. Interactive browser controls could not be exercised here. Awaiting review.
+- [x] **done for Slide 7** — After review revisions, render and inspect the initial, tool-call, tool-result, and final frames; verify Model-right layout, complete exchange, player registration, accessible description, and existing navigation/reduced-motion integration; run lint and build checks. Interactive browser controls could not be exercised here. Awaiting review.

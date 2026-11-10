@@ -1,0 +1,71 @@
+import { Composition } from "remotion";
+import { ModelSlide } from "./Composition";
+import { ContextSlide } from "./ContextSlide";
+import { HarnessSlide } from "./HarnessSlide";
+import { SystemPromptSlide } from "./SystemPromptSlide";
+import { InstructionsSlide } from "./InstructionsSlide";
+import { RAGSlide } from "./RAGSlide";
+import { ToolsSlide } from "./ToolsSlide";
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      <Composition
+        id="01-Model"
+        component={ModelSlide}
+        durationInFrames={180}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="02-Context"
+        component={ContextSlide}
+        durationInFrames={210}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="03-Harness"
+        component={HarnessSlide}
+        durationInFrames={270}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="04-System-Prompt"
+        component={SystemPromptSlide}
+        durationInFrames={240}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="05-Instructions"
+        component={InstructionsSlide}
+        durationInFrames={240}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="06-RAG"
+        component={RAGSlide}
+        durationInFrames={270}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="07-Tools"
+        component={ToolsSlide}
+        durationInFrames={270}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+    </>
+  );
+};
