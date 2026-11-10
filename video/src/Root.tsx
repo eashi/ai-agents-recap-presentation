@@ -42,7 +42,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="04-System-Prompt"
         component={SystemPromptSlide}
-        durationInFrames={240}
+        durationInFrames={270}
         fps={30}
         width={1600}
         height={900}
