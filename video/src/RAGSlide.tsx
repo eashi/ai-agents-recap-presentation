@@ -38,7 +38,7 @@ const RAGFlow: React.FC = () => {
           <div style={{ color: "#9de2d1", fontSize: 14, fontWeight: 700, letterSpacing: 1 }}>RETRIEVED EXCERPT · ADDED TO CONTEXT</div>
           <div style={{ marginTop: 10, color: "#ffffff", fontSize: 21, lineHeight: 1.3, fontWeight: 700 }}>“Up to 2 days per week, with manager approval.”</div>
         </div>
-        <div style={{ position: "absolute", left: 24, top: 365, width: 572, paddingTop: 10, borderTop: "1px solid #52656b", color: "#9de2d1", fontSize: 16, fontWeight: 700, letterSpacing: 1, textAlign: "center", opacity: appear(5.15) }}>
+        <div style={{ position: "absolute", left: 24, top: 365, width: 572, paddingTop: 10, borderTop: "1px solid #52656b", color: "#9de2d1", fontSize: 16, fontWeight: 700, letterSpacing: 1, textAlign: "center", opacity: appear(4.65) }}>
           QUESTION + EXCERPT → MODEL
         </div>
       </div>

@@ -16,21 +16,19 @@ import { HostedHarnessSlide } from "./HostedHarnessSlide";
 import "./presentation.css";
 
 const slides = [
-  { title: "Model", component: ModelSlide, frames: 180, description: "A model is a black box. The input ‘Say hello’ is split into illustrative tokens. With sampling, the model may produce different outputs, such as ‘Hello!’ or ‘Hi!’" },
-  { title: "Context", component: ContextSlide, frames: 210, description: "The context window is the limited information a model can consider at once, measured in tokens. One example input is: ‘I live in Oslo. I enjoy hiking, cooking, and reading. What city do I live in?’ As the input appears, it fills part of the window; the fill level is illustrative. In long inputs, relevant details can be harder to use. At the limit, content may be trimmed or the request rejected." },
-  { title: "Harness", component: HarnessSlide, frames: 270, description: "The harness is software between the user and the model. First, the user sends ‘I live in Oslo’ and the model replies, ‘Got it.’ Later, when the user asks ‘Where do I live?’, the harness resends the full conversation so far: the old message, the model's first reply, and the new question. The model answers ‘Oslo,’ and the harness relays that reply to the user. Click the slide or Continue to reveal each of the eight message exchanges one at a time." },
-  { title: "System Prompt", component: SystemPromptSlide, frames: 240, description: "The harness includes a higher-priority system prompt: ‘You are a weather assistant. Answer weather questions only.’ It sends that instruction with the user's request, ‘What's your favorite movie?’ An example response is, ‘I can help with weather questions.’ The system prompt guides behaviour; it does not guarantee accuracy or compliance." },
-  { title: "Instructions", component: InstructionsSlide, frames: 240, description: "The harness combines reusable Markdown instructions in writing-helper.md—use plain language and keep it under three sentences—with the current request, ‘Explain photosynthesis simply,’ and sends both to the model. The user could change the request next time to ‘Explain gravity simply’ while reusing the file. This is one pattern; harnesses may load instructions differently." },
-  { title: "RAG", component: RAGSlide, frames: 270, description: "The user asks, ‘How many days can I work remotely?’ In this example, the harness retrieves the relevant SharePoint article ‘Remote work policy’ for each request and adds the excerpt ‘Up to 2 days per week, with manager approval’ to the context before asking the model. The model gives an example response and cites that article. RAG implementations vary." },
-  { title: "Tools", component: ToolsSlide, frames: 270, description: "The user asks, ‘Will it rain in Oslo?’ The harness sends this request to the model as input 1. The model responds with the tool call get_weather({city: 'Oslo'}) as output 1. After checking access, the harness runs the function through a weather service and sends the conversation so far back to the model as input 2: the original user request, the model's prior get_weather tool call, and the tool result, ‘8°C · Rain.’ The model gives the final answer, ‘Rain expected in Oslo. Bring a raincoat,’ as output 2, and the harness relays it to the user. Tools can wrap functions, shell commands, or external services; only permitted actions should be exposed." },
-  { title: "MCP", component: MCPSlide, frames: 270, description: "The user asks, ‘Find a free room at 2pm.’ The harness sends the full request to the model. The model returns the tool request find_room({time: '2pm'}); the harness's MCP client discovers the tools exposed by a third-party Workspace MCP server and calls find_room. The server also exposes check_availability. On the model's second input, the harness resends the conversation so far: the original user request, the model's prior tool call, and the tool result, ‘Cedar room · available’—not just the tool result by itself. The model produces the final answer, ‘Cedar room is free,’ and the harness relays it to the user. MCP connections may use remote HTTP or a local process. Authentication is used when required, not for every server. MCP servers may expose capabilities beyond tools." },
-  { title: "Session", component: SessionSlide, frames: 270, description: "A session groups related turns and may keep history or state between interactions. In this example, session trip-42 contains an earlier exchange: the user says they are visiting Oslo next week, and the assistant says it can help plan the trip. Later, the user asks what to pack. The harness selects the relevant earlier detail and sends it with the current question to the model, which gives the example reply, ‘Pack layers and a rain jacket.’ A session may persist across turns, but storage and retention vary, and the harness decides which context to send to the model." },
-  { title: "Agents", component: AgentsSlide, frames: 270, description: "The user asks for an Oslo weekend plan and says they like walking. Agent 1, the Trip Planner, has a role, instructions to make a concise itinerary that adapts to weather, tools including a map and itinerary builder, and context about Oslo, June 12–14, and the user's preference for walking. It delegates a forecast task to Agent 2, the Weather Scout. The second agent has its own role and instructions, receives the scoped context Oslo, June 12–14, and uses a forecast service. Its illustrative result is rain Friday and clearer weather Saturday. The Trip Planner uses that result to suggest walking on the clearer day and keeping indoor plans for rain. Agents may use separate contexts; packaging and orchestration vary by system." },
-  { title: "Agent Loop", component: AgentLoopSlide, frames: 270, description: "The user asks for a kilometres-to-miles converter and a check using 10 km. In this example, the agent tries miles = kilometres × 1.6; the test runner reports 16.0 miles instead of about 6.2, so the agent adjusts the formula. It tries × 0.60, gets 6.0 and fails the same check, then adjusts to × 0.62. The test runner reports 6.2 miles and passes. The feedback from each check returns to guide the next attempt; after the passing check the loop ends. Agent loops may stop for other reasons or limits, and implementations vary." },
-  { title: "Hosted Harness", component: HostedHarnessSlide, frames: 270, description: "An application sends a support-ticket summary request to a remote endpoint for a hosted agent service. Inside the service boundary, the hosted harness coordinates the request, context, and model call. The model returns an example summary to the harness, which sends the reply back to the application. This illustrates one hosted pattern; hosting arrangements, model options, and data handling vary by provider." },
+  { title: "Model", component: ModelSlide, frames: 180, stepFrames: [72, 135], description: "A model is a black box. The input ‘Say hello’ is split into illustrative tokens. With sampling, the model may produce different outputs, such as ‘Hello!’ or ‘Hi!’" },
+  { title: "Context", component: ContextSlide, frames: 210, stepFrames: [45, 93, 132, 147], description: "The context window is the limited information a model can consider at once, measured in tokens. One example input is: ‘I live in Oslo. I enjoy hiking, cooking, and reading. What city do I live in?’ As the input appears, it fills part of the window; the fill level is illustrative. In long inputs, relevant details can be harder to use. At the limit, content may be trimmed or the request rejected." },
+  { title: "Harness", component: HarnessSlide, frames: 270, stepFrames: [39, 72, 102, 132, 162, 192, 222, 252], description: "The harness is software between the user and the model. First, the user sends ‘I live in Oslo’ and the model replies, ‘Got it.’ Later, when the user asks ‘Where do I live?’, the harness resends the full conversation so far: the old message, the model's first reply, and the new question. The model answers ‘Oslo,’ and the harness relays that reply to the user." },
+  { title: "System Prompt", component: SystemPromptSlide, frames: 240, stepFrames: [66, 90, 132, 162, 195, 210], description: "The harness includes a higher-priority system prompt: ‘You are a weather assistant. Answer weather questions only.’ It sends that instruction with the user's request, ‘What's your favorite movie?’ An example response is, ‘I can help with weather questions.’ The system prompt guides behaviour; it does not guarantee accuracy or compliance." },
+  { title: "Instructions", component: InstructionsSlide, frames: 240, stepFrames: [69, 144, 174, 213], description: "The harness combines reusable Markdown instructions in writing-helper.md—use plain language and keep it under three sentences—with the current request, ‘Explain photosynthesis simply,’ and sends both to the model. The user could change the request next time to ‘Explain gravity simply’ while reusing the file. This is one pattern; harnesses may load instructions differently." },
+  { title: "RAG", component: RAGSlide, frames: 270, stepFrames: [51, 105, 162, 201, 225], description: "The user asks, ‘How many days can I work remotely?’ In this example, the harness retrieves the relevant SharePoint article ‘Remote work policy’ for each request and adds the excerpt ‘Up to 2 days per week, with manager approval’ to the context before asking the model. The model gives an example response and cites that article. RAG implementations vary." },
+  { title: "Tools", component: ToolsSlide, frames: 270, stepFrames: [63, 96, 165, 210, 243], description: "The user asks, ‘Will it rain in Oslo?’ The harness sends this request to the model as input 1. The model responds with the tool call get_weather({city: 'Oslo'}) as output 1. After checking access, the harness runs the function through a weather service and sends the conversation so far back to the model as input 2: the original user request, the model's prior get_weather tool call, and the tool result, ‘8°C · Rain.’ The model gives the final answer, ‘Rain expected in Oslo. Bring a raincoat,’ as output 2, and the harness relays it to the user. Tools can wrap functions, shell commands, or external services; only permitted actions should be exposed." },
+  { title: "MCP", component: MCPSlide, frames: 270, stepFrames: [36, 81, 117, 162, 198, 231], description: "The user asks, ‘Find a free room at 2pm.’ The harness sends the full request to the model. The model returns the tool request find_room({time: '2pm'}); the harness's MCP client discovers the tools exposed by a third-party Workspace MCP server and calls find_room. The server also exposes check_availability. On the model's second input, the harness resends the conversation so far: the original user request, the model's prior tool call, and the tool result, ‘Cedar room · available’—not just the tool result by itself. The model produces the final answer, ‘Cedar room is free,’ and the harness relays it to the user. MCP connections may use remote HTTP or a local process. Authentication is used when required, not for every server. MCP servers may expose capabilities beyond tools." },
+  { title: "Session", component: SessionSlide, frames: 270, stepFrames: [57, 90, 159, 210, 234], description: "A session groups related turns and may keep history or state between interactions. In this example, session trip-42 contains an earlier exchange: the user says they are visiting Oslo next week, and the assistant says it can help plan the trip. Later, the user asks what to pack. The harness selects the relevant earlier detail and sends it with the current question to the model, which gives the example reply, ‘Pack layers and a rain jacket.’ A session may persist across turns, but storage and retention vary, and the harness decides which context to send to the model." },
+  { title: "Agents", component: AgentsSlide, frames: 270, stepFrames: [66, 126, 195, 222, 240], description: "The user asks for an Oslo weekend plan and says they like walking. Agent 1, the Trip Planner, has a role, instructions to make a concise itinerary that adapts to weather, tools including a map and itinerary builder, and context about Oslo, June 12–14, and the user's preference for walking. It delegates a forecast task to Agent 2, the Weather Scout. The second agent has its own role and instructions, receives the scoped context Oslo, June 12–14, and uses a forecast service. Its illustrative result is rain Friday and clearer weather Saturday. The Trip Planner uses that result to suggest walking on the clearer day and keeping indoor plans for rain. Agents may use separate contexts; packaging and orchestration vary by system." },
+  { title: "Agent Loop", component: AgentLoopSlide, frames: 270, stepFrames: [35, 59, 96, 123, 168, 195, 240], description: "The user asks for a kilometres-to-miles converter and a check using 10 km. In this example, the agent tries miles = kilometres × 1.6; the test runner reports 16.0 miles instead of about 6.2, so the agent adjusts the formula. It tries × 0.60, gets 6.0 and fails the same check, then adjusts to × 0.62. The test runner reports 6.2 miles and passes. The feedback from each check returns to guide the next attempt; after the passing check the loop ends. Agent loops may stop for other reasons or limits, and implementations vary." },
+  { title: "Hosted Harness", component: HostedHarnessSlide, frames: 270, stepFrames: [54, 99, 165, 201, 240], description: "An application sends a support-ticket summary request to a remote endpoint for a hosted agent service. Inside the service boundary, the hosted harness coordinates the request, context, and model call. The model returns an example summary to the harness, which sends the reply back to the application. This illustrates one hosted pattern; hosting arrangements, model options, and data handling vary by provider." },
 ];
-
-const harnessStepEndFrames = [39, 72, 102, 132, 162, 192, 222, 252];
 
 const Presentation = () => {
   const [index, setIndex] = useState(0);
@@ -69,7 +67,7 @@ const Presentation = () => {
   }, [index, reducedMotion]);
 
   useEffect(() => {
-    if (index !== 2 || reducedMotion || !player.current) return;
+    if (reducedMotion || !player.current) return;
     const currentPlayer = player.current;
     const onFrameUpdate = ({ detail: { frame } }: { detail: { frame: number } }) => {
       const target = targetFrame.current;
@@ -82,49 +80,44 @@ const Presentation = () => {
     };
     currentPlayer.addEventListener("frameupdate", onFrameUpdate);
     return () => currentPlayer.removeEventListener("frameupdate", onFrameUpdate);
-  }, [index, reducedMotion]);
+  }, [reducedMotion, slide]);
 
   const playNextStep = useCallback(() => {
-    if (index !== 2 || reducedMotion || isStepPlaying) return;
-    const endFrame = harnessStepEndFrames[animationStep];
+    if (reducedMotion || isStepPlaying) return;
+    const endFrame = slide.stepFrames[animationStep];
     if (endFrame === undefined || !player.current) return;
     targetFrame.current = endFrame;
     setIsStepPlaying(true);
     player.current.play();
-  }, [animationStep, index, isStepPlaying, reducedMotion]);
+  }, [animationStep, isStepPlaying, reducedMotion, slide]);
 
   const replay = () => {
-    if (index === 2) {
-      targetFrame.current = null;
-      player.current?.pause();
-      player.current?.seekTo(0);
-      setAnimationStep(0);
-      setIsStepPlaying(false);
-      return;
-    }
+    targetFrame.current = null;
+    player.current?.pause();
     player.current?.seekTo(0);
-    player.current?.play();
+    setAnimationStep(0);
+    setIsStepPlaying(false);
   };
 
   return (
     <main className="presentation">
       <header className="topbar"><span>AI AGENTS <span className="topbar-muted">/ THE BASICS</span></span><span>AN INTERACTIVE PRESENTATION</span></header>
       <section aria-label={`Slide ${index + 1}: ${slide.title}`} className="stage">
-        <div aria-hidden="true" onClick={index === 2 ? playNextStep : undefined}>
-          <Player key={`${index}-${reducedMotion}`} ref={player} component={slide.component} durationInFrames={slide.frames} compositionWidth={1600} compositionHeight={900} fps={30} autoPlay={!reducedMotion && index !== 2} initialFrame={reducedMotion ? slide.frames - 1 : 0} moveToBeginningWhenEnded={false} style={{ width: "100%", aspectRatio: "16 / 9", cursor: index === 2 && !reducedMotion && animationStep < harnessStepEndFrames.length ? "pointer" : "default" }} />
+        <div aria-hidden="true" onClick={playNextStep}>
+          <Player key={`${index}-${reducedMotion}`} ref={player} component={slide.component} durationInFrames={slide.frames} compositionWidth={1600} compositionHeight={900} fps={30} autoPlay={false} initialFrame={reducedMotion ? slide.frames - 1 : 0} moveToBeginningWhenEnded={false} style={{ width: "100%", aspectRatio: "16 / 9", cursor: !reducedMotion && animationStep < slide.stepFrames.length ? "pointer" : "default" }} />
         </div>
-        <p className="sr-only">{slide.description}</p>
+        <p className="sr-only">{slide.description} Click the slide or Continue to reveal one animation step at a time.</p>
       </section>
       <nav className="controls" aria-label="Slide navigation">
         <div className="slide-status" aria-live="polite"><strong>{String(index + 1).padStart(2, "0")}</strong><span> / 12</span><span className="status-title">{slide.title}</span></div>
         <div className="buttons">
-          <button type="button" onClick={replay} disabled={reducedMotion}>{index === 2 ? "Restart steps" : "Replay animation"}</button>
-          {index === 2 && !reducedMotion && <button type="button" onClick={playNextStep} disabled={animationStep >= harnessStepEndFrames.length} aria-live="polite">{isStepPlaying ? `Playing step ${animationStep + 1}…` : animationStep >= harnessStepEndFrames.length ? "All steps shown" : `Continue · ${animationStep + 1}/8`}</button>}
+          <button type="button" onClick={replay} disabled={reducedMotion}>Restart steps</button>
+          {!reducedMotion && <button type="button" onClick={playNextStep} disabled={animationStep >= slide.stepFrames.length} aria-live="polite">{isStepPlaying ? `Playing step ${animationStep + 1}…` : animationStep >= slide.stepFrames.length ? "All steps shown" : `Continue · ${animationStep + 1}/${slide.stepFrames.length}`}</button>}
           <button type="button" onClick={() => move(-1)} disabled={index === 0}>← Previous</button>
           <button className="next" type="button" onClick={() => move(1)} disabled={index === slides.length - 1}>Next →</button>
         </div>
       </nav>
-      <p className="hint">{index === 2 && !reducedMotion ? "Click the slide or Continue to play each exchange. Use arrow keys to navigate slides." : "Use the arrow keys to navigate."}</p>
+      <p className="hint">{!reducedMotion ? "Click the slide or Continue to play each animation step. Use arrow keys to navigate slides." : "Use the arrow keys to navigate slides."}</p>
     </main>
   );
 };

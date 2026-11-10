@@ -14,6 +14,7 @@
 - [x] **done** — Presentation shell: responsive Remotion player, manual previous/next controls, keyboard navigation, and reduced-motion support. Slides are added after review.
 - [x] **done** — Shared visual language and slide layout.
 - [x] **done** — Document how to run and present the deck.
+- [x] **done** — Add click-triggered animation steps to all 12 slides in the presentation player; retain slide navigation, restart, and reduced-motion behavior; document the controls in README.md; render and inspect initial, in-progress, and final frames for each slide; run lint and build. Interactive browser controls could not be exercised here. **Awaiting review.**
 
 ## Slides
 

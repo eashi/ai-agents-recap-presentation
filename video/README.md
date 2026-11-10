@@ -10,11 +10,12 @@ npm install
 npm run present
 ```
 
-Open the local URL printed by Vite. Each slide plays once and stays on screen.
-Use the Previous and Next buttons or the left and right arrow keys to navigate;
-Replay animation plays the current slide again. When reduced motion is enabled
-in the operating system, the slide opens on its final frame instead. Only the
-slides already built are available; the next slide is added after review.
+Open the local URL printed by Vite. Each slide pauses between animation steps.
+Click the slide or **Continue** to play the next step; Continue is keyboard
+accessible. **Restart steps** returns to the first step. Use the Previous and
+Next buttons or the left and right arrow keys to navigate slides. With reduced
+motion enabled in the operating system, slides open on their final frame and
+step playback is disabled. All 12 planned slides are included.
 
 For editing the slide animation directly, run `npm run dev` to open Remotion Studio.
 

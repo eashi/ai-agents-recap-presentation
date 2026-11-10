@@ -14,7 +14,7 @@ const ToolsFlow: React.FC = () => {
           <div style={{ color: "#006b62", fontSize: 13, fontWeight: 700, letterSpacing: 1 }}>REQUEST</div>
           <div style={{ marginTop: 8, fontSize: 22, lineHeight: 1.25, fontWeight: 700 }}>“Will it rain in Oslo?”</div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 211, width: 256, height: 166, padding: "14px", boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 11, opacity: appear(7.25) }}>
+        <div style={{ position: "absolute", left: 20, top: 211, width: 256, height: 166, padding: "14px", boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 11, opacity: appear(7.65) }}>
           <div style={{ color: "#425a69", fontSize: 13, fontWeight: 700, letterSpacing: 1 }}>FINAL ANSWER</div>
           <div style={{ marginTop: 9, color: "#006b62", fontSize: 21, lineHeight: 1.3, fontWeight: 700 }}>“Rain expected in Oslo. Bring a raincoat.”</div>
         </div>
@@ -35,7 +35,7 @@ const ToolsFlow: React.FC = () => {
           <div style={{ color: "#9de2d1", fontSize: 13, fontWeight: 700, letterSpacing: 1 }}>3 · SEND FULL CONVERSATION TO MODEL</div>
           <div style={{ marginTop: 4, fontSize: 17, fontWeight: 700 }}>Original request + tool call + 8°C · Rain</div>
         </div>
-        <div style={{ position: "absolute", left: 23, top: 356, width: 519, borderTop: "1px solid #52656b", paddingTop: 10, color: "#9de2d1", fontSize: 14, fontWeight: 700, letterSpacing: 1, opacity: appear(6.8) }}>
+        <div style={{ position: "absolute", left: 23, top: 356, width: 519, borderTop: "1px solid #52656b", paddingTop: 10, color: "#9de2d1", fontSize: 14, fontWeight: 700, letterSpacing: 1, opacity: appear(6.6) }}>
           4 · ROUTE THE MODEL’S FINAL ANSWER TO THE USER
         </div>
       </div>
@@ -64,8 +64,8 @@ const ToolsFlow: React.FC = () => {
       <FlowArrow x1={1050} y1={424.5} x2={1170} y2={424.5} timings={[[1.25, 1.85]]} />
       <FlowArrow x1={1170} y1={512.5} x2={1050} y2={512.5} timings={[[2.35, 3.05]]} />
       <FlowArrow x1={1050} y1={595.5} x2={1170} y2={595.5} timings={[[4.7, 5.4]]} />
-      <FlowArrow x1={1170} y1={684.5} x2={1050} y2={684.5} timings={[[6.45, 7.05]]} />
-      <FlowArrow x1={485} y1={684.5} x2={400} y2={684.5} timings={[[7.05, 7.65]]} />
+      <FlowArrow x1={1170} y1={684.5} x2={1050} y2={684.5} timings={[[6.45, 7]]} />
+      <FlowArrow x1={485} y1={684.5} x2={400} y2={684.5} timings={[[7.15, 7.65]]} />
 
       <div style={{ position: "absolute", left: 100, top: 797, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 17, display: "flex", alignItems: "center", gap: 13, opacity: appear(7.7) }}>
         <div style={{ marginRight: 5, color: "#425a69", fontSize: 16, fontWeight: 700 }}>TOOLS CAN WRAP</div>
