@@ -12,6 +12,7 @@ import { MCPSlide } from "./MCPSlide";
 import { SessionSlide } from "./SessionSlide";
 import { AgentsSlide } from "./AgentsSlide";
 import { AgentLoopSlide } from "./AgentLoopSlide";
+import { HostedHarnessSlide } from "./HostedHarnessSlide";
 import "./presentation.css";
 
 const slides = [
@@ -26,6 +27,7 @@ const slides = [
   { title: "Session", component: SessionSlide, frames: 270, description: "A session groups related turns and may keep history or state between interactions. In this example, session trip-42 contains an earlier exchange: the user says they are visiting Oslo next week, and the assistant says it can help plan the trip. Later, the user asks what to pack. The harness selects the relevant earlier detail and sends it with the current question to the model, which gives the example reply, ‘Pack layers and a rain jacket.’ A session may persist across turns, but storage and retention vary, and the harness decides which context to send to the model." },
   { title: "Agents", component: AgentsSlide, frames: 270, description: "The user asks for an Oslo weekend plan and says they like walking. Agent 1, the Trip Planner, has a role, instructions to make a concise itinerary that adapts to weather, tools including a map and itinerary builder, and context about Oslo, June 12–14, and the user's preference for walking. It delegates a forecast task to Agent 2, the Weather Scout. The second agent has its own role and instructions, receives the scoped context Oslo, June 12–14, and uses a forecast service. Its illustrative result is rain Friday and clearer weather Saturday. The Trip Planner uses that result to suggest walking on the clearer day and keeping indoor plans for rain. Agents may use separate contexts; packaging and orchestration vary by system." },
   { title: "Agent Loop", component: AgentLoopSlide, frames: 270, description: "The user asks for a kilometres-to-miles converter and a check using 10 km. In this example, the agent tries miles = kilometres × 1.6; the test runner reports 16.0 miles instead of about 6.2, so the agent adjusts the formula. It tries × 0.60, gets 6.0 and fails the same check, then adjusts to × 0.62. The test runner reports 6.2 miles and passes. The feedback from each check returns to guide the next attempt; after the passing check the loop ends. Agent loops may stop for other reasons or limits, and implementations vary." },
+  { title: "Hosted Harness", component: HostedHarnessSlide, frames: 270, description: "An application sends a support-ticket summary request to a remote endpoint for a hosted agent service. Inside the service boundary, the hosted harness coordinates the request, context, and model call. The model returns an example summary to the harness, which sends the reply back to the application. This illustrates one hosted pattern; hosting arrangements, model options, and data handling vary by provider." },
 ];
 
 const Presentation = () => {
@@ -75,7 +77,7 @@ const Presentation = () => {
           <button className="next" type="button" onClick={() => move(1)} disabled={index === slides.length - 1}>Next →</button>
         </div>
       </nav>
-      <p className="hint">Use the arrow keys to navigate. More slides will be added after review.</p>
+      <p className="hint">Use the arrow keys to navigate.</p>
     </main>
   );
 };

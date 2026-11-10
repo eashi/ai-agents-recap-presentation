@@ -18,6 +18,7 @@
 ## Slides
 
 1. **Model** — A black box accepts input tokens and produces output tokens. Animate a simple example, then show that the same prompt can produce different answers (depending on sampling/settings). **Implementation: done. Approved to proceed.**
+    - [x] **done** — Turn the connectors into directional arrows, align the moving signals, and fade them on arrival so the arrowheads remain visible. Inspect initial, in-progress, and held final frames; run lint and build. Navigation and reduced-motion behavior were reviewed in code; interactive browser checks remain outstanding. **Awaiting review before revising another slide.**
 2. **Context** — Visualize a finite context window filling with a single input; explain that relevant details can be harder to use in long inputs and that the window has limits. **Implementation: done. Approved to proceed.**
     - [x] **done** — Fix playback to hold the final frame instead of resetting.
    - [x] **done** — Revise the example and accessible description to focus on input without introducing conversation history; restore automatic playback on navigation.
@@ -65,7 +66,12 @@
     - [x] **done** — Show three attempts, with each failed test feeding back to the agent and a passing validation ending the loop.
     - [x] **done** — Update the accessible description; preserve Remotion Studio/player registration, manual navigation, and reduced-motion behavior.
     - [x] **done** — Inspect initial, in-progress, and held final frames; run lint and build checks. Interactive browser controls could not be exercised here. Pause for review.
-12. **Hosted Harness** — Show the harness running as a managed/hosted service around the model, with the application connecting remotely. Define the example with the user during review if a particular platform is desired. **Review after implementation.**
+12. **Hosted Harness** — Use a platform-neutral example to show an application connecting to a hosted agent endpoint, the managed harness coordinating a model call, and the reply returning to the application. Clarify that the service manages the harness runtime, while hosting details and capabilities vary by provider. **Implementation: done. Awaiting your review.**
+    - [x] **done** — Show the application request and response flowing over a remote connection to a hosted service.
+    - [x] **done** — Show the hosted harness coordinating a model call inside a clearly marked service boundary; avoid implying a specific platform or universal hosting arrangement.
+    - [x] **done** — Add a concise caveat that hosting, model options, and data handling vary by provider.
+    - [x] **done** — Register the slide in Remotion Studio and the presentation player with an accessible description; preserve manual navigation and reduced-motion behavior.
+    - [x] **done** — Render and inspect the initial, in-progress, and held final frames; verify navigation and reduced-motion integration in the player code; run lint and build checks. Interactive browser controls could not be exercised here. Pause for review.
 
 ## Verification per slide
 
@@ -80,3 +86,4 @@
 - [x] **done for Slide 9** — Verify the two-turn session example, selected session context, accurate persistence caveat, Studio/player registration, accessible description, and existing navigation/reduced-motion integration; render and inspect initial, in-progress, and held final frames; run lint and build checks. Interactive browser controls could not be exercised here. Awaiting review.
 - [x] **done for Slide 10** — Verify the agent role/instructions/tools/context and scoped delegation example, returned result, separate-context and variable-orchestration caveat, Studio/player registration, accessible description, and existing navigation/reduced-motion integration; render and inspect initial, delegation, result, and held final frames; run lint and build checks. Interactive browser controls could not be exercised here. Awaiting review.
 - [x] **done for Slide 11** — After review revision, verify three iterative converter attempts, failed-test feedback returning to the agent, the passing result and stopping note, Studio/player registration, accessible description, and existing navigation/reduced-motion integration; render and inspect initial, in-progress, and held final frames; run lint and build checks. Interactive browser controls could not be exercised here. Awaiting review.
+- [x] **done for Slide 12** — Verify the remote application request/reply, hosted service boundary, harness-to-model round trip, provider-variation caveat, Studio/player registration, accessible description, and existing navigation/reduced-motion integration; render and inspect initial, in-progress, and held final frames; run lint and build checks. Interactive browser controls could not be exercised here. Awaiting review.

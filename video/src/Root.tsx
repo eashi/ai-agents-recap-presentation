@@ -10,6 +10,7 @@ import { MCPSlide } from "./MCPSlide";
 import { SessionSlide } from "./SessionSlide";
 import { AgentsSlide } from "./AgentsSlide";
 import { AgentLoopSlide } from "./AgentLoopSlide";
+import { HostedHarnessSlide } from "./HostedHarnessSlide";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -97,6 +98,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="11-Agent-Loop"
         component={AgentLoopSlide}
+        durationInFrames={270}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="12-Hosted-Harness"
+        component={HostedHarnessSlide}
         durationInFrames={270}
         fps={30}
         width={1600}

@@ -25,21 +25,24 @@ const Token: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 const MovingSignals: React.FC = () => {
   const frame = useCurrentFrame();
-  const left = interpolate(frame, [12, 65], [494, 620], {
+  const left = interpolate(frame, [12, 65], [490, 604], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const right = interpolate(frame, [78, 135], [966, 1092], {
+  const right = interpolate(frame, [78, 135], [964, 1078], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   return (
     <>
-      <div style={{ position: "absolute", top: 437, left: 486, width: 140, height: 4, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", top: 437, left: 960, width: 140, height: 4, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", top: 428, left, width: 22, height: 22, borderRadius: "50%", background: teal }} />
-      <div style={{ position: "absolute", top: 428, left: right, width: 22, height: 22, borderRadius: "50%", background: teal, opacity: frame >= 78 ? 1 : 0 }} />
+      {[486, 960].map((x) => (
+        <svg key={x} aria-hidden="true" width="140" height="22" viewBox="0 0 140 22" style={{ position: "absolute", top: 428, left: x }}>
+          <path d="M 2 11 H 136 M 126 5 L 136 11 L 126 17" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ))}
+      <div style={{ position: "absolute", top: 428, left, width: 22, height: 22, borderRadius: "50%", background: teal, opacity: interpolate(frame, [65, 74], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />
+      <div style={{ position: "absolute", top: 428, left: right, width: 22, height: 22, borderRadius: "50%", background: teal, opacity: frame >= 78 ? interpolate(frame, [135, 144], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0 }} />
     </>
   );
 };
