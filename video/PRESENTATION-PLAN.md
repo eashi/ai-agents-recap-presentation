@@ -37,9 +37,10 @@
     - [x] **done** — Create a concrete example showing a user request, retrieval of a relevant SharePoint article, and the retrieved excerpt added to the model context.
     - [x] **done** — Register the slide in Remotion Studio and the presentation player with an accessible description; the player uses the existing manual navigation and reduced-motion behavior. Interactive browser controls could not be exercised here.
     - [x] **done** — Preview the initial, animated, and final frames; run lint and build checks. Pause for review.
-7. **Tools** — Keep the Model on the right, show the user request and final reply, and make the full Model exchange explicit: user request in, tool call out, tool result in, final answer out. The harness checks access and executes the tool. Also note that tools can wrap shell commands or external resources, with appropriate permissions. **Implementation: done. Awaiting your review.**
+7. **Tools** — Keep the Model on the right, show the user request and final reply, and make the full Model exchange explicit: user request in, tool call out, conversation so far (original request, prior tool call, and tool result) in, final answer out. The harness checks access and executes the tool. Also note that tools can wrap shell commands or external resources, with appropriate permissions. **Implementation: done. Awaiting your review.**
     - [x] **done** — Keep the established layout with the Model on the right; show the user's request and the final reply.
-    - [x] **done** — Show both Model inputs (user request, tool result) and both outputs (tool call, final answer), in sequence through the harness.
+    - [x] **done** — Show the original user request, prior tool call, and tool result together in the Model's second input and accessible description.
+    - [x] **done** — Show both Model outputs (tool call, final answer), in sequence through the harness.
     - [x] **done** — Note that tools can wrap functions, shell commands, or external services, and access should be permissioned.
     - [x] **done** — Preserve Remotion Studio and player registration, accessible description, manual navigation, keyboard controls, and reduced-motion behavior.
     - [x] **done** — Preview the revised initial, in-progress, and final frames; run lint and build checks. Pause for review.

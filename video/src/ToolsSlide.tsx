@@ -36,8 +36,8 @@ const ToolsFlow: React.FC = () => {
           <div style={{ marginTop: 5, color: "#d2dedb", fontSize: 15 }}>Weather service · allowed</div>
         </div>
         <div style={{ position: "absolute", left: 23, top: 266, width: 519, height: 70, padding: "11px 15px", boxSizing: "border-box", border: "1px solid #648c85", borderRadius: 11, background: "#1c2b33", opacity: appear(4.55) }}>
-          <div style={{ color: "#9de2d1", fontSize: 13, fontWeight: 700, letterSpacing: 1 }}>3 · RETURN TOOL RESULT TO MODEL</div>
-          <div style={{ marginTop: 4, fontSize: 18, fontWeight: 700 }}>8°C · Rain</div>
+          <div style={{ color: "#9de2d1", fontSize: 13, fontWeight: 700, letterSpacing: 1 }}>3 · SEND FULL CONVERSATION TO MODEL</div>
+          <div style={{ marginTop: 4, fontSize: 17, fontWeight: 700 }}>Original request + tool call + 8°C · Rain</div>
         </div>
         <div style={{ position: "absolute", left: 23, top: 356, width: 519, borderTop: "1px solid #52656b", paddingTop: 10, color: "#9de2d1", fontSize: 14, fontWeight: 700, letterSpacing: 1, opacity: appear(6.8) }}>
           4 · ROUTE THE MODEL’S FINAL ANSWER TO THE USER
@@ -46,21 +46,21 @@ const ToolsFlow: React.FC = () => {
 
       <div style={{ position: "absolute", left: 1170, top: 330, width: 330, height: 420, padding: 20, boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 20, background: "#ffffff" }}>
         <div style={{ color: "#425a69", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
-        <div style={{ position: "absolute", left: 20, top: 58, width: 286, height: 67, padding: "9px 11px", boxSizing: "border-box", borderRadius: 9, background: "#edf4f1", opacity: appear(1.6) }}>
+        <div style={{ position: "absolute", left: 20, top: 58, width: 286, height: 62, padding: "8px 11px", boxSizing: "border-box", borderRadius: 9, background: "#edf4f1", opacity: appear(1.6) }}>
           <div style={{ color: "#006b62", fontSize: 12, fontWeight: 700, letterSpacing: 0.6 }}>INPUT 1 · USER REQUEST</div>
           <div style={{ marginTop: 4, fontSize: 16, fontWeight: 700 }}>Will it rain in Oslo?</div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 133, width: 286, height: 83, padding: "9px 11px", boxSizing: "border-box", borderRadius: 9, background: "#edf4f1", opacity: appear(2.3) }}>
+        <div style={{ position: "absolute", left: 20, top: 128, width: 286, height: 76, padding: "8px 11px", boxSizing: "border-box", borderRadius: 9, background: "#edf4f1", opacity: appear(2.3) }}>
           <div style={{ color: "#006b62", fontSize: 12, fontWeight: 700, letterSpacing: 0.6 }}>OUTPUT 1 · TOOL CALL</div>
           <div style={{ marginTop: 5, color: "#172a3a", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 16, lineHeight: 1.2, fontWeight: 700, whiteSpace: "pre-line" }}>{`get_weather({\n  city: "Oslo" })`}</div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 224, width: 286, height: 67, padding: "9px 11px", boxSizing: "border-box", borderRadius: 9, background: "#edf4f1", opacity: appear(4.95) }}>
-          <div style={{ color: "#006b62", fontSize: 12, fontWeight: 700, letterSpacing: 0.6 }}>INPUT 2 · TOOL RESULT</div>
-          <div style={{ marginTop: 4, fontSize: 17, fontWeight: 700 }}>8°C · Rain</div>
+        <div style={{ position: "absolute", left: 20, top: 212, width: 286, height: 96, padding: "8px 11px", boxSizing: "border-box", borderRadius: 9, background: "#edf4f1", opacity: appear(4.95) }}>
+          <div style={{ color: "#006b62", fontSize: 12, fontWeight: 700, letterSpacing: 0.6 }}>INPUT 2 · FULL CONVERSATION</div>
+          <div style={{ marginTop: 4, fontSize: 14, lineHeight: 1.22, fontWeight: 700, whiteSpace: "pre-line" }}>{`User: “Will it rain in Oslo?”\nAssistant call: get_weather(Oslo)\nTool result: 8°C · Rain`}</div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 299, width: 286, height: 98, padding: "9px 11px", boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 9, opacity: appear(6.55) }}>
+        <div style={{ position: "absolute", left: 20, top: 316, width: 286, height: 92, padding: "8px 11px", boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 9, opacity: appear(6.55) }}>
           <div style={{ color: "#425a69", fontSize: 12, fontWeight: 700, letterSpacing: 0.6 }}>OUTPUT 2 · FINAL ANSWER</div>
-          <div style={{ marginTop: 5, color: "#006b62", fontSize: 17, lineHeight: 1.22, fontWeight: 700 }}>“Rain expected in Oslo. Bring a raincoat.”</div>
+          <div style={{ marginTop: 4, color: "#006b62", fontSize: 16, lineHeight: 1.2, fontWeight: 700 }}>“Rain expected in Oslo. Bring a raincoat.”</div>
         </div>
       </div>
 
