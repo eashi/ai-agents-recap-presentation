@@ -44,7 +44,12 @@
     - [x] **done** — Note that tools can wrap functions, shell commands, or external services, and access should be permissioned.
     - [x] **done** — Preserve Remotion Studio and player registration, accessible description, manual navigation, keyboard controls, and reduced-motion behavior.
     - [x] **done** — Preview the revised initial, in-progress, and final frames; run lint and build checks. Pause for review.
-8. **MCP** — Show a harness connecting to a third-party MCP server that exposes tools, often through HTTP or a local process. Show authentication where needed; it is not mandatory for all MCP servers. **Review after implementation.**
+8. **MCP** — Show the model requesting a tool, the harness connecting to a third-party MCP server that exposes tools, and the result returning to the model. Include HTTP (remote) or local-process connection options, and clarify that authentication is not mandatory for every MCP server. **Implementation: done. Awaiting your review.**
+    - [x] **done** — Add the Model as an explicit node and show its tool request and returned result flowing through the harness.
+    - [x] **done** — Create a concrete example showing a harness MCP client discovering and calling a tool exposed by a third-party server.
+    - [x] **done** — Show HTTP (remote) and local-process connection options, and label authentication as conditional.
+    - [x] **done** — Register the slide in Remotion Studio and the presentation player with an accessible description; preserve manual navigation and reduced-motion behavior.
+    - [x] **done** — Render and review initial, in-progress, and held final frames; verify navigation and reduced-motion integration; run lint and build checks. Interactive browser controls could not be exercised here. Pause for review.
 9. **Session** — Show how related turns, history and state are grouped into a session and may persist between interactions. **Review after implementation.**
 10. **Agents** — Combine role, instructions, tools and context into an agent; show one agent delegating to another, each with its own context. Packaging and orchestration vary by system. **Review after implementation.**
 11. **Agent Loop** — Animate a cycle: model decides → tool runs → result returns → model continues, until a final answer or stopping condition. **Review after implementation.**
@@ -59,3 +64,4 @@
 - [x] **done for Slide 3** — Check the old-message send, follow-up send, held final frame, browser navigation and reduced-motion behaviour; run lint and build checks. Awaiting review.
 - [x] **done for Slide 4** — Render and inspect initial, in-progress, and final frames; review navigation and reduced-motion integration; run lint and build checks. Interactive browser controls could not be exercised here. Awaiting review.
 - [x] **done for Slide 7** — After review revisions, render and inspect the initial, tool-call, tool-result, and final frames; verify Model-right layout, complete exchange, player registration, accessible description, and existing navigation/reduced-motion integration; run lint and build checks. Interactive browser controls could not be exercised here. Awaiting review.
+- [x] **done for Slide 8** — After review revision, render and inspect the initial, in-progress, and final frames; verify the Model’s tool request and returned result through the harness, MCP client/server flow, connection options, conditional authentication, player registration, accessible description, and existing navigation/reduced-motion integration; run lint and build checks. Interactive browser controls could not be exercised here. Awaiting review.

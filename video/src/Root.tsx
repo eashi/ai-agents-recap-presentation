@@ -6,6 +6,7 @@ import { SystemPromptSlide } from "./SystemPromptSlide";
 import { InstructionsSlide } from "./InstructionsSlide";
 import { RAGSlide } from "./RAGSlide";
 import { ToolsSlide } from "./ToolsSlide";
+import { MCPSlide } from "./MCPSlide";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -61,6 +62,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="07-Tools"
         component={ToolsSlide}
+        durationInFrames={270}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="08-MCP"
+        component={MCPSlide}
         durationInFrames={270}
         fps={30}
         width={1600}

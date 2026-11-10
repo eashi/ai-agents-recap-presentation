@@ -8,6 +8,7 @@ import { SystemPromptSlide } from "./SystemPromptSlide";
 import { InstructionsSlide } from "./InstructionsSlide";
 import { RAGSlide } from "./RAGSlide";
 import { ToolsSlide } from "./ToolsSlide";
+import { MCPSlide } from "./MCPSlide";
 import "./presentation.css";
 
 const slides = [
@@ -18,6 +19,7 @@ const slides = [
   { title: "Instructions", component: InstructionsSlide, frames: 240, description: "The harness combines reusable Markdown instructions in writing-helper.md—use plain language and keep it under three sentences—with the current request, ‘Explain photosynthesis simply,’ and sends both to the model. The user could change the request next time to ‘Explain gravity simply’ while reusing the file. This is one pattern; harnesses may load instructions differently." },
   { title: "RAG", component: RAGSlide, frames: 270, description: "The user asks, ‘How many days can I work remotely?’ In this example, the harness retrieves the relevant SharePoint article ‘Remote work policy’ for each request and adds the excerpt ‘Up to 2 days per week, with manager approval’ to the context before asking the model. The model gives an example response and cites that article. RAG implementations vary." },
   { title: "Tools", component: ToolsSlide, frames: 270, description: "The user asks, ‘Will it rain in Oslo?’ The harness sends this request to the model as input 1. The model responds with the tool call get_weather({city: 'Oslo'}) as output 1. After checking access, the harness runs the function through a weather service and sends the conversation so far back to the model as input 2: the original user request, the model's prior get_weather tool call, and the tool result, ‘8°C · Rain.’ The model gives the final answer, ‘Rain expected in Oslo. Bring a raincoat,’ as output 2, and the harness relays it to the user. Tools can wrap functions, shell commands, or external services; only permitted actions should be exposed." },
+  { title: "MCP", component: MCPSlide, frames: 270, description: "The user asks, ‘Find a free room at 2pm.’ The harness sends the request to the model. The model returns the tool request find_room({time: '2pm'}); the harness's MCP client discovers the tools exposed by a third-party Workspace MCP server and calls find_room. The server also exposes check_availability. The harness sends the result, ‘Cedar room · available,’ back to the model, which produces the final answer, ‘Cedar room is free.’ The harness relays it to the user. MCP connections may use remote HTTP or a local process. Authentication is used when required, not for every server. MCP servers may expose capabilities beyond tools." },
 ];
 
 const Presentation = () => {
