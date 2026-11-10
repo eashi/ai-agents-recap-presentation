@@ -2,7 +2,7 @@
 
 ## Working agreement
 
-- Build one slide at a time, then pause for your review before moving on.
+- Build one slide at a time, then pause for your review before moving on unless you explicitly request multiple slides without review pauses.
 - Mark completed implementation tasks **done**; review and approval remain separate.
 - Use short labels and concrete examples rather than paragraphs.
 - Slides are manually advanced: each animation plays once and holds until the presenter moves on. Provide clickable controls and keyboard navigation.
@@ -17,24 +17,30 @@
 
 ## Slides
 
+- [x] **done** — Replace the remaining directional connectors on slides 7–12 with integrated arrows and align their animated signals, including return paths on Session and Agents. Inspected initial, in-progress, and held final frames; lint and build pass. Navigation and reduced-motion behavior were reviewed in code; interactive browser checks remain outstanding. **Awaiting review.**
+
 1. **Model** — A black box accepts input tokens and produces output tokens. Animate a simple example, then show that the same prompt can produce different answers (depending on sampling/settings). **Implementation: done. Approved to proceed.**
     - [x] **done** — Turn the connectors into directional arrows, align the moving signals, and fade them on arrival so the arrowheads remain visible. Inspect initial, in-progress, and held final frames; run lint and build. Navigation and reduced-motion behavior were reviewed in code; interactive browser checks remain outstanding. **Awaiting review before revising another slide.**
 2. **Context** — Visualize a finite context window filling with a single input; explain that relevant details can be harder to use in long inputs and that the window has limits. **Implementation: done. Approved to proceed.**
     - [x] **done** — Fix playback to hold the final frame instead of resetting.
    - [x] **done** — Revise the example and accessible description to focus on input without introducing conversation history; restore automatic playback on navigation.
 3. **Harness** — User ↔ harness ↔ model; show an old message sent first, then resent with a new message. **Implementation: done. Approved to proceed.**
+   - [x] **done** — Add directional connector arrows aligned with the message and answer signals. Inspect initial, in-progress, and held final frames; run lint and build. Navigation and reduced-motion behavior were reviewed in code; interactive browser checks remain outstanding. **Awaiting review before revising another slide.**
    - [x] **done** — Show the old message sent to the model first; then show the harness resending it with the new message, with the answer returning through the harness.
    - [x] **done** — Keep the example focused on old and new chat messages, with no unrelated context.
    - [x] **done** — Update the accessible description; verify animation, navigation, reduced motion, lint, and build.
 4. **System Prompt** — The harness sends a higher-priority instruction, such as “You are a weather assistant. Answer weather questions only.” It guides behaviour, but is not a guarantee of accuracy or compliance. **Implementation: done. Approved to proceed.**
+    - [x] **done** — Align the moving signals with directional connector arrows. Inspect initial, in-progress, and held final frames; run lint and build. Navigation and reduced-motion behavior were reviewed in code; interactive browser checks remain outstanding. **Awaiting review before revising another slide.**
     - [x] **done** — Show the harness combining the higher-priority system instruction with a user request before sending both to the model.
     - [x] **done** — Include a concise example and make clear the instruction guides behaviour, but does not guarantee accuracy or compliance.
     - [x] **done** — Register the slide in Remotion Studio and the presentation player with an accessible description; review click/keyboard navigation and reduced-motion integration, and run lint and build.
 5. **Instructions** — Reusable Markdown instructions replace repeated prompt text, with a small example and a variable user request. **Implementation: done. Approved to proceed.**
+    - [x] **done** — Replace the three box connectors with directional arrows and preserve the animated signals. Inspect initial, in-progress, and held final frames; run lint and build. Navigation and reduced-motion behavior were reviewed in code; interactive browser checks remain outstanding. **Awaiting review before revising another slide.**
     - [x] **done** — Create a reusable Markdown instruction example and show it paired with a changeable user request.
     - [x] **done** — Register the slide in Remotion Studio and the presentation player with an accessible description; verify navigation and reduced-motion integration.
     - [x] **done** — Preview the initial, animated, and final frames; run lint and build checks. Interactive browser controls could not be exercised here. Pause for review.
 6. **RAG** — The harness retrieves relevant external content (for example a SharePoint article) and adds it to the context before asking the model. In this example retrieval is harness-driven on each request; RAG implementations can vary. **Implementation: done. Approved to proceed.**
+    - [x] **done** — Replace the box connectors with directional arrows, showing the retrieval request and returned excerpt in opposite directions. Inspect initial, in-progress, and held final frames; run lint and build. Navigation and reduced-motion behavior were reviewed in code; interactive browser checks remain outstanding. **Awaiting review before revising another slide.**
     - [x] **done** — Create a concrete example showing a user request, retrieval of a relevant SharePoint article, and the retrieved excerpt added to the model context.
     - [x] **done** — Register the slide in Remotion Studio and the presentation player with an accessible description; the player uses the existing manual navigation and reduced-motion behavior. Interactive browser controls could not be exercised here.
     - [x] **done** — Preview the initial, animated, and final frames; run lint and build checks. Pause for review.

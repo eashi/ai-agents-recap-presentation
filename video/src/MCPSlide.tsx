@@ -1,4 +1,5 @@
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { FlowArrow } from "./FlowArrow";
 
 const MCPFlow: React.FC = () => {
   const frame = useCurrentFrame();
@@ -85,18 +86,12 @@ Tool result: Cedar room · available`}</div>
         <div style={{ position: "absolute", left: 18, top: 266, width: 290, color: "#006b62", fontSize: 14, fontWeight: 700, opacity: appear(4.45) }}>RESULT · Cedar room available</div>
       </div>
 
-      <div style={{ position: "absolute", left: 360, top: 625, width: 65, height: 3, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", left: 360, top: 710, width: 65, height: 3, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", left: 1080, top: 645, width: 90, height: 3, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", left: 1080, top: 700, width: 90, height: 3, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", left: 740, top: 515, width: 3, height: 50, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", left: 845, top: 515, width: 3, height: 50, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", left: 360, top: 611, color: "#425a69", fontSize: 22, fontWeight: 700 }}>→</div>
-      <div style={{ position: "absolute", left: 360, top: 696, color: "#425a69", fontSize: 22, fontWeight: 700 }}>←</div>
-      <div style={{ position: "absolute", left: 1107, top: 631, color: "#425a69", fontSize: 22, fontWeight: 700 }}>→</div>
-      <div style={{ position: "absolute", left: 1080, top: 686, color: "#425a69", fontSize: 22, fontWeight: 700 }}>←</div>
-      <div style={{ position: "absolute", left: 728, top: 522, color: "#425a69", fontSize: 18, fontWeight: 700 }}>↑</div>
-      <div style={{ position: "absolute", left: 833, top: 522, color: "#425a69", fontSize: 18, fontWeight: 700 }}>↓</div>
+      <FlowArrow x1={360} y1={626} x2={425} y2={626} />
+      <FlowArrow x1={425} y1={710} x2={360} y2={710} />
+      <FlowArrow x1={1080} y1={645} x2={1170} y2={645} />
+      <FlowArrow x1={1170} y1={700} x2={1080} y2={700} />
+      <FlowArrow x1={740} y1={565} x2={740} y2={515} />
+      <FlowArrow x1={845} y1={515} x2={845} y2={565} />
       <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(0.35, 0.75, 360, 415, 620, "#006b62") }} />
       <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...verticalSignal(0.7, 1.05, 558, 515, 734, "#006b62") }} />
       <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...verticalSignal(2.3, 2.65, 515, 558, 839, "#b04a00") }} />

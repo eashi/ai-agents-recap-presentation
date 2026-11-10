@@ -1,4 +1,5 @@
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { FlowArrow } from "./FlowArrow";
 
 const HostedHarnessFlow: React.FC = () => {
   const frame = useCurrentFrame();
@@ -59,14 +60,10 @@ const HostedHarnessFlow: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 420, top: 470, width: 108, height: 3, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", left: 517, top: 451, color: "#425a69", fontSize: 24, fontWeight: 700 }}>→</div>
-      <div style={{ position: "absolute", left: 420, top: 675, width: 108, height: 3, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", left: 420, top: 657, color: "#425a69", fontSize: 24, fontWeight: 700 }}>←</div>
-      <div style={{ position: "absolute", left: 1028, top: 490, width: 92, height: 3, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", left: 1090, top: 472, color: "#425a69", fontSize: 24, fontWeight: 700 }}>→</div>
-      <div style={{ position: "absolute", left: 1028, top: 560, width: 92, height: 3, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", left: 1018, top: 542, color: "#425a69", fontSize: 24, fontWeight: 700 }}>←</div>
+      <FlowArrow x1={420} y1={470.5} x2={528} y2={470.5} />
+      <FlowArrow x1={528} y1={675.5} x2={420} y2={675.5} />
+      <FlowArrow x1={1028} y1={490.5} x2={1120} y2={490.5} />
+      <FlowArrow x1={1120} y1={560.5} x2={1028} y2={560.5} />
 
       <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", ...signal(0.9, 1.55, 420, 520, 464, "#006b62") }} />
       <div style={{ position: "absolute", width: 13, height: 13, borderRadius: "50%", ...signal(2.25, 2.8, 1028, 1105, 484, "#006b62") }} />

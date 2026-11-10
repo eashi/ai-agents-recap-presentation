@@ -54,12 +54,17 @@ const HarnessFlow: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 430, top: 397, width: 160, textAlign: "center", color: "#425a69", fontSize: 18, fontWeight: 700, opacity: interpolate(frame, [3 * fps, 3.3 * fps], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>OLD MESSAGE →</div>
-      <div style={{ position: "absolute", left: 430, top: 397, width: 160, textAlign: "center", color: "#425a69", fontSize: 18, fontWeight: 700, opacity: fadeIn(3.2) }}>NEW MESSAGE →</div>
-      <div style={{ position: "absolute", left: 1010, top: 390, width: 160, textAlign: "center", color: "#425a69", fontSize: 17, fontWeight: 700, opacity: interpolate(frame, [3.8 * fps, 4.1 * fps], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>OLD MESSAGE →</div>
-      <div style={{ position: "absolute", left: 1010, top: 390, width: 160, textAlign: "center", color: "#425a69", fontSize: 17, fontWeight: 700, opacity: fadeIn(4) }}>OLD + NEW →</div>
-      <div style={{ position: "absolute", left: 430, top: 515, width: 160, textAlign: "center", color: "#425a69", fontSize: 20, fontWeight: 700 }}>← ANSWER</div>
-      <div style={{ position: "absolute", left: 1010, top: 515, width: 160, textAlign: "center", color: "#425a69", fontSize: 20, fontWeight: 700 }}>← ANSWER</div>
+      <div style={{ position: "absolute", left: 430, top: 397, width: 160, textAlign: "center", color: "#425a69", fontSize: 18, fontWeight: 700, opacity: interpolate(frame, [3 * fps, 3.3 * fps], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>OLD MESSAGE</div>
+      <div style={{ position: "absolute", left: 430, top: 397, width: 160, textAlign: "center", color: "#425a69", fontSize: 18, fontWeight: 700, opacity: fadeIn(3.2) }}>NEW MESSAGE</div>
+      <div style={{ position: "absolute", left: 1010, top: 390, width: 160, textAlign: "center", color: "#425a69", fontSize: 17, fontWeight: 700, opacity: interpolate(frame, [3.8 * fps, 4.1 * fps], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>OLD MESSAGE</div>
+      <div style={{ position: "absolute", left: 1010, top: 390, width: 160, textAlign: "center", color: "#425a69", fontSize: 17, fontWeight: 700, opacity: fadeIn(4) }}>OLD + NEW</div>
+      <div style={{ position: "absolute", left: 430, top: 515, width: 160, textAlign: "center", color: "#425a69", fontSize: 20, fontWeight: 700 }}>ANSWER</div>
+      <div style={{ position: "absolute", left: 1010, top: 515, width: 160, textAlign: "center", color: "#425a69", fontSize: 20, fontWeight: 700 }}>ANSWER</div>
+      {[440, 1020].map((x) => (
+        <svg key={x} aria-hidden="true" width="140" height="70" viewBox="0 0 140 70" style={{ position: "absolute", top: 435, left: x }}>
+          <path d="M 2 12 H 138 M 128 6 L 138 12 L 128 18 M 138 58 H 2 M 12 52 L 2 58 L 12 64" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ))}
       <div style={{ position: "absolute", top: 439, width: 16, height: 16, borderRadius: "50%", background: "#006b62", ...signal(0.4, 1.3, 445, 565) }} />
       <div style={{ position: "absolute", top: 439, width: 16, height: 16, borderRadius: "50%", background: "#006b62", ...signal(1.4, 2.4, 1025, 1145) }} />
       <div style={{ position: "absolute", top: 439, width: 16, height: 16, borderRadius: "50%", background: "#006b62", ...signal(3.1, 4, 445, 565) }} />

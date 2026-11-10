@@ -4,8 +4,8 @@ This project is an interactive Remotion presentation demystifying AI agent termi
 
 ## Workflow
 
-- Before implementation, maintain a Markdown plan. Build or revise **one slide at a time**, then stop and ask the user to review it before starting another.
-- Mark finished implementation tasks **done** in the plan; distinguish implementation from user approval. Do not start a later slide without approval to proceed.
+- Before implementation, maintain a Markdown plan. Build or revise **one slide at a time**. Pause for review before starting another unless the user explicitly requests work across multiple slides without review pauses.
+- Mark finished implementation tasks **done** in the plan; distinguish implementation from user approval. When the user authorizes multiple slides without review pauses, continue through the requested slides and invite review at the end.
 - Keep changes focused on the user's request and preserve existing work.
 
 ## Slides and accessibility

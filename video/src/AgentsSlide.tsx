@@ -1,4 +1,5 @@
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { FlowArrow } from "./FlowArrow";
 
 const AgentFlow: React.FC = () => {
   const frame = useCurrentFrame();
@@ -74,12 +75,10 @@ const AgentFlow: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 320, top: 470, width: 60, height: 3, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", left: 940, top: 655, width: 70, height: 3, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", left: 940, top: 700, width: 70, height: 3, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", left: 340, top: 454, color: "#425a69", fontSize: 24, fontWeight: 700 }}>→</div>
-      <div style={{ position: "absolute", left: 961, top: 638, color: "#425a69", fontSize: 23, fontWeight: 700 }}>→</div>
-      <div style={{ position: "absolute", left: 961, top: 683, color: "#425a69", fontSize: 23, fontWeight: 700 }}>←</div>
+      <FlowArrow x1={320} y1={471} x2={380} y2={471} />
+      <FlowArrow x1={940} y1={655} x2={1010} y2={655} />
+      <FlowArrow x1={1010} y1={700} x2={940} y2={700} />
+      <FlowArrow x1={380} y1={655} x2={320} y2={655} />
       <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(0.65, 1.2, 320, 368, 465, "#006b62") }} />
       <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(2.35, 2.95, 940, 1000, 649, "#006b62") }} />
       <div style={{ position: "absolute", width: 12, height: 12, borderRadius: "50%", ...signal(5.8, 6.4, 1000, 940, 694, "#b04a00") }} />

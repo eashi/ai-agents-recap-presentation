@@ -53,9 +53,15 @@ const InstructionsFlow: React.FC = () => {
         <div style={{ marginTop: 10, color: "#006b62", fontSize: 24, lineHeight: 1.3, fontWeight: 700, opacity: appear(6) }}>“Plants use sunlight to make food.”</div>
       </div>
 
-      <div style={{ position: "absolute", top: 438, left: 475, width: 80, height: 3, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", top: 658, left: 475, width: 80, height: 3, background: "#8aa5a1" }} />
-      <div style={{ position: "absolute", top: 518, left: 1080, width: 100, height: 3, background: "#8aa5a1" }} />
+      <svg aria-hidden="true" style={{ position: "absolute", top: 429, left: 475 }} width="80" height="20" viewBox="0 0 80 20">
+        <path d="M 2 10 H 78 M 68 4 L 78 10 L 68 16" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <svg aria-hidden="true" style={{ position: "absolute", top: 649, left: 475 }} width="80" height="20" viewBox="0 0 80 20">
+        <path d="M 2 10 H 78 M 68 4 L 78 10 L 68 16" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <svg aria-hidden="true" style={{ position: "absolute", top: 509, left: 1080 }} width="100" height="20" viewBox="0 0 100 20">
+        <path d="M 2 10 H 98 M 88 4 L 98 10 L 88 16" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
       <div style={{ position: "absolute", top: 432, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(1.1, 1.9, 475, 545) }} />
       <div style={{ position: "absolute", top: 652, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(2.4, 3.2, 475, 545) }} />
       <div style={{ position: "absolute", top: 512, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(4.9, 5.8, 1080, 1170) }} />

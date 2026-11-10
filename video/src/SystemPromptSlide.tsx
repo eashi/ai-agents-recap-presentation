@@ -35,9 +35,14 @@ const SystemPromptFlow: React.FC = () => {
         <div style={{ marginTop: 10, color: "#006b62", fontSize: 25, lineHeight: 1.28, fontWeight: 700, opacity: appear(6.1) }}>“I can help with weather questions.”</div>
       </div>
 
-      <div style={{ position: "absolute", left: 407, top: 469, width: 42, textAlign: "center", color: "#425a69", fontSize: 25, fontWeight: 700 }}>→</div>
-      <div style={{ position: "absolute", left: 1081, top: 425, width: 101, textAlign: "center", color: "#425a69", fontSize: 14, lineHeight: 1.2, fontWeight: 700, opacity: appear(3.9) }}>INSTRUCTION<br />+ REQUEST →</div>
-      <div style={{ position: "absolute", top: 477, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(2.3, 3, 405, 445) }} />
+      <div style={{ position: "absolute", left: 1081, top: 425, width: 101, textAlign: "center", color: "#425a69", fontSize: 14, lineHeight: 1.2, fontWeight: 700, opacity: appear(3.9) }}>INSTRUCTION<br />+ REQUEST</div>
+      <svg aria-hidden="true" width="38" height="20" viewBox="0 0 38 20" style={{ position: "absolute", left: 412, top: 474 }}>
+        <path d="M 2 10 H 36 M 26 4 L 36 10 L 26 16" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <svg aria-hidden="true" width="100" height="20" viewBox="0 0 100 20" style={{ position: "absolute", left: 1082, top: 474 }}>
+        <path d="M 2 10 H 98 M 88 4 L 98 10 L 88 16" fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <div style={{ position: "absolute", top: 477, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(2.3, 3, 408, 438) }} />
       <div style={{ position: "absolute", top: 477, width: 14, height: 14, borderRadius: "50%", background: "#006b62", ...signal(4.5, 5.4, 1090, 1167) }} />
 
       <div style={{ position: "absolute", left: 100, top: 730, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 27, fontSize: 32, fontWeight: 700, opacity: appear(6.6) }}>
