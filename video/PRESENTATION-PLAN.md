@@ -101,6 +101,10 @@
     - [x] **done** — Add a concise caveat that hosting, model options, and data handling vary by provider.
     - [x] **done** — Register the slide in Remotion Studio and the presentation player with an accessible description; preserve manual navigation and reduced-motion behavior.
     - [x] **done** — Render and inspect the initial, in-progress, and held final frames; verify navigation and reduced-motion integration in the player code; run lint and build checks. Interactive browser controls could not be exercised here. Pause for review.
+13. **Terminology recap** — Summarize the 12 concepts introduced in slide order with short, accessible reminders. **Implementation: done. Awaiting review.**
+    - [x] **done** — Build a readable recap with gentle, click-stepped reveals and register it in Studio and the presentation player with a screen-reader description.
+    - [x] **done** — Inspect initial, animated, and final frames; review navigation and reduced-motion integration in code; run lint and build. Interactive browser controls were not exercised.
+    - [x] **done** — Reveal each term on its own click, in slide order; preserve reduced-motion behavior. Inspected first-step, midway, and final frames; lint and build pass. Navigation and reduced-motion integration were reviewed in code; interactive browser controls were not exercised. **Awaiting review.**
 
 ## Verification per slide
 

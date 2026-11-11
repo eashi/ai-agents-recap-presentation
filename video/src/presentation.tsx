@@ -13,6 +13,7 @@ import { SessionSlide } from "./SessionSlide";
 import { AgentsSlide } from "./AgentsSlide";
 import { AgentLoopSlide } from "./AgentLoopSlide";
 import { HostedHarnessSlide } from "./HostedHarnessSlide";
+import { TerminologyRecapSlide } from "./TerminologyRecapSlide";
 import "./presentation.css";
 
 const slides = [
@@ -28,6 +29,7 @@ const slides = [
   { title: "Agents", component: AgentsSlide, frames: 270, stepFrames: [66, 126, 195, 222, 240], description: "The user asks for an Oslo weekend plan and says they like walking. Agent 1, the Trip Planner, has a role, instructions to make a concise itinerary that adapts to weather, tools including a map and itinerary builder, and context about Oslo, June 12–14, and the user's preference for walking. It delegates a forecast task to Agent 2, the Weather Scout. The second agent has its own role and instructions, receives the scoped context Oslo, June 12–14, and uses a forecast service. Its illustrative result is rain Friday and clearer weather Saturday. The Trip Planner uses that result to suggest walking on the clearer day and keeping indoor plans for rain. Agents may use separate contexts; packaging and orchestration vary by system." },
   { title: "Agent Loop", component: AgentLoopSlide, frames: 270, stepFrames: [35, 59, 96, 123, 168, 195, 240], description: "The user asks for a kilometres-to-miles converter and a check using 10 km. In this example, the agent tries miles = kilometres × 1.6; the test runner reports 16.0 miles instead of about 6.2, so the agent adjusts the formula. It tries × 0.60, gets 6.0 and fails the same check, then adjusts to × 0.62. The test runner reports 6.2 miles and passes. The feedback from each check returns to guide the next attempt; after the passing check the loop ends. Agent loops may stop for other reasons or limits, and implementations vary." },
   { title: "Hosted Harness", component: HostedHarnessSlide, frames: 270, stepFrames: [54, 99, 165, 201, 240], description: "An application sends a support-ticket summary request to a remote endpoint for a hosted agent service. Inside the service boundary, the hosted harness coordinates the request, context, and model call. The model returns an example summary to the harness, which sends the reply back to the application. This illustrates one hosted pattern; hosting arrangements, model options, and data handling vary by provider." },
+  { title: "Terminology recap", component: TerminologyRecapSlide, frames: 300, stepFrames: [24, 48, 72, 96, 120, 144, 168, 192, 216, 240, 264, 288], description: "A recap of the twelve concepts: Model, which predicts text from input; Context, the information the model can use; Harness, software around the model; System Prompt, higher-priority guidance; Instructions, reusable directions for a task; RAG, retrieved content added to context; Tools, functions or services an agent can use; MCP, a protocol for connecting capabilities; Session, related turns and state; Agents, combining roles, instructions, tools and context; Agent Loop, trying, checking and adjusting; and Hosted Harness, a harness run as a service." },
 ];
 
 const Presentation = () => {
@@ -109,7 +111,7 @@ const Presentation = () => {
         <p className="sr-only">{slide.description} Click the slide or Continue to reveal one animation step at a time.</p>
       </section>
       <nav className="controls" aria-label="Slide navigation">
-        <div className="slide-status" aria-live="polite"><strong>{String(index + 1).padStart(2, "0")}</strong><span> / 12</span><span className="status-title">{slide.title}</span></div>
+        <div className="slide-status" aria-live="polite"><strong>{String(index + 1).padStart(2, "0")}</strong><span> / {slides.length}</span><span className="status-title">{slide.title}</span></div>
         <div className="buttons">
           <button type="button" onClick={replay} disabled={reducedMotion}>Restart steps</button>
           {!reducedMotion && <button type="button" onClick={playNextStep} disabled={animationStep >= slide.stepFrames.length} aria-live="polite">{isStepPlaying ? `Playing step ${animationStep + 1}…` : animationStep >= slide.stepFrames.length ? "All steps shown" : `Continue · ${animationStep + 1}/${slide.stepFrames.length}`}</button>}

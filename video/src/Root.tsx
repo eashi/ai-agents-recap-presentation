@@ -11,6 +11,7 @@ import { SessionSlide } from "./SessionSlide";
 import { AgentsSlide } from "./AgentsSlide";
 import { AgentLoopSlide } from "./AgentLoopSlide";
 import { HostedHarnessSlide } from "./HostedHarnessSlide";
+import { TerminologyRecapSlide } from "./TerminologyRecapSlide";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -107,6 +108,14 @@ export const RemotionRoot: React.FC = () => {
         id="12-Hosted-Harness"
         component={HostedHarnessSlide}
         durationInFrames={270}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="13-Terminology-Recap"
+        component={TerminologyRecapSlide}
+        durationInFrames={300}
         fps={30}
         width={1600}
         height={900}
