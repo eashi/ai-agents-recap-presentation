@@ -74,7 +74,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="08-MCP"
         component={MCPSlide}
-        durationInFrames={270}
+        durationInFrames={306}
         fps={30}
         width={1600}
         height={900}
