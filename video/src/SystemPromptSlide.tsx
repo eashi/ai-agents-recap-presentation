@@ -40,7 +40,7 @@ const SystemPromptFlow: React.FC = () => {
         <div style={{ marginTop: 10, color: "#006b62", fontSize: 25, lineHeight: 1.28, fontWeight: 700, opacity: appear(5.1) }}>“I can help with weather questions.”</div>
       </div>
 
-      <div style={{ position: "absolute", left: 1081, top: 425, width: 101, textAlign: "center", color: "#425a69", fontSize: 14, lineHeight: 1.2, fontWeight: 700, opacity: appear(2.7) }}>INSTRUCTION<br />+ REQUEST</div>
+      <div style={{ position: "absolute", left: 1081, top: 425, width: 101, textAlign: "center", color: "#425a69", fontSize: 14, lineHeight: 1.2, fontWeight: 700, opacity: appear(2.7) }}>SYSTEM PROMPT<br />+ REQUEST</div>
       <div style={{ position: "absolute", left: 1081, top: 512, width: 101, textAlign: "center", color: "#425a69", fontSize: 14, lineHeight: 1.2, fontWeight: 700, opacity: appear(5.2) }}>MODEL REPLY<br />TO HARNESS</div>
       <FlowArrow x1={412} y1={484} x2={450} y2={484} timings={[[1.7, 2.2]]} />
       <FlowArrow x1={1082} y1={484} x2={1182} y2={484} timings={[[2.7, 3.8]]} />
