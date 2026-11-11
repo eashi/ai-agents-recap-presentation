@@ -39,9 +39,6 @@ const InstructionsFlow: React.FC = () => {
           <span style={{ color: "#425a69", fontSize: 17, fontWeight: 700 }}>CURRENT REQUEST</span>
           <span style={{ float: "right", color: "#172a3a", fontSize: 17, fontWeight: 700 }}>Photosynthesis…</span>
         </div>
-        <div style={{ position: "absolute", left: 25, top: 320, width: 465, borderTop: "1px solid #52656b", paddingTop: 15, color: "#9de2d1", fontSize: 17, fontWeight: 700, letterSpacing: 1.5, textAlign: "center", opacity: appear(4.4) }}>
-          INSTRUCTIONS + REQUEST → MODEL
-        </div>
       </div>
 
       <div style={{ position: "absolute", left: 1190, top: 385, width: 310, height: 270, padding: 25, boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 20, background: "#ffffff" }}>
@@ -53,6 +50,9 @@ const InstructionsFlow: React.FC = () => {
       <FlowArrow x1={475} y1={439} x2={555} y2={439} timings={[[1.1, 1.9]]} />
       <FlowArrow x1={475} y1={659} x2={555} y2={659} timings={[[2.4, 3.2]]} />
       <FlowArrow x1={1080} y1={519} x2={1180} y2={519} timings={[[4.9, 5.8]]} />
+      <div style={{ position: "absolute", left: 1080, top: 455, width: 110, color: "#006b62", fontSize: 14, lineHeight: 1.3, fontWeight: 700, textAlign: "center", opacity: appear(4.9) }}>
+        INSTRUCTIONS<br />+ REQUEST
+      </div>
 
       <div style={{ position: "absolute", left: 100, top: 775, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 20, fontSize: 27, fontWeight: 700, opacity: appear(6.7) }}>
         Reuse the file; change the request. How it’s loaded varies by harness.
