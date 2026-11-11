@@ -36,7 +36,7 @@ const ToolsFlow: React.FC = () => {
           <div style={{ color: "#9de2d1", fontSize: 13, fontWeight: 700, letterSpacing: 1 }}>3 · SEND HISTORY + AVAILABLE TOOLS</div>
           <div style={{ marginTop: 4, fontSize: 16, fontWeight: 700 }}>Request + tool call + 8°C · Rain + get_weather</div>
         </div>
-        <div style={{ position: "absolute", left: 23, top: 356, width: 519, borderTop: "1px solid #52656b", paddingTop: 10, color: "#9de2d1", fontSize: 14, fontWeight: 700, letterSpacing: 1, opacity: appear(6.6) }}>
+        <div style={{ position: "absolute", left: 23, top: 350, width: 519, height: 50, padding: "15px", boxSizing: "border-box", border: "1px solid #648c85", borderRadius: 11, background: "#1c2b33", color: "#9de2d1", fontSize: 13, fontWeight: 700, letterSpacing: 1, opacity: appear(6.6) }}>
           4 · ROUTE THE MODEL’S FINAL ANSWER TO THE USER
         </div>
       </div>
@@ -52,11 +52,11 @@ const ToolsFlow: React.FC = () => {
           <div style={{ color: "#006b62", fontSize: 12, fontWeight: 700, letterSpacing: 0.6 }}>OUTPUT 1 · TOOL CALL</div>
           <div style={{ marginTop: 5, color: "#172a3a", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 16, lineHeight: 1.2, fontWeight: 700, whiteSpace: "pre-line" }}>{`get_weather({\n  city: "Oslo" })`}</div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 234, width: 286, height: 108, padding: "8px 11px", boxSizing: "border-box", borderRadius: 9, background: "#edf4f1", opacity: appear(4.95) }}>
+        <div style={{ position: "absolute", left: 20, top: 230, width: 286, height: 106, padding: "8px 11px", boxSizing: "border-box", borderRadius: 9, background: "#edf4f1", opacity: appear(4.95) }}>
           <div style={{ color: "#006b62", fontSize: 12, fontWeight: 700, letterSpacing: 0.6 }}>INPUT 2 · HISTORY + AVAILABLE TOOLS</div>
           <div style={{ marginTop: 4, fontSize: 13, lineHeight: 1.18, fontWeight: 700, whiteSpace: "pre-line" }}>{`User: “Will it rain in Oslo?”\nAssistant call: get_weather(Oslo)\nTool result: 8°C · Rain\nAvailable: get_weather(city)`}</div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 350, width: 286, height: 60, padding: "7px 11px", boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 9, opacity: appear(6.55) }}>
+        <div style={{ position: "absolute", left: 20, top: 344, width: 286, height: 68, padding: "7px 11px", boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 9, opacity: appear(6.55) }}>
           <div style={{ color: "#425a69", fontSize: 12, fontWeight: 700, letterSpacing: 0.6 }}>OUTPUT 2 · FINAL ANSWER</div>
           <div style={{ marginTop: 4, color: "#006b62", fontSize: 15, lineHeight: 1.15, fontWeight: 700 }}>“Rain expected in Oslo. Bring a raincoat.”</div>
         </div>
@@ -66,7 +66,7 @@ const ToolsFlow: React.FC = () => {
       <FlowArrow x1={1050} y1={424.5} x2={1170} y2={424.5} timings={[[1.25, 1.85]]} />
       <FlowArrow x1={1170} y1={521} x2={1050} y2={521} timings={[[2.35, 3.05]]} />
       <FlowArrow x1={1050} y1={630} x2={1170} y2={630} timings={[[4.7, 5.4]]} />
-      <FlowArrow x1={1170} y1={710} x2={1050} y2={710} timings={[[6.45, 7]]} />
+      <FlowArrow x1={1170} y1={708} x2={1050} y2={708} timings={[[6.45, 7]]} />
       <FlowArrow x1={485} y1={684.5} x2={400} y2={684.5} timings={[[7.15, 7.65]]} />
 
       <div style={{ position: "absolute", left: 100, top: 797, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 17, display: "flex", alignItems: "center", gap: 13, opacity: appear(7.7) }}>
