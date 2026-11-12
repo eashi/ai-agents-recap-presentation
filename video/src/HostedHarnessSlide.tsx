@@ -59,9 +59,6 @@ const HostedHarnessFlow: React.FC = () => {
       <FlowArrow x1={1028} y1={490.5} x2={1120} y2={490.5} timings={[[2.25, 2.8]]} />
       <FlowArrow x1={1120} y1={560.5} x2={1028} y2={560.5} timings={[[4.85, 5.4]]} />
 
-      <div style={{ position: "absolute", left: 100, top: 790, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 14, fontSize: 19, fontWeight: 700, opacity: appear(7.5) }}>
-        The service runs the harness; hosting, model options, and data handling vary by provider.
-      </div>
     </>
   );
 };

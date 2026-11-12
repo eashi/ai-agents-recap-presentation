@@ -16,52 +16,49 @@ const AgentLoopFlow: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 400, top: 315, width: 610, height: 430, padding: 20, boxSizing: "border-box", borderRadius: 20, background: "#111a22", color: "#ffffff", boxShadow: "0 12px 30px rgba(23,42,58,0.12)" }}>
-        <div style={{ color: "#9de2d1", fontSize: 18, fontWeight: 700, letterSpacing: 1.4 }}>AGENT · CHOOSE, THEN ADJUST</div>
-        <div style={{ position: "absolute", left: 20, top: 55, width: 570, height: 92, padding: "9px 12px", boxSizing: "border-box", border: "1px solid #648c85", borderRadius: 9, background: "#1c2b33", opacity: appear(0.8) }}>
-          <div style={{ color: "#9de2d1", fontSize: 11, fontWeight: 700, letterSpacing: 0.7 }}>TRIAL 1 · FIRST TRY</div>
-          <div style={{ marginTop: 5, fontSize: 19, fontWeight: 700, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>miles = km × 1.6</div>
+      <div style={{ position: "absolute", left: 400, top: 310, width: 610, height: 510, padding: 20, boxSizing: "border-box", borderRadius: 20, background: "#111a22", color: "#ffffff", boxShadow: "0 12px 30px rgba(23,42,58,0.12)" }}>
+        <div style={{ color: "#9de2d1", fontSize: 19, fontWeight: 700, letterSpacing: 1.4 }}>AGENT · CHOOSE, THEN ADJUST</div>
+        <div style={{ position: "absolute", left: 20, top: 65, width: 570, height: 120, padding: "12px 15px", boxSizing: "border-box", border: "1px solid #648c85", borderRadius: 9, background: "#1c2b33", opacity: appear(0.8) }}>
+          <div style={{ color: "#9de2d1", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>TRIAL 1 · FIRST TRY</div>
+          <div style={{ marginTop: 8, fontSize: 21, fontWeight: 700, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>miles = km × 1.6</div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 167, width: 570, height: 92, padding: "9px 12px", boxSizing: "border-box", border: "1px solid #648c85", borderRadius: 9, background: "#1c2b33", opacity: appear(2.85) }}>
-          <div style={{ color: "#9de2d1", fontSize: 11, fontWeight: 700, letterSpacing: 0.7 }}>TRIAL 2 · REVISE FROM THE FEEDBACK</div>
-          <div style={{ marginTop: 5, fontSize: 19, fontWeight: 700, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>miles = km × 0.60</div>
+        <div style={{ position: "absolute", left: 20, top: 205, width: 570, height: 120, padding: "12px 15px", boxSizing: "border-box", border: "1px solid #648c85", borderRadius: 9, background: "#1c2b33", opacity: appear(2.85) }}>
+          <div style={{ color: "#9de2d1", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>TRIAL 2 · REVISE FROM THE FEEDBACK</div>
+          <div style={{ marginTop: 8, fontSize: 21, fontWeight: 700, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>miles = km × 0.60</div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 279, width: 570, height: 92, padding: "9px 12px", boxSizing: "border-box", border: "2px solid #648c85", borderRadius: 9, background: "#1c2b33", opacity: appear(5.15) }}>
-          <div style={{ color: "#9de2d1", fontSize: 11, fontWeight: 700, letterSpacing: 0.7 }}>TRIAL 3 · ADJUST AGAIN</div>
-          <div style={{ marginTop: 5, fontSize: 19, fontWeight: 700, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>miles = km × 0.62</div>
+        <div style={{ position: "absolute", left: 20, top: 345, width: 570, height: 120, padding: "12px 15px", boxSizing: "border-box", border: "2px solid #648c85", borderRadius: 9, background: "#1c2b33", opacity: appear(5.15) }}>
+          <div style={{ color: "#9de2d1", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>TRIAL 3 · ADJUST AGAIN</div>
+          <div style={{ marginTop: 8, fontSize: 21, fontWeight: 700, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>miles = km × 0.62</div>
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 1100, top: 315, width: 400, height: 430, padding: 18, boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 20, background: "#ffffff" }}>
-        <div style={{ color: "#006b62", fontSize: 17, fontWeight: 700, letterSpacing: 1.1 }}>HARNESS · TEST RUNNER</div>
-        <div style={{ position: "absolute", left: 18, top: 55, width: 360, height: 92, padding: "9px 11px", boxSizing: "border-box", borderRadius: 9, background: "#edf4f1", opacity: appear(1.55) }}>
-          <div style={{ color: "#006b62", fontSize: 11, fontWeight: 700, letterSpacing: 0.7 }}>CHECK 1 · EXPECT ≈6.2 mi</div>
-          <div style={{ marginTop: 5, fontSize: 16, fontWeight: 700 }}>10 km → 16.0 mi · FAIL</div>
-          <div style={{ marginTop: 3, color: "#425a69", fontSize: 12, fontWeight: 700 }}>Feedback goes back to the agent.</div>
+      <div style={{ position: "absolute", left: 1100, top: 310, width: 400, height: 510, padding: 18, boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 20, background: "#ffffff" }}>
+        <div style={{ color: "#006b62", fontSize: 18, fontWeight: 700, letterSpacing: 1.1 }}>HARNESS · TEST RUNNER</div>
+        <div style={{ position: "absolute", left: 18, top: 65, width: 360, height: 120, padding: "12px 14px", boxSizing: "border-box", borderRadius: 9, background: "#edf4f1", opacity: appear(1.55) }}>
+          <div style={{ color: "#006b62", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>CHECK 1 · EXPECT ≈6.2 mi</div>
+          <div style={{ marginTop: 8, fontSize: 18, fontWeight: 700 }}>10 km → 16.0 mi · FAIL</div>
+          <div style={{ marginTop: 5, color: "#425a69", fontSize: 14, fontWeight: 700 }}>Feedback goes back to the agent.</div>
         </div>
-        <div style={{ position: "absolute", left: 18, top: 167, width: 360, height: 92, padding: "9px 11px", boxSizing: "border-box", borderRadius: 9, background: "#edf4f1", opacity: appear(3.65) }}>
-          <div style={{ color: "#006b62", fontSize: 11, fontWeight: 700, letterSpacing: 0.7 }}>CHECK 2 · SAME TEST</div>
-          <div style={{ marginTop: 5, fontSize: 16, fontWeight: 700 }}>10 km → 6.0 mi · FAIL</div>
-          <div style={{ marginTop: 3, color: "#425a69", fontSize: 12, fontWeight: 700 }}>Revise and run it again.</div>
+        <div style={{ position: "absolute", left: 18, top: 205, width: 360, height: 120, padding: "12px 14px", boxSizing: "border-box", borderRadius: 9, background: "#edf4f1", opacity: appear(3.65) }}>
+          <div style={{ color: "#006b62", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>CHECK 2 · SAME TEST</div>
+          <div style={{ marginTop: 8, fontSize: 18, fontWeight: 700 }}>10 km → 6.0 mi · FAIL</div>
+          <div style={{ marginTop: 5, color: "#425a69", fontSize: 14, fontWeight: 700 }}>Revise and run it again.</div>
         </div>
-        <div style={{ position: "absolute", left: 18, top: 279, width: 360, height: 92, padding: "9px 11px", boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 9, opacity: appear(6.05) }}>
-          <div style={{ color: "#425a69", fontSize: 11, fontWeight: 700, letterSpacing: 0.7 }}>CHECK 3 · SAME TEST</div>
-          <div style={{ marginTop: 5, color: "#006b62", fontSize: 16, fontWeight: 700 }}>10 km → 6.2 mi · PASS</div>
-          <div style={{ marginTop: 3, color: "#425a69", fontSize: 12, fontWeight: 700 }}>The result returns to the agent.</div>
+        <div style={{ position: "absolute", left: 18, top: 345, width: 360, height: 120, padding: "12px 14px", boxSizing: "border-box", border: "2px solid #c6d4d0", borderRadius: 9, opacity: appear(6.05) }}>
+          <div style={{ color: "#425a69", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>CHECK 3 · SAME TEST</div>
+          <div style={{ marginTop: 8, color: "#006b62", fontSize: 18, fontWeight: 700 }}>10 km → 6.2 mi · PASS</div>
+          <div style={{ marginTop: 5, color: "#425a69", fontSize: 14, fontWeight: 700 }}>The result returns to the agent.</div>
         </div>
       </div>
 
       <FlowArrow x1={350} y1={451} x2={400} y2={451} timings={[[0.45, 1]]} />
-      <FlowArrow x1={1010} y1={421} x2={1100} y2={421} timings={[[1.2, 1.7]]} />
-      <FlowArrow x1={1100} y1={468} x2={1010} y2={468} timings={[[2.15, 2.65]]} />
-      <FlowArrow x1={1010} y1={533} x2={1100} y2={533} timings={[[3.25, 3.75]]} />
-      <FlowArrow x1={1100} y1={580} x2={1010} y2={580} timings={[[4.25, 4.75]]} />
-      <FlowArrow x1={1010} y1={645} x2={1100} y2={645} timings={[[5.55, 6.05]]} />
-      <FlowArrow x1={1100} y1={692} x2={1010} y2={692} timings={[[6.75, 7.25]]} />
+      <FlowArrow x1={1010} y1={435} x2={1100} y2={435} timings={[[1.2, 1.7]]} />
+      <FlowArrow x1={1100} y1={475} x2={1010} y2={475} timings={[[2.15, 2.65]]} />
+      <FlowArrow x1={1010} y1={575} x2={1100} y2={575} timings={[[3.25, 3.75]]} />
+      <FlowArrow x1={1100} y1={615} x2={1010} y2={615} timings={[[4.25, 4.75]]} />
+      <FlowArrow x1={1010} y1={715} x2={1100} y2={715} timings={[[5.55, 6.05]]} />
+      <FlowArrow x1={1100} y1={755} x2={1010} y2={755} timings={[[6.75, 7.25]]} />
 
-      <div style={{ position: "absolute", left: 100, top: 790, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 14, fontSize: 20, fontWeight: 700, opacity: appear(7.5) }}>
-        PASS → 10 km ≈ 6.2 mi. The loop can also stop for another reason or a limit.
-      </div>
     </>
   );
 };

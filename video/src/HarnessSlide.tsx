@@ -91,7 +91,5 @@ export const HarnessSlide: React.FC = () => (
     <div style={{ position: "absolute", left: 100, top: 120, fontSize: 82, fontWeight: 700, letterSpacing: -2 }}>Harness</div>
     <div style={{ position: "absolute", left: 103, top: 225, color: "#425a69", fontSize: 32 }}>The software between you and the model.</div>
     <HarnessFlow />
-    <div style={{ position: "absolute", left: 100, top: 703, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 26, fontSize: 32, fontWeight: 700 }}>The model replies to each turn; the harness resends earlier chat.</div>
-    <div style={{ position: "absolute", left: 100, top: 797, color: "#425a69", fontSize: 22 }}>The follow-up includes the earlier message, reply, and new question.</div>
   </AbsoluteFill>
 );

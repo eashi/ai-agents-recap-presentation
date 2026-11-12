@@ -54,9 +54,6 @@ const InstructionsFlow: React.FC = () => {
         INSTRUCTIONS<br />+ REQUEST
       </div>
 
-      <div style={{ position: "absolute", left: 100, top: 775, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 20, fontSize: 27, fontWeight: 700, opacity: appear(6.7) }}>
-        Reuse the file; change the request. How it’s loaded varies by harness.
-      </div>
     </>
   );
 };

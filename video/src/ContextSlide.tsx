@@ -39,7 +39,5 @@ export const ContextSlide: React.FC = () => (
     <div style={{ position: "absolute", left: 100, top: 120, fontSize: 82, fontWeight: 700, letterSpacing: -2 }}>Context</div>
     <div style={{ position: "absolute", left: 103, top: 225, color: "#425a69", fontSize: 32 }}>The information the model can consider at once.</div>
     <ContextContents />
-    <div style={{ position: "absolute", left: 100, top: 703, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 26, fontSize: 32, fontWeight: 700 }}>In long inputs, relevant details can be harder to use.</div>
-    <div style={{ position: "absolute", left: 100, top: 797, color: "#425a69", fontSize: 22 }}>At the limit, content may be trimmed or the request rejected.</div>
   </AbsoluteFill>
 );

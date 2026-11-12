@@ -62,10 +62,6 @@ export const ModelSlide: React.FC = () => {
       <div style={{ marginTop: 14, fontSize: 25, color: "#e2edeb" }}>predicts what comes next</div>
     </div>
 
-    <div style={{ position: "absolute", left: 100, top: 720, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 30, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-      <div style={{ fontSize: 32, fontWeight: 700 }}>With sampling, the same input can produce different answers.</div>
-    </div>
-    <div style={{ position: "absolute", left: 100, top: 830, color: muted, fontSize: 22 }}>Token splits are illustrative and vary by model.</div>
     </AbsoluteFill>
   );
 };

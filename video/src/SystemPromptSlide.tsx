@@ -47,9 +47,6 @@ const SystemPromptFlow: React.FC = () => {
       <FlowArrow x1={1182} y1={555} x2={1082} y2={555} timings={[[5.2, 6.1]]} />
       <FlowArrow x1={450} y1={620} x2={412} y2={620} timings={[[6.5, 7.2]]} />
 
-      <div style={{ position: "absolute", left: 100, top: 730, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 27, fontSize: 32, fontWeight: 700, opacity: appear(7.2) }}>
-        Guides behaviour — not a guarantee of accuracy or compliance.
-      </div>
     </>
   );
 };

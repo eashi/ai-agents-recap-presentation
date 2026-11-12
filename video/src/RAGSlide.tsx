@@ -55,9 +55,6 @@ const RAGFlow: React.FC = () => {
       <FlowArrow x1={450} y1={625} x2={520} y2={578} timings={[[3.35, 4.1]]} />
       <FlowArrow x1={1140} y1={518} x2={1190} y2={518} timings={[[5.45, 6.05]]} />
 
-      <div style={{ position: "absolute", left: 100, top: 790, width: 1400, borderTop: "2px solid #c6d4d0", paddingTop: 18, fontSize: 27, fontWeight: 700, opacity: appear(7.05) }}>
-        Retrieved context is added on each request here; RAG patterns vary.
-      </div>
     </>
   );
 };
