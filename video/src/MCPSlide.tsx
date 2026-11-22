@@ -115,9 +115,6 @@ Tools: find_room · check_availability`}</div>
 
 export const MCPSlide: React.FC = () => (
   <AbsoluteFill style={{ background: "var(--slide)", color: "var(--text)", fontFamily: '"Arial", "Helvetica Neue", sans-serif' }}>
-    <div style={{ position: "absolute", left: 100, top: 70, color: "var(--accent)", fontSize: 22, fontWeight: 700, letterSpacing: 3 }}>
-      DEMYSTIFYING AI AGENTS <span style={{ padding: "0 12px", color: "var(--decorative)" }}>/</span> 08
-    </div>
     <div style={{ position: "absolute", left: 100, top: 120, fontSize: 82, fontWeight: 700, letterSpacing: -2 }}>MCP</div>
     <div style={{ position: "absolute", left: 103, top: 225, color: "var(--muted)", fontSize: 32 }}>The Harness discovers MCP tools, then shares them with the Model.</div>
     <MCPFlow />
