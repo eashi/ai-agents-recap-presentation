@@ -34,10 +34,6 @@ export const ModelSlide: React.FC = () => {
     <div style={{ position: "absolute", left: 100, top: 120, fontSize: 82, fontWeight: 700, letterSpacing: -2 }}>
       Model
     </div>
-    <div style={{ position: "absolute", left: 103, top: 225, color: muted, fontSize: 32 }}>
-      Text in. Text out. In pieces called tokens.
-    </div>
-
     <FlowArrow x1={592} y1={434} x2={1072} y2={434} timings={[[0.4, 65 / 30]]} />
     <FlowArrow x1={1072} y1={575} x2={592} y2={575} timings={[[2.6, 4.5]]} />
 

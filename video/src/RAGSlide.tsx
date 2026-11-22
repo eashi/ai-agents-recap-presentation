@@ -62,7 +62,6 @@ const RAGFlow: React.FC = () => {
 export const RAGSlide: React.FC = () => (
   <AbsoluteFill style={{ background: "var(--slide)", color: "var(--text)", fontFamily: '"Arial", "Helvetica Neue", sans-serif' }}>
     <div style={{ position: "absolute", left: 100, top: 120, fontSize: 82, fontWeight: 700, letterSpacing: -2 }}>RAG</div>
-    <div style={{ position: "absolute", left: 103, top: 225, color: "var(--muted)", fontSize: 32 }}>Retrieve relevant content, add it to context, then ask the model.</div>
     <RAGFlow />
   </AbsoluteFill>
 );

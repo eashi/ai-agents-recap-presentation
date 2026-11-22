@@ -76,7 +76,6 @@ const ToolsFlow: React.FC = () => {
 export const ToolsSlide: React.FC = () => (
   <AbsoluteFill style={{ background: "var(--slide)", color: "var(--text)", fontFamily: '"Arial", "Helvetica Neue", sans-serif' }}>
     <div style={{ position: "absolute", left: 100, top: 120, fontSize: 82, fontWeight: 700, letterSpacing: -2 }}>Tools</div>
-    <div style={{ position: "absolute", left: 103, top: 225, color: "var(--muted)", fontSize: 32 }}>Here, each model request includes the harness's available tools.</div>
     <ToolsFlow />
   </AbsoluteFill>
 );

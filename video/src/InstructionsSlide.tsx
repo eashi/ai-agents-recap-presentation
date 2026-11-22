@@ -61,7 +61,6 @@ const InstructionsFlow: React.FC = () => {
 export const InstructionsSlide: React.FC = () => (
   <AbsoluteFill style={{ background: "var(--slide)", color: "var(--text)", fontFamily: '"Arial", "Helvetica Neue", sans-serif' }}>
     <div style={{ position: "absolute", left: 100, top: 120, fontSize: 82, fontWeight: 700, letterSpacing: -2 }}>Instructions</div>
-    <div style={{ position: "absolute", left: 103, top: 225, color: "var(--muted)", fontSize: 32 }}>A reusable Markdown file can replace repeated prompt text.</div>
     <InstructionsFlow />
   </AbsoluteFill>
 );
