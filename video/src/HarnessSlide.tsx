@@ -26,7 +26,7 @@ const HarnessFlow: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 590, top: 310, width: 420, height: 365, padding: "26px 28px", boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
+      <div className="strong-panel" style={{ position: "absolute", left: 590, top: 310, width: 420, height: 365, padding: "26px 28px", boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
         <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>IN BETWEEN</div>
         <div style={{ marginTop: 10, fontSize: 43, fontWeight: 700 }}>Harness</div>
         <div style={{ marginTop: 14, opacity: fadeIn(0.9) }}>

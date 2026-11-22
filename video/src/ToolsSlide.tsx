@@ -20,7 +20,7 @@ const ToolsFlow: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 485, top: 305, width: 565, height: 570, padding: 23, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
+      <div className="strong-panel" style={{ position: "absolute", left: 485, top: 305, width: 565, height: 570, padding: 23, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
         <div style={{ color: "var(--accent)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>HARNESS</div>
         <div style={{ position: "absolute", left: 23, top: 64, width: 519, height: 88, padding: "12px 15px", boxSizing: "border-box", border: "1px solid var(--accent)", borderRadius: 11, background: "var(--inset)", opacity: appear(1.05) }}>
           <div style={{ color: "var(--accent)", fontSize: 13, fontWeight: 700, letterSpacing: 0.8 }}>1 · SEND REQUEST + AVAILABLE TOOLS TO MODEL</div>

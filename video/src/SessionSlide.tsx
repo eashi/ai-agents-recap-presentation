@@ -24,7 +24,7 @@ const SessionFlow: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 470, top: 330, width: 640, height: 500, padding: 20, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
+      <div className="strong-panel" style={{ position: "absolute", left: 470, top: 330, width: 640, height: 500, padding: 20, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
         <div style={{ color: "var(--accent)", fontSize: 19, fontWeight: 700, letterSpacing: 2 }}>SESSION · trip-42</div>
         <div style={{ position: "absolute", right: 20, top: 17, color: "var(--muted)", fontSize: 13, fontWeight: 700 }}>EXAMPLE ID</div>
         <div style={{ position: "absolute", left: 20, top: 73, width: 600, height: 132, padding: "14px 16px", boxSizing: "border-box", border: "1px solid var(--accent)", borderRadius: 10, background: "var(--inset)", opacity: appear(0.9) }}>

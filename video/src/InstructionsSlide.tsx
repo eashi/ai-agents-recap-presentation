@@ -28,7 +28,7 @@ const InstructionsFlow: React.FC = () => {
         <div style={{ marginTop: 9, color: "var(--muted)", fontSize: 16 }}>Next time: “Explain gravity simply.”</div>
       </div>
 
-      <div style={{ position: "absolute", left: 565, top: 330, width: 515, height: 390, padding: 25, boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
+      <div className="strong-panel" style={{ position: "absolute", left: 565, top: 330, width: 515, height: 390, padding: 25, boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
         <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>HARNESS</div>
         <div style={{ marginTop: 23, color: "var(--muted)", fontSize: 16, fontWeight: 700, letterSpacing: 1.5 }}>PUTS BOTH INTO THE REQUEST</div>
         <div style={{ position: "absolute", left: 25, top: 115, width: 465, height: 75, padding: "17px 19px", boxSizing: "border-box", border: "2px solid var(--accent)", borderRadius: 12, background: "var(--inset)", opacity: appear(1.9) }}>

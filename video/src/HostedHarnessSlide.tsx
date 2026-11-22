@@ -24,7 +24,7 @@ const HostedHarnessFlow: React.FC = () => {
         <div style={{ position: "absolute", left: 26, top: 17, color: "var(--accent)", fontSize: 17, fontWeight: 700, letterSpacing: 1.3 }}>HOSTED AGENT SERVICE</div>
         <div style={{ position: "absolute", right: 27, top: 19, color: "var(--muted)", fontSize: 14, fontWeight: 700 }}>REMOTE ENDPOINT · MANAGED RUNTIME</div>
 
-        <div style={{ position: "absolute", left: 38, top: 75, width: 500, height: 310, padding: 20, boxSizing: "border-box", borderRadius: 18, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
+        <div className="strong-panel" style={{ position: "absolute", left: 38, top: 75, width: 500, height: 310, padding: 20, boxSizing: "border-box", borderRadius: 18, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
           <div style={{ color: "var(--accent)", fontSize: 18, fontWeight: 700, letterSpacing: 1.4 }}>HOSTED HARNESS</div>
           <div style={{ marginTop: 8, color: "var(--muted)", fontSize: 15, fontWeight: 700 }}>Coordinates the request and model call</div>
           <div style={{ position: "absolute", left: 20, top: 91, width: 460, height: 78, padding: "10px 12px", boxSizing: "border-box", border: "1px solid var(--accent)", borderRadius: 9, background: "var(--inset)", opacity: appear(0.7) }}>

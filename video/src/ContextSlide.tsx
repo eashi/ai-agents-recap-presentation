@@ -21,7 +21,7 @@ const ContextContents: React.FC = () => {
           <div style={{ opacity: appear(3.2), fontWeight: 700 }}>What city do I live in?”</div>
         </div>
       </div>
-      <div style={{ position: "absolute", left: 983, top: 339, width: 517, minHeight: 266, padding: "28px 32px", boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", opacity: appear(4.5) }}>
+      <div className="strong-panel" style={{ position: "absolute", left: 983, top: 339, width: 517, minHeight: 266, padding: "28px 32px", boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", opacity: appear(4.5) }}>
         <div style={{ color: "var(--accent)", fontSize: 21, letterSpacing: 2, fontWeight: 700 }}>LIMITED SPACE</div>
         <div style={{ marginTop: 26, fontSize: 43, lineHeight: 1.15, fontWeight: 700 }}>Only so much fits.</div>
         <div style={{ marginTop: 20, color: "var(--muted)", fontSize: 27, lineHeight: 1.3 }}>Context is measured in tokens.</div>

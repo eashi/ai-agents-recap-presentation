@@ -16,7 +16,7 @@ const AgentLoopFlow: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 400, top: 310, width: 610, height: 510, padding: 20, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
+      <div className="strong-panel" style={{ position: "absolute", left: 400, top: 310, width: 610, height: 510, padding: 20, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
         <div style={{ color: "var(--accent)", fontSize: 19, fontWeight: 700, letterSpacing: 1.4 }}>AGENT · CHOOSE, THEN ADJUST</div>
         <div style={{ position: "absolute", left: 20, top: 65, width: 570, height: 120, padding: "12px 15px", boxSizing: "border-box", border: "1px solid var(--accent)", borderRadius: 9, background: "var(--inset)", opacity: appear(0.8) }}>
           <div style={{ color: "var(--accent)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>TRIAL 1 · FIRST TRY</div>

@@ -18,7 +18,7 @@ const SystemPromptFlow: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 455, top: 280, width: 620, height: 420, padding: "25px", boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
+      <div className="strong-panel" style={{ position: "absolute", left: 455, top: 280, width: 620, height: 420, padding: "25px", boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
         <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>HARNESS</div>
         <div style={{ position: "absolute", left: 25, top: 68, width: 570, height: 135, padding: "15px 20px", boxSizing: "border-box", border: "2px solid var(--accent)", borderRadius: 12, background: "var(--inset)" }}>
           <div style={{ color: "var(--accent)", fontSize: 17, fontWeight: 700, letterSpacing: 1 }}>SYSTEM PROMPT · HIGHER PRIORITY</div>

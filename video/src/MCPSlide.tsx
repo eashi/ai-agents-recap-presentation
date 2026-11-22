@@ -48,7 +48,7 @@ Tools: find_room · check_availability`}</div>
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 425, top: 565, width: 655, height: 265, padding: 18, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
+      <div className="strong-panel" style={{ position: "absolute", left: 425, top: 565, width: 655, height: 265, padding: 18, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
         <div style={{ color: "var(--accent)", fontSize: 18, fontWeight: 700, letterSpacing: 2 }}>HARNESS / APP</div>
         <div style={{ position: "absolute", right: 18, top: 16, padding: "5px 8px", borderRadius: 6, background: "var(--inset)", color: "var(--accent)", fontSize: 11, fontWeight: 700, letterSpacing: 0.8 }}>MCP CLIENT</div>
         <div style={{ position: "absolute", left: 18, top: 49, width: 619, height: 36, display: "flex", alignItems: "center", padding: "0 10px", borderRadius: 7, background: "var(--inset)", opacity: authOpacity * authInitiated }}>

@@ -20,7 +20,7 @@ const AgentFlow: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 380, top: 306, width: 560, height: 510, padding: 20, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
+      <div className="strong-panel" style={{ position: "absolute", left: 380, top: 306, width: 560, height: 510, padding: 20, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
         <div style={{ color: "var(--accent)", fontSize: 19, fontWeight: 700, letterSpacing: 1.5 }}>AGENT 1 · TRIP PLANNER</div>
         <div style={{ position: "absolute", left: 20, top: 68, width: 520, height: 66, padding: "10px 13px", boxSizing: "border-box", border: "1px solid var(--accent)", borderRadius: 9, background: "var(--inset)", opacity: appear(0.85) }}>
           <div style={{ color: "var(--accent)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>ROLE</div>

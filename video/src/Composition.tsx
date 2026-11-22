@@ -56,7 +56,7 @@ export const ModelSlide: React.FC = () => {
       </div>
     </div>
 
-    <div style={{ position: "absolute", left: 1080, top: 365, width: 420, height: 245, background: "var(--panel-strong)", borderRadius: 22, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
+    <div className="strong-panel" style={{ position: "absolute", left: 1080, top: 365, width: 420, height: 245, background: "var(--panel-strong)", borderRadius: 22, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
       <div style={{ color: "var(--accent)", fontSize: 22, letterSpacing: 3, fontWeight: 700 }}>BLACK BOX</div>
       <div style={{ marginTop: 16, fontSize: 51, fontWeight: 700 }}>Model</div>
       <div style={{ marginTop: 14, fontSize: 25, color: "var(--muted)" }}>predicts what comes next</div>

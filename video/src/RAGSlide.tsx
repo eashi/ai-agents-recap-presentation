@@ -25,7 +25,7 @@ const RAGFlow: React.FC = () => {
         <div style={{ marginTop: 12, fontSize: 25, lineHeight: 1.2, fontWeight: 700 }}>“How many days can I work remotely?”</div>
       </div>
 
-      <div style={{ position: "absolute", left: 520, top: 295, width: 620, height: 435, padding: 24, boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
+      <div className="strong-panel" style={{ position: "absolute", left: 520, top: 295, width: 620, height: 435, padding: 24, boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
         <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>HARNESS</div>
         <div style={{ position: "absolute", left: 24, top: 70, width: 572, height: 72, padding: "13px 16px", boxSizing: "border-box", borderRadius: 11, background: "var(--panel)", color: "var(--text)", opacity: appear(1.35) }}>
           <div style={{ color: "var(--muted)", fontSize: 14, fontWeight: 700, letterSpacing: 1 }}>CURRENT QUESTION</div>
