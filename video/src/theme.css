@@ -5,7 +5,7 @@
   --slide: #141b17;
   --panel: #1c2825;
   --panel-strong: #0d1410;
-  --strong-panel-outline: transparent;
+  --strong-panel-outline: var(--accent);
   --inset: #263b42;
   --subtle: #1e2a28;
   --border: #2f4a42;
