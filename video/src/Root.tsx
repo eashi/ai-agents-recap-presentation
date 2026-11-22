@@ -5,7 +5,7 @@ import {
   ThemedInstructionsSlide as InstructionsSlide, ThemedRAGSlide as RAGSlide,
   ThemedToolsSlide as ToolsSlide, ThemedMCPSlide as MCPSlide,
   ThemedSessionSlide as SessionSlide, ThemedAgentsSlide as AgentsSlide,
-  ThemedAgentLoopSlide as AgentLoopSlide, ThemedHostedHarnessSlide as HostedHarnessSlide,
+  ThemedAgentLoopSlide as AgentLoopSlide, ThemedSkillsSlide as SkillsSlide, ThemedHostedHarnessSlide as HostedHarnessSlide,
   ThemedTerminologyRecapSlide as TerminologyRecapSlide,
 } from "./ThemedSlides";
 
@@ -112,7 +112,16 @@ export const RemotionRoot: React.FC = () => {
         height={900}
       />
       <Composition
-        id="12-Hosted-Harness"
+        id="12-Skills"
+        component={SkillsSlide}
+        defaultProps={{ theme: "dark" }}
+        durationInFrames={300}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="13-Hosted-Harness"
         component={HostedHarnessSlide}
         defaultProps={{ theme: "dark" }}
         durationInFrames={270}
@@ -121,7 +130,7 @@ export const RemotionRoot: React.FC = () => {
         height={900}
       />
       <Composition
-        id="13-Terminology-Recap"
+        id="14-Terminology-Recap"
         component={TerminologyRecapSlide}
         defaultProps={{ theme: "dark" }}
         durationInFrames={300}
