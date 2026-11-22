@@ -97,7 +97,7 @@ export const RemotionRoot: React.FC = () => {
         id="10-Agents"
         component={AgentsSlide}
         defaultProps={{ theme: "dark" }}
-        durationInFrames={270}
+        durationInFrames={330}
         fps={30}
         width={1600}
         height={900}
@@ -106,7 +106,7 @@ export const RemotionRoot: React.FC = () => {
         id="11-Agent-Loop"
         component={AgentLoopSlide}
         defaultProps={{ theme: "dark" }}
-        durationInFrames={270}
+        durationInFrames={300}
         fps={30}
         width={1600}
         height={900}

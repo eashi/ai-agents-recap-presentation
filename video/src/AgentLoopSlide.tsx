@@ -1,64 +1,72 @@
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { FlowArrow } from "./FlowArrow";
 
+const label = (color: string, size = 12): React.CSSProperties => ({ color, fontSize: size, fontWeight: 700, letterSpacing: 0.7 });
+const mono = "ui-monospace, SFMono-Regular, Menlo, monospace";
+
 const AgentLoopFlow: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const appear = (start: number) => interpolate(frame, [start * fps, (start + 0.35) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
+  const round = (top: number, start: number, title: string, result: string, note: string, passed = false) => (
+    <div style={{ position: "absolute", left: 23, top, width: 519, height: 150, padding: "13px 16px", boxSizing: "border-box", border: `${passed ? 2 : 1}px solid var(--accent)`, borderRadius: 11, background: "var(--inset)", opacity: appear(start) }}>
+      <div style={label("var(--accent)", 13)}>{title}</div>
+      <div style={{ marginTop: 9, color: "var(--muted)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>TEST RUNNER · EXPECT ≈6.2 mi</div>
+      <div style={{ marginTop: 3, color: passed ? "var(--accent)" : "var(--text)", fontSize: 20, fontWeight: 700 }}>{result}</div>
+      <div style={{ marginTop: 8, color: "var(--muted)", fontSize: 14, fontWeight: 700 }}>{note}</div>
+    </div>
+  );
+
+  const call = (top: number, title: string, input: string, output: string, inStart: number, outStart: number) => (
+    <div style={{ position: "absolute", left: 20, top, width: 326, height: 150, padding: "12px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(inStart) }}>
+      <div style={label("var(--accent)", 13)}>{title}</div>
+      <div style={{ marginTop: 8, color: "var(--muted)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>IN</div>
+      <div style={{ fontSize: 14, lineHeight: 1.2, fontWeight: 700 }}>{input}</div>
+      <div style={{ opacity: appear(outStart) }}>
+        <div style={{ marginTop: 8, color: "var(--muted)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>OUT</div>
+        <div style={{ color: "var(--accent)", fontFamily: mono, fontSize: 17, fontWeight: 700 }}>{output}</div>
+      </div>
+    </div>
+  );
+
   return (
     <>
-      <div style={{ position: "absolute", left: 80, top: 380, width: 270, height: 190, padding: 18, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 17, fontWeight: 700, letterSpacing: 1.6 }}>TASK</div>
-        <div style={{ position: "absolute", left: 16, top: 55, width: 234, height: 112, padding: "12px 13px", boxSizing: "border-box", borderRadius: 10, background: "var(--inset)", opacity: appear(0.25) }}>
-          <div style={{ color: "var(--accent)", fontSize: 11, fontWeight: 700, letterSpacing: 0.7 }}>USER REQUEST</div>
-          <div style={{ marginTop: 7, fontSize: 18, lineHeight: 1.25, fontWeight: 700 }}>“Write a km-to-miles converter. Check 10 km.”</div>
+      <div style={{ position: "absolute", left: 100, top: 305, width: 300, height: 570, padding: 22, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
+        <div style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>USER</div>
+        <div style={{ position: "absolute", left: 20, top: 66, width: 256, height: 145, padding: 16, boxSizing: "border-box", borderRadius: 11, background: "var(--inset)", opacity: appear(0.25) }}>
+          <div style={{ color: "var(--accent)", fontSize: 14, fontWeight: 700, letterSpacing: 1 }}>REQUEST</div>
+          <div style={{ marginTop: 10, fontSize: 21, lineHeight: 1.25, fontWeight: 700 }}>“Write a km-to-miles converter. Check 10 km.”</div>
+        </div>
+        <div style={{ position: "absolute", left: 20, top: 330, width: 256, height: 200, padding: 16, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 11, opacity: appear(8.6) }}>
+          <div style={{ color: "var(--muted)", fontSize: 14, fontWeight: 700, letterSpacing: 1 }}>RESULT</div>
+          <div style={{ marginTop: 11, color: "var(--accent)", fontFamily: mono, fontSize: 21, lineHeight: 1.3, fontWeight: 700 }}>miles = km × 0.62</div>
+          <div style={{ marginTop: 8, fontSize: 16, fontWeight: 700 }}>Test passed.</div>
         </div>
       </div>
 
-      <div className="strong-panel" style={{ position: "absolute", left: 400, top: 310, width: 610, height: 510, padding: 20, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
-        <div style={{ color: "var(--accent)", fontSize: 19, fontWeight: 700, letterSpacing: 1.4 }}>AGENT · CHOOSE, THEN ADJUST</div>
-        <div style={{ position: "absolute", left: 20, top: 65, width: 570, height: 120, padding: "12px 15px", boxSizing: "border-box", border: "1px solid var(--accent)", borderRadius: 9, background: "var(--inset)", opacity: appear(0.8) }}>
-          <div style={{ color: "var(--accent)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>TRIAL 1 · FIRST TRY</div>
-          <div style={{ marginTop: 8, fontSize: 21, fontWeight: 700, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>miles = km × 1.6</div>
-        </div>
-        <div style={{ position: "absolute", left: 20, top: 205, width: 570, height: 120, padding: "12px 15px", boxSizing: "border-box", border: "1px solid var(--accent)", borderRadius: 9, background: "var(--inset)", opacity: appear(2.85) }}>
-          <div style={{ color: "var(--accent)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>TRIAL 2 · REVISE FROM THE FEEDBACK</div>
-          <div style={{ marginTop: 8, fontSize: 21, fontWeight: 700, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>miles = km × 0.60</div>
-        </div>
-        <div style={{ position: "absolute", left: 20, top: 345, width: 570, height: 120, padding: "12px 15px", boxSizing: "border-box", border: "2px solid var(--accent)", borderRadius: 9, background: "var(--inset)", opacity: appear(5.15) }}>
-          <div style={{ color: "var(--accent)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>TRIAL 3 · ADJUST AGAIN</div>
-          <div style={{ marginTop: 8, fontSize: 21, fontWeight: 700, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}>miles = km × 0.62</div>
-        </div>
+      <div className="strong-panel" style={{ position: "absolute", left: 485, top: 305, width: 565, height: 570, padding: 23, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
+        <div style={{ color: "var(--accent)", fontSize: 19, fontWeight: 700, letterSpacing: 1.5 }}>HARNESS · TEST RUNNER KEEPS THE LOOP</div>
+        {round(56, 2.7, "ROUND 1 · RUN THE TEST", "10 km → 16.0 mi · FAIL", "Result goes back to the model.")}
+        {round(218, 5.3, "ROUND 2 · SAME TEST", "10 km → 6.0 mi · FAIL", "Feedback goes back again.")}
+        {round(380, 7.6, "ROUND 3 · SAME TEST", "10 km → 6.2 mi · PASS", "Pass ends the loop; return the result.", true)}
       </div>
 
-      <div style={{ position: "absolute", left: 1100, top: 310, width: 400, height: 510, padding: 18, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--accent)", fontSize: 18, fontWeight: 700, letterSpacing: 1.1 }}>HARNESS · TEST RUNNER</div>
-        <div style={{ position: "absolute", left: 18, top: 65, width: 360, height: 120, padding: "12px 14px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(1.55) }}>
-          <div style={{ color: "var(--accent)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>CHECK 1 · EXPECT ≈6.2 mi</div>
-          <div style={{ marginTop: 8, fontSize: 18, fontWeight: 700 }}>10 km → 16.0 mi · FAIL</div>
-          <div style={{ marginTop: 5, color: "var(--muted)", fontSize: 14, fontWeight: 700 }}>Feedback goes back to the agent.</div>
-        </div>
-        <div style={{ position: "absolute", left: 18, top: 205, width: 360, height: 120, padding: "12px 14px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(3.65) }}>
-          <div style={{ color: "var(--accent)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>CHECK 2 · SAME TEST</div>
-          <div style={{ marginTop: 8, fontSize: 18, fontWeight: 700 }}>10 km → 6.0 mi · FAIL</div>
-          <div style={{ marginTop: 5, color: "var(--muted)", fontSize: 14, fontWeight: 700 }}>Revise and run it again.</div>
-        </div>
-        <div style={{ position: "absolute", left: 18, top: 345, width: 360, height: 120, padding: "12px 14px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 9, opacity: appear(6.05) }}>
-          <div style={{ color: "var(--muted)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>CHECK 3 · SAME TEST</div>
-          <div style={{ marginTop: 8, color: "var(--accent)", fontSize: 18, fontWeight: 700 }}>10 km → 6.2 mi · PASS</div>
-          <div style={{ marginTop: 5, color: "var(--muted)", fontSize: 14, fontWeight: 700 }}>The result returns to the agent.</div>
-        </div>
+      <div style={{ position: "absolute", left: 1130, top: 305, width: 370, height: 570, padding: 20, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
+        <div style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
+        {call(56, "CALL 1 · FIRST TRY", "Task: km → miles, check 10 km", "miles = km × 1.6", 1.7, 2.2)}
+        {call(218, "CALL 2 · REVISE", "Task + try 1 + test feedback: got 16.0, expected ≈6.2", "miles = km × 0.60", 4, 4.8)}
+        {call(380, "CALL 3 · ADJUST AGAIN", "Task + tries 1–2 + feedback: got 6.0, expected ≈6.2", "miles = km × 0.62", 6.5, 7.1)}
       </div>
 
-      <FlowArrow x1={350} y1={451} x2={400} y2={451} timings={[[0.45, 1]]} />
-      <FlowArrow x1={1010} y1={435} x2={1100} y2={435} timings={[[1.2, 1.7]]} />
-      <FlowArrow x1={1100} y1={475} x2={1010} y2={475} timings={[[2.15, 2.65]]} />
-      <FlowArrow x1={1010} y1={575} x2={1100} y2={575} timings={[[3.25, 3.75]]} />
-      <FlowArrow x1={1100} y1={615} x2={1010} y2={615} timings={[[4.25, 4.75]]} />
-      <FlowArrow x1={1010} y1={715} x2={1100} y2={715} timings={[[5.55, 6.05]]} />
-      <FlowArrow x1={1100} y1={755} x2={1010} y2={755} timings={[[6.75, 7.25]]} />
-
+      <FlowArrow x1={400} y1={413} x2={485} y2={413} timings={[[0.45, 1]]} />
+      <FlowArrow x1={1050} y1={410} x2={1130} y2={410} timings={[[1.2, 1.7]]} />
+      <FlowArrow x1={1130} y1={470} x2={1050} y2={470} timings={[[2.2, 2.7]]} />
+      <FlowArrow x1={1050} y1={572} x2={1130} y2={572} timings={[[3.5, 4]]} />
+      <FlowArrow x1={1130} y1={632} x2={1050} y2={632} timings={[[4.8, 5.3]]} />
+      <FlowArrow x1={1050} y1={734} x2={1130} y2={734} timings={[[6, 6.5]]} />
+      <FlowArrow x1={1130} y1={794} x2={1050} y2={794} timings={[[7.1, 7.6]]} />
+      <FlowArrow x1={485} y1={760} x2={400} y2={760} timings={[[8.1, 8.6]]} />
     </>
   );
 };
