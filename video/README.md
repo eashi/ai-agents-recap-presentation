@@ -16,8 +16,13 @@ accessible. **Restart steps** returns to the first step. Use the Previous and
 Next buttons or the left and right arrow keys to navigate slides. With reduced
 motion enabled in the operating system, slides open on their final frame and
 step playback is disabled. The deck includes 12 concept slides and a final terminology recap.
+Use the **Theme** button to switch all slides and controls between dark and light.
+The player starts in dark mode each time it is opened.
 
 For editing the slide animation directly, run `npm run dev` to open Remotion Studio.
+Each Studio composition has a `theme` default prop in `src/Root.tsx`; change it
+from `"dark"` to `"light"` to preview that slide in light mode. Shared palette
+values for both themes are defined in `src/theme.css`.
 
 <p align="center">
   <a href="https://github.com/remotion-dev/logo">

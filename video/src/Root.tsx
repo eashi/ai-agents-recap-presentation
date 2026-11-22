@@ -1,17 +1,13 @@
 import { Composition } from "remotion";
-import { ModelSlide } from "./Composition";
-import { ContextSlide } from "./ContextSlide";
-import { HarnessSlide } from "./HarnessSlide";
-import { SystemPromptSlide } from "./SystemPromptSlide";
-import { InstructionsSlide } from "./InstructionsSlide";
-import { RAGSlide } from "./RAGSlide";
-import { ToolsSlide } from "./ToolsSlide";
-import { MCPSlide } from "./MCPSlide";
-import { SessionSlide } from "./SessionSlide";
-import { AgentsSlide } from "./AgentsSlide";
-import { AgentLoopSlide } from "./AgentLoopSlide";
-import { HostedHarnessSlide } from "./HostedHarnessSlide";
-import { TerminologyRecapSlide } from "./TerminologyRecapSlide";
+import {
+  ThemedModelSlide as ModelSlide, ThemedContextSlide as ContextSlide,
+  ThemedHarnessSlide as HarnessSlide, ThemedSystemPromptSlide as SystemPromptSlide,
+  ThemedInstructionsSlide as InstructionsSlide, ThemedRAGSlide as RAGSlide,
+  ThemedToolsSlide as ToolsSlide, ThemedMCPSlide as MCPSlide,
+  ThemedSessionSlide as SessionSlide, ThemedAgentsSlide as AgentsSlide,
+  ThemedAgentLoopSlide as AgentLoopSlide, ThemedHostedHarnessSlide as HostedHarnessSlide,
+  ThemedTerminologyRecapSlide as TerminologyRecapSlide,
+} from "./ThemedSlides";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -19,6 +15,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="01-Model"
         component={ModelSlide}
+        defaultProps={{ theme: "dark" }}
         durationInFrames={180}
         fps={30}
         width={1600}
@@ -27,6 +24,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="02-Context"
         component={ContextSlide}
+        defaultProps={{ theme: "dark" }}
         durationInFrames={210}
         fps={30}
         width={1600}
@@ -35,6 +33,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="03-Harness"
         component={HarnessSlide}
+        defaultProps={{ theme: "dark" }}
         durationInFrames={270}
         fps={30}
         width={1600}
@@ -43,6 +42,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="04-System-Prompt"
         component={SystemPromptSlide}
+        defaultProps={{ theme: "dark" }}
         durationInFrames={270}
         fps={30}
         width={1600}
@@ -51,6 +51,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="05-Instructions"
         component={InstructionsSlide}
+        defaultProps={{ theme: "dark" }}
         durationInFrames={240}
         fps={30}
         width={1600}
@@ -59,6 +60,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="06-RAG"
         component={RAGSlide}
+        defaultProps={{ theme: "dark" }}
         durationInFrames={270}
         fps={30}
         width={1600}
@@ -67,6 +69,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="07-Tools"
         component={ToolsSlide}
+        defaultProps={{ theme: "dark" }}
         durationInFrames={270}
         fps={30}
         width={1600}
@@ -75,6 +78,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="08-MCP"
         component={MCPSlide}
+        defaultProps={{ theme: "dark" }}
         durationInFrames={306}
         fps={30}
         width={1600}
@@ -83,6 +87,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="09-Session"
         component={SessionSlide}
+        defaultProps={{ theme: "dark" }}
         durationInFrames={270}
         fps={30}
         width={1600}
@@ -91,6 +96,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="10-Agents"
         component={AgentsSlide}
+        defaultProps={{ theme: "dark" }}
         durationInFrames={270}
         fps={30}
         width={1600}
@@ -99,6 +105,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="11-Agent-Loop"
         component={AgentLoopSlide}
+        defaultProps={{ theme: "dark" }}
         durationInFrames={270}
         fps={30}
         width={1600}
@@ -107,6 +114,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="12-Hosted-Harness"
         component={HostedHarnessSlide}
+        defaultProps={{ theme: "dark" }}
         durationInFrames={270}
         fps={30}
         width={1600}
@@ -115,6 +123,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="13-Terminology-Recap"
         component={TerminologyRecapSlide}
+        defaultProps={{ theme: "dark" }}
         durationInFrames={300}
         fps={30}
         width={1600}

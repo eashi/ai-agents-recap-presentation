@@ -11,6 +11,8 @@
 
 ## Foundation
 
+- [x] **done** — Fit the presentation player and controls within the available browser viewport while preserving slide proportions. Checked for overflow at 1440×800, 1280×720, 1512×850, 1024×600, and 390×844; verified button and keyboard navigation and reduced-motion controls in headless Chrome. Step playback started, but completion could not be verified in the headless preview. Lint and Vite build pass; Vite reports bundle-size and module-directive warnings. **Awaiting review.**
+- [x] **done** — Unify all 13 slides with shared dark and light palettes; add a player theme switch and Studio theme props, preserve navigation and reduced motion, and document the controls. Checked all slides' initial and held states in the browser, checked both theme backgrounds on all slides, inspected representative light/dark slides and Studio stills, and verified switching during playback, keyboard navigation, and reduced motion. Lint and Vite build pass; Vite reports bundle-size and module-directive warnings. Individual in-progress animation previews for every slide remain outstanding. **Awaiting review.**
 - [x] **done** — Presentation shell: responsive Remotion player, manual previous/next controls, keyboard navigation, and reduced-motion support. Slides are added after review.
 - [x] **done** — Shared visual language and slide layout.
 - [x] **done** — Document how to run and present the deck.

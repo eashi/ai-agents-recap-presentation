@@ -1,19 +1,16 @@
 import { Player, PlayerRef } from "@remotion/player";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { ModelSlide } from "./Composition";
-import { ContextSlide } from "./ContextSlide";
-import { HarnessSlide } from "./HarnessSlide";
-import { SystemPromptSlide } from "./SystemPromptSlide";
-import { InstructionsSlide } from "./InstructionsSlide";
-import { RAGSlide } from "./RAGSlide";
-import { ToolsSlide } from "./ToolsSlide";
-import { MCPSlide } from "./MCPSlide";
-import { SessionSlide } from "./SessionSlide";
-import { AgentsSlide } from "./AgentsSlide";
-import { AgentLoopSlide } from "./AgentLoopSlide";
-import { HostedHarnessSlide } from "./HostedHarnessSlide";
-import { TerminologyRecapSlide } from "./TerminologyRecapSlide";
+import {
+  ThemedModelSlide as ModelSlide, ThemedContextSlide as ContextSlide,
+  ThemedHarnessSlide as HarnessSlide, ThemedSystemPromptSlide as SystemPromptSlide,
+  ThemedInstructionsSlide as InstructionsSlide, ThemedRAGSlide as RAGSlide,
+  ThemedToolsSlide as ToolsSlide, ThemedMCPSlide as MCPSlide,
+  ThemedSessionSlide as SessionSlide, ThemedAgentsSlide as AgentsSlide,
+  ThemedAgentLoopSlide as AgentLoopSlide, ThemedHostedHarnessSlide as HostedHarnessSlide,
+  ThemedTerminologyRecapSlide as TerminologyRecapSlide,
+} from "./ThemedSlides";
+import type { Theme } from "./ThemedSlides";
 import "./presentation.css";
 
 const slides = [
@@ -34,12 +31,17 @@ const slides = [
 
 const Presentation = () => {
   const [index, setIndex] = useState(0);
+  const [theme, setTheme] = useState<Theme>("dark");
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [animationStep, setAnimationStep] = useState(0);
   const [isStepPlaying, setIsStepPlaying] = useState(false);
   const player = useRef<PlayerRef>(null);
   const targetFrame = useRef<number | null>(null);
   const slide = slides[index];
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -102,14 +104,16 @@ const Presentation = () => {
   };
 
   return (
-    <main className="presentation">
-      <header className="topbar"><span>AI AGENTS <span className="topbar-muted">/ THE BASICS</span></span><span>AN INTERACTIVE PRESENTATION</span></header>
-      <section aria-label={`Slide ${index + 1}: ${slide.title}`} className="stage">
-        <div aria-hidden="true" onClick={playNextStep}>
-          <Player key={`${index}-${reducedMotion}`} ref={player} component={slide.component} durationInFrames={slide.frames} compositionWidth={1600} compositionHeight={900} fps={30} autoPlay={false} initialFrame={reducedMotion ? slide.frames - 1 : 0} moveToBeginningWhenEnded={false} style={{ width: "100%", aspectRatio: "16 / 9", cursor: !reducedMotion && animationStep < slide.stepFrames.length ? "pointer" : "default" }} />
-        </div>
-        <p className="sr-only">{slide.description} Click the slide or Continue to reveal one animation step at a time.</p>
-      </section>
+    <main className="presentation" data-theme={theme}>
+      <header className="topbar"><span>AI AGENTS <span className="topbar-muted">/ THE BASICS</span></span><button type="button" className="theme-toggle" onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>Theme: {theme === "dark" ? "Dark" : "Light"}</button></header>
+      <div className="stage-container">
+        <section aria-label={`Slide ${index + 1}: ${slide.title}`} className="stage">
+          <div aria-hidden="true" onClick={playNextStep}>
+            <Player key={`${index}-${reducedMotion}`} ref={player} component={slide.component} inputProps={{ theme }} durationInFrames={slide.frames} compositionWidth={1600} compositionHeight={900} fps={30} autoPlay={false} initialFrame={reducedMotion ? slide.frames - 1 : 0} moveToBeginningWhenEnded={false} style={{ width: "100%", aspectRatio: "16 / 9", cursor: !reducedMotion && animationStep < slide.stepFrames.length ? "pointer" : "default" }} />
+          </div>
+          <p className="sr-only">{slide.description} Click the slide or Continue to reveal one animation step at a time.</p>
+        </section>
+      </div>
       <nav className="controls" aria-label="Slide navigation">
         <div className="slide-status" aria-live="polite"><strong>{String(index + 1).padStart(2, "0")}</strong><span> / {slides.length}</span><span className="status-title">{slide.title}</span></div>
         <div className="buttons">

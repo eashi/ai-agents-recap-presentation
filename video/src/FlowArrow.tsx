@@ -41,7 +41,7 @@ export const FlowArrow: React.FC<{ x1: number; y1: number; x2: number; y2: numbe
           <rect width={Math.abs(dx) + 16} height={Math.abs(dy) + 16} fill={`url(#${id}-fade)`} />
         </mask>
       </defs>
-      <path d={`M ${startX} ${startY} L ${endX} ${endY} M ${headX - uy * 6} ${headY + ux * 6} L ${endX} ${endY} L ${headX + uy * 6} ${headY - ux * 6}`} fill="none" stroke="#63817c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" mask={`url(#${id}-mask)`} />
+      <path d={`M ${startX} ${startY} L ${endX} ${endY} M ${headX - uy * 6} ${headY + ux * 6} L ${endX} ${endY} L ${headX + uy * 6} ${headY - ux * 6}`} fill="none" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" mask={`url(#${id}-mask)`} />
     </svg>
   );
 };
