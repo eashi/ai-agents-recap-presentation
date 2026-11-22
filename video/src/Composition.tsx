@@ -31,7 +31,7 @@ export const ModelSlide: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: "var(--slide)", color: ink, fontFamily: '"Arial", "Helvetica Neue", sans-serif' }}>
-    <div style={{ position: "absolute", left: 100, top: 120, fontSize: 82, fontWeight: 700, letterSpacing: -2 }}>
+    <div className="slide-title">
       Model
     </div>
     <FlowArrow x1={592} y1={434} x2={1072} y2={434} timings={[[0.4, 65 / 30]]} />

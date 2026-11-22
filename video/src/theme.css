@@ -41,3 +41,12 @@
   outline: 4px solid var(--strong-panel-outline);
   outline-offset: -4px;
 }
+
+.slide-title {
+  position: absolute;
+  top: 72px;
+  left: 100px;
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: -2px;
+}

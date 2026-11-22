@@ -35,7 +35,7 @@ const RecapGrid: React.FC = () => {
 
 export const TerminologyRecapSlide: React.FC = () => (
   <AbsoluteFill style={{ background: "var(--slide)", color: "var(--text)", fontFamily: '"Arial", "Helvetica Neue", sans-serif' }}>
-    <div style={{ position: "absolute", left: 100, top: 120, fontSize: 82, fontWeight: 700, letterSpacing: -2 }}>Terminology recap</div>
+    <div className="slide-title">Terminology recap</div>
     <RecapGrid />
   </AbsoluteFill>
 );

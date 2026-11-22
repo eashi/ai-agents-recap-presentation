@@ -33,7 +33,7 @@ const ContextContents: React.FC = () => {
 
 export const ContextSlide: React.FC = () => (
   <AbsoluteFill style={{ background: "var(--slide)", color: "var(--text)", fontFamily: '"Arial", "Helvetica Neue", sans-serif' }}>
-    <div style={{ position: "absolute", left: 100, top: 120, fontSize: 82, fontWeight: 700, letterSpacing: -2 }}>Context</div>
+    <div className="slide-title">Context</div>
     <ContextContents />
   </AbsoluteFill>
 );

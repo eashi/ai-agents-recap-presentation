@@ -16,6 +16,7 @@
 - [x] **done** — Unify all 13 slides with shared dark and light palettes; add a player theme switch and Studio theme props, preserve navigation and reduced motion, and document the controls. Checked all slides' initial and held states in the browser, checked both theme backgrounds on all slides, inspected representative light/dark slides and Studio stills, and verified switching during playback, keyboard navigation, and reduced motion. Lint and Vite build pass; Vite reports bundle-size and module-directive warnings. Individual in-progress animation previews for every slide remain outstanding. **Awaiting review.**
 - [x] **done** — Presentation shell: responsive Remotion player, manual previous/next controls, keyboard navigation, and reduced-motion support. Slides are added after review.
 - [x] **done** — Shared visual language and slide layout.
+- [x] **done** — Reduce all slide-title text from 82px to 64px and move it upward from 120px to 72px to use the top space more effectively. Verified the player render, lint, and Vite build. **Awaiting review.**
 - [x] **done** — Document how to run and present the deck.
 - [x] **done** — Add click-triggered animation steps to all 12 slides in the presentation player; retain slide navigation, restart, and reduced-motion behavior; document the controls in README.md; render and inspect initial, in-progress, and final frames for each slide; run lint and build. Interactive browser controls could not be exercised here. **Awaiting review.**
 

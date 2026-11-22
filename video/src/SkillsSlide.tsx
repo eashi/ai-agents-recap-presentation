@@ -76,7 +76,7 @@ const SkillsFlow: React.FC = () => {
 
 export const SkillsSlide: React.FC = () => (
   <AbsoluteFill style={{ background: "var(--slide)", color: "var(--text)", fontFamily: '"Arial", "Helvetica Neue", sans-serif' }}>
-    <div style={{ position: "absolute", left: 100, top: 120, fontSize: 82, fontWeight: 700, letterSpacing: -2 }}>Skills</div>
+    <div className="slide-title">Skills</div>
     <SkillsFlow />
   </AbsoluteFill>
 );

@@ -80,7 +80,7 @@ const AgentFlow: React.FC = () => {
 
 export const AgentsSlide: React.FC = () => (
   <AbsoluteFill style={{ background: "var(--slide)", color: "var(--text)", fontFamily: '"Arial", "Helvetica Neue", sans-serif' }}>
-    <div style={{ position: "absolute", left: 100, top: 120, fontSize: 82, fontWeight: 700, letterSpacing: -2 }}>Agents</div>
+    <div className="slide-title">Agents</div>
     <AgentFlow />
   </AbsoluteFill>
 );

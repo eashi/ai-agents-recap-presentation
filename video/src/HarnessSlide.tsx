@@ -85,7 +85,7 @@ const HarnessFlow: React.FC = () => {
 
 export const HarnessSlide: React.FC = () => (
   <AbsoluteFill style={{ background: "var(--slide)", color: "var(--text)", fontFamily: '"Arial", "Helvetica Neue", sans-serif' }}>
-    <div style={{ position: "absolute", left: 100, top: 120, fontSize: 82, fontWeight: 700, letterSpacing: -2 }}>Harness</div>
+    <div className="slide-title">Harness</div>
     <HarnessFlow />
   </AbsoluteFill>
 );
