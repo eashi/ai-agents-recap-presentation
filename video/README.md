@@ -12,10 +12,13 @@ npm run present
 
 Open the local URL printed by Vite. Each slide pauses between animation steps.
 Click the slide or **Continue** to play the next step; Continue is keyboard
-accessible. **Restart steps** returns to the first step. Use the Previous and
-Next buttons or the left and right arrow keys to navigate slides. With reduced
-motion enabled in the operating system, slides open on their final frame and
-step playback is disabled. The deck includes 12 concept slides and a final terminology recap.
+accessible. **Restart steps** returns to the first step. A presenter clicker's
+Forward button (Right Arrow or Page Down) reveals the next step, then advances
+to the next slide; its Backward button (Left Arrow or Page Up) rewinds one step,
+then returns to the previous slide with all its steps shown. The Previous and
+Next buttons jump directly between slides. With reduced motion enabled in the
+operating system, slides open on their final frame and step playback is disabled.
+The deck includes 12 concept slides and a final terminology recap.
 Use the **Theme** button to switch all slides and controls between dark and light.
 The player starts in dark mode each time it is opened.
 

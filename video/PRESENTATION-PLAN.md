@@ -19,6 +19,7 @@
 - [x] **done** — Reduce all slide-title text from 82px to 64px and move it upward from 120px to 72px to use the top space more effectively. Verified the player render, lint, and Vite build. **Awaiting review.**
 - [x] **done** — Document how to run and present the deck.
 - [x] **done** — Add click-triggered animation steps to all 12 slides in the presentation player; retain slide navigation, restart, and reduced-motion behavior; document the controls in README.md; render and inspect initial, in-progress, and final frames for each slide; run lint and build. Interactive browser controls could not be exercised here. **Awaiting review.**
+- [x] **done** — Support presenter clickers: Forward reveals each animation step before advancing slides; Backward rewinds steps before returning to the previous slide at its final state. Recognize arrow and Page Up/Down keys; document the behavior and preserve reduced-motion support. **Awaiting review.**
 
 ## Slides
 

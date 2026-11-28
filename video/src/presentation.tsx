@@ -36,6 +36,7 @@ const Presentation = () => {
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [animationStep, setAnimationStep] = useState(0);
   const [isStepPlaying, setIsStepPlaying] = useState(false);
+  const [startAtEnd, setStartAtEnd] = useState(false);
   const player = useRef<PlayerRef>(null);
   const targetFrame = useRef<number | null>(null);
   const slide = slides[index];
@@ -51,25 +52,16 @@ const Presentation = () => {
     return () => preference.removeEventListener("change", update);
   }, []);
 
-  const move = useCallback((direction: number) => {
+  const move = useCallback((direction: number, enterAtEnd = false) => {
+    setStartAtEnd(enterAtEnd);
     setIndex((current) => Math.min(slides.length - 1, Math.max(0, current + direction)));
   }, []);
 
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
-      if (event.key === "ArrowRight") { event.preventDefault(); move(1); }
-      if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [move]);
-
-  useEffect(() => {
     targetFrame.current = null;
-    setAnimationStep(0);
+    setAnimationStep(startAtEnd ? slide.stepFrames.length : 0);
     setIsStepPlaying(false);
-  }, [index, reducedMotion]);
+  }, [index, reducedMotion, slide.stepFrames.length, startAtEnd]);
 
   useEffect(() => {
     if (reducedMotion || !player.current) return;
@@ -96,6 +88,50 @@ const Presentation = () => {
     player.current.play();
   }, [animationStep, isStepPlaying, reducedMotion, slide]);
 
+  const clickerForward = useCallback(() => {
+    if (isStepPlaying) return;
+    if (!reducedMotion && animationStep < slide.stepFrames.length) {
+      playNextStep();
+      return;
+    }
+    move(1);
+  }, [animationStep, isStepPlaying, move, playNextStep, reducedMotion, slide.stepFrames.length]);
+
+  const clickerBackward = useCallback(() => {
+    targetFrame.current = null;
+    player.current?.pause();
+    setIsStepPlaying(false);
+
+    if (!reducedMotion && animationStep > 0) {
+      const previousStep = animationStep - 1;
+      player.current?.seekTo(previousStep === 0 ? 0 : slide.stepFrames[previousStep - 1]);
+      setAnimationStep(previousStep);
+      return;
+    }
+
+    if (index > 0) {
+      move(-1, true);
+    } else if (!reducedMotion) {
+      player.current?.seekTo(0);
+    }
+  }, [animationStep, index, move, reducedMotion, slide.stepFrames]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLSelectElement) return;
+      if (event.key === "ArrowRight" || event.key === "PageDown") {
+        event.preventDefault();
+        clickerForward();
+      }
+      if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        event.preventDefault();
+        clickerBackward();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [clickerBackward, clickerForward]);
+
   const replay = () => {
     targetFrame.current = null;
     player.current?.pause();
@@ -110,7 +146,7 @@ const Presentation = () => {
       <div className="stage-container">
         <section aria-label={`Slide ${index + 1}: ${slide.title}`} className="stage">
           <div aria-hidden="true" onClick={playNextStep}>
-            <Player key={`${index}-${reducedMotion}`} ref={player} component={slide.component} inputProps={{ theme }} durationInFrames={slide.frames} compositionWidth={1600} compositionHeight={900} fps={30} autoPlay={false} initialFrame={reducedMotion ? slide.frames - 1 : 0} moveToBeginningWhenEnded={false} style={{ width: "100%", aspectRatio: "16 / 9", cursor: !reducedMotion && animationStep < slide.stepFrames.length ? "pointer" : "default" }} />
+            <Player key={`${index}-${reducedMotion}`} ref={player} component={slide.component} inputProps={{ theme }} durationInFrames={slide.frames} compositionWidth={1600} compositionHeight={900} fps={30} autoPlay={false} initialFrame={reducedMotion || startAtEnd ? slide.frames - 1 : 0} moveToBeginningWhenEnded={false} style={{ width: "100%", aspectRatio: "16 / 9", cursor: !reducedMotion && animationStep < slide.stepFrames.length ? "pointer" : "default" }} />
           </div>
           <p className="sr-only">{slide.description} Click the slide or Continue to reveal one animation step at a time.</p>
         </section>
@@ -124,7 +160,7 @@ const Presentation = () => {
           <button className="next" type="button" onClick={() => move(1)} disabled={index === slides.length - 1}>Next →</button>
         </div>
       </nav>
-      <p className="hint">{!reducedMotion ? "Click the slide or Continue to play each animation step. Use arrow keys to navigate slides." : "Use the arrow keys to navigate slides."}</p>
+      <p className="hint">{!reducedMotion ? "Click the slide or Continue to play each animation step. Clicker: → / Page Down advances; ← / Page Up goes back." : "Clicker: → / Page Down goes forward; ← / Page Up goes back."}</p>
     </main>
   );
 };
