@@ -10,12 +10,14 @@ import {
   ThemedSessionSlide as SessionSlide, ThemedAgentsSlide as AgentsSlide,
   ThemedAgentLoopSlide as AgentLoopSlide, ThemedSkillsSlide as SkillsSlide, ThemedHostedHarnessSlide as HostedHarnessSlide,
   ThemedTerminologyRecapSlide as TerminologyRecapSlide,
+  ThemedStoryOpeningSlide as StoryOpeningSlide,
 } from "./ThemedSlides";
 import type { Theme } from "./ThemedSlides";
 import "./presentation.css";
 
 const slides = [
   { title: "Introduction", component: IntroductionSlide, frames: 180, stepFrames: [], description: "Emad Alashi is a software engineer, architect, and public speaker who designs cloud-native, AI-powered systems. Website: emadashi.com. LinkedIn: linkedin.com/in/emadashi." },
+  { title: "Once Upon a time...", component: StoryOpeningSlide, frames: 180, stepFrames: [30], description: "Once Upon a time... Then, on the next click, ...1000 days ago appears." },
   { title: "Model", component: ModelSlide, frames: 180, stepFrames: [72, 135], description: "The user is on the left and the model is on the right. The prompt ‘Say hello’ travels to the model as illustrative tokens, and possible outputs such as ‘Hello!’ or ‘Hi!’ return left to the user. With sampling, the same input can produce different answers." },
   { title: "Context", component: ContextSlide, frames: 210, stepFrames: [45, 93, 132, 147], description: "The context window is the limited information a model can consider at once, measured in tokens. One example input is: ‘I live in Oslo. I enjoy hiking, cooking, and reading. What city do I live in?’ As the input appears, it fills part of the window; the fill level is illustrative. In long inputs, relevant details can be harder to use. At the limit, content may be trimmed or the request rejected." },
   { title: "Harness", component: HarnessSlide, frames: 270, stepFrames: [39, 72, 102, 132, 162, 192, 222, 252], description: "The harness is software between the user and the model. First, the user sends ‘I live in Oslo’ and the model replies, ‘Got it.’ Later, when the user asks ‘Where do I live?’, the harness resends the full conversation so far: the old message, the model's first reply, and the new question. The model answers ‘Oslo,’ and the harness relays that reply to the user." },

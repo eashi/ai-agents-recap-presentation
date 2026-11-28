@@ -8,6 +8,7 @@ import {
   ThemedSessionSlide as SessionSlide, ThemedAgentsSlide as AgentsSlide,
   ThemedAgentLoopSlide as AgentLoopSlide, ThemedSkillsSlide as SkillsSlide, ThemedHostedHarnessSlide as HostedHarnessSlide,
   ThemedTerminologyRecapSlide as TerminologyRecapSlide,
+  ThemedStoryOpeningSlide as StoryOpeningSlide,
 } from "./ThemedSlides";
 
 export const RemotionRoot: React.FC = () => {
@@ -16,6 +17,15 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="00-Introduction"
         component={IntroductionSlide}
+        defaultProps={{ theme: "dark" }}
+        durationInFrames={180}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="00-Story-Opening"
+        component={StoryOpeningSlide}
         defaultProps={{ theme: "dark" }}
         durationInFrames={180}
         fps={30}

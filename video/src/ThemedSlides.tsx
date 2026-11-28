@@ -14,6 +14,7 @@ import { SkillsSlide } from "./SkillsSlide";
 import { HostedHarnessSlide } from "./HostedHarnessSlide";
 import { TerminologyRecapSlide } from "./TerminologyRecapSlide";
 import { IntroductionSlide } from "./IntroductionSlide";
+import { StoryOpeningSlide } from "./StoryOpeningSlide";
 import "./theme.css";
 
 export type Theme = "dark" | "light";
@@ -42,3 +43,4 @@ export const ThemedSkillsSlide = withTheme(SkillsSlide);
 export const ThemedHostedHarnessSlide = withTheme(HostedHarnessSlide);
 export const ThemedTerminologyRecapSlide = withTheme(TerminologyRecapSlide);
 export const ThemedIntroductionSlide = withTheme(IntroductionSlide);
+export const ThemedStoryOpeningSlide = withTheme(StoryOpeningSlide);
