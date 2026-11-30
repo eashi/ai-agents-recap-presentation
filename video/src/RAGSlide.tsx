@@ -15,8 +15,9 @@ const RAGFlow: React.FC = () => {
           <div style={{ marginTop: 8, color: "var(--muted)", fontSize: 19, lineHeight: 1.2 }}>Work arrangements and eligibility</div>
           <div style={{ position: "absolute", left: 15, top: 105, padding: "5px 7px", borderRadius: 6, background: "var(--accent)", color: "var(--accent-contrast)", fontSize: 14, fontWeight: 700, letterSpacing: 0.5, opacity: appear(3.1) }}>MATCHED</div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 200, width: 306, height: 70, padding: "18px 15px", boxSizing: "border-box", border: "1px solid var(--border)", borderRadius: 10, color: "var(--muted)", fontSize: 22, fontWeight: 700 }}>
-          Travel &amp; expenses
+        <div style={{ position: "absolute", left: 20, top: 200, width: 306, height: 150, padding: "15px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 11, background: "var(--inset)" }}>
+          <div style={{ color: "var(--accent)", fontSize: 23, fontWeight: 700 }}>Travel &amp; expenses</div>
+          <div style={{ marginTop: 8, color: "var(--muted)", fontSize: 19, lineHeight: 1.2 }}>Travel bookings and reimbursements</div>
         </div>
       </div>
 
