@@ -48,19 +48,19 @@ const HarnessFlow: React.FC = () => {
       <div style={{ position: "absolute", left: 1170, top: 315, width: 330, height: 570, padding: "24px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
         <div className="box-title" style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
         <div style={{ position: "absolute", left: 24, top: 43, opacity: fadeIn(2) * (1 - fadeIn(4.5)) }}>
-          <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>INPUT 1</div>
+          <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>INPUT</div>
           <div style={{ marginTop: 6, fontSize: 29 }}>“I live in Oslo.”</div>
         </div>
         <div style={{ position: "absolute", left: 24, top: 150, opacity: fadeIn(2.5) * (1 - fadeIn(4.5)) }}>
-          <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>REPLY 1</div>
+          <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>REPLY</div>
           <div style={{ marginTop: 6, color: "var(--accent)", fontSize: 29, fontWeight: 700 }}>“Got it.”</div>
         </div>
         <div style={{ position: "absolute", left: 24, top: 43, right: 24, opacity: fadeIn(6) }}>
-          <div style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 1 }}>INPUT 2 · FULL HISTORY</div>
+          <div style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 1 }}>INPUT</div>
           <div style={{ marginTop: 6, fontSize: 27, lineHeight: 1.35 }}>“I live in Oslo.”<br />“Got it.”<br />“Where do I live?”</div>
         </div>
         <div style={{ position: "absolute", left: 24, top: 240, opacity: fadeIn(6.5) }}>
-          <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>REPLY 2</div>
+          <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>REPLY</div>
           <div style={{ marginTop: 6, color: "var(--accent)", fontSize: 29, fontWeight: 700 }}>“Oslo.”</div>
         </div>
       </div>
