@@ -11,7 +11,7 @@ const SkillsFlow: React.FC = () => {
   return (
     <>
       <div style={{ position: "absolute", left: 100, top: 275, width: 300, height: 600, padding: 22, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>USER</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>USER</div>
         <div style={{ position: "absolute", left: 20, top: 66, width: 256, height: 130, padding: "16px", boxSizing: "border-box", borderRadius: 11, background: "var(--inset)", opacity: appear(0.2) }}>
           <div style={{ color: "var(--accent)", fontSize: 14, fontWeight: 700, letterSpacing: 1 }}>REQUEST</div>
           <div style={{ marginTop: 10, fontSize: 24, lineHeight: 1.25, fontWeight: 700 }}>“Summarize this PDF.”</div>
@@ -23,7 +23,7 @@ const SkillsFlow: React.FC = () => {
       </div>
 
       <div className="strong-panel" style={{ position: "absolute", left: 485, top: 275, width: 565, height: 600, padding: 23, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
-        <div style={{ color: "var(--accent)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>HARNESS</div>
+        <div className="box-title" style={{ color: "var(--accent)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>HARNESS</div>
         <div style={{ position: "absolute", left: 23, top: 62, width: 519, height: 172, padding: "13px 15px", boxSizing: "border-box", border: "1px solid var(--accent)", borderRadius: 11, background: "var(--inset)", opacity: appear(1) }}>
           <div style={{ color: "var(--accent)", fontSize: 13, fontWeight: 700, letterSpacing: 0.8 }}>1 · PROBE SKILLS, SEND CATALOG + REQUEST</div>
           <div style={{ marginTop: 8, fontFamily: mono, fontSize: 15, lineHeight: 1.45, fontWeight: 700, whiteSpace: "pre-line" }}>{`pdf · Extract and summarize PDFs\nexcel · Edit spreadsheets\nbrand-voice · Match company tone`}</div>
@@ -44,7 +44,7 @@ const SkillsFlow: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", left: 1130, top: 275, width: 370, height: 600, padding: 20, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
         <div style={{ position: "absolute", left: 20, top: 58, width: 326, height: 150, padding: "12px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(2.8) * (1 - appear(5.35)) }}>
           <div style={{ color: "var(--accent)", fontSize: 13, fontWeight: 700, letterSpacing: 0.6 }}>INPUT 1 · REQUEST + SKILL CATALOG</div>
           <div style={{ marginTop: 6, fontSize: 16, fontWeight: 700 }}>Summarize this PDF.</div>

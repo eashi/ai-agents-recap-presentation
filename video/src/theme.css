@@ -42,6 +42,13 @@
   outline-offset: -4px;
 }
 
+.box-title {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  white-space: nowrap;
+}
+
 .slide-title {
   position: absolute;
   top: 72px;

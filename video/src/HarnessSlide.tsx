@@ -9,7 +9,7 @@ const HarnessFlow: React.FC = () => {
   return (
     <>
       <div style={{ position: "absolute", left: 100, top: 315, width: 330, height: 360, padding: "28px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>USER</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>USER</div>
         <div style={{ marginTop: 15, color: "var(--accent)", fontSize: 18, fontWeight: 700, letterSpacing: 1 }}>FIRST MESSAGE</div>
         <div style={{ marginTop: 4, fontSize: 25, lineHeight: 1.25, fontWeight: 700 }}>“I live in Oslo.”</div>
         <div style={{ marginTop: 8, opacity: fadeIn(4) }}>
@@ -27,8 +27,10 @@ const HarnessFlow: React.FC = () => {
       </div>
 
       <div className="strong-panel" style={{ position: "absolute", left: 590, top: 310, width: 420, height: 365, padding: "26px 28px", boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
-        <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>IN BETWEEN</div>
-        <div style={{ marginTop: 10, fontSize: 43, fontWeight: 700 }}>Harness</div>
+        <div className="box-title">
+          <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>IN BETWEEN</div>
+          <div style={{ fontSize: 43, fontWeight: 700 }}>Harness</div>
+        </div>
         <div style={{ marginTop: 14, opacity: fadeIn(0.9) }}>
           <div style={{ color: "var(--accent)", fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>FIRST SEND</div>
           <div style={{ marginTop: 2, color: "var(--text)", fontSize: 21 }}>“I live in Oslo.”</div>
@@ -44,7 +46,7 @@ const HarnessFlow: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", left: 1170, top: 315, width: 330, height: 360, padding: "24px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
         <div style={{ position: "absolute", left: 24, top: 65, opacity: fadeIn(2) * (1 - fadeIn(4.5)) }}>
           <div style={{ color: "var(--muted)", fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>INPUT 1</div>
           <div style={{ marginTop: 2, fontSize: 20 }}>“I live in Oslo.”</div>

@@ -33,7 +33,7 @@ const AgentLoopFlow: React.FC = () => {
   return (
     <>
       <div style={{ position: "absolute", left: 100, top: 305, width: 300, height: 570, padding: 22, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>USER</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>USER</div>
         <div style={{ position: "absolute", left: 20, top: 66, width: 256, height: 145, padding: 16, boxSizing: "border-box", borderRadius: 11, background: "var(--inset)", opacity: appear(0.25) }}>
           <div style={{ color: "var(--accent)", fontSize: 14, fontWeight: 700, letterSpacing: 1 }}>REQUEST</div>
           <div style={{ marginTop: 10, fontSize: 21, lineHeight: 1.25, fontWeight: 700 }}>“Write a km-to-miles converter. Check 10 km.”</div>
@@ -46,14 +46,14 @@ const AgentLoopFlow: React.FC = () => {
       </div>
 
       <div className="strong-panel" style={{ position: "absolute", left: 485, top: 305, width: 565, height: 570, padding: 23, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
-        <div style={{ color: "var(--accent)", fontSize: 19, fontWeight: 700, letterSpacing: 1.5 }}>HARNESS · TEST RUNNER KEEPS THE LOOP</div>
+        <div className="box-title" style={{ color: "var(--accent)", fontSize: 19, fontWeight: 700, letterSpacing: 1.5 }}>HARNESS · TEST RUNNER KEEPS THE LOOP</div>
         {round(56, 2.7, "ROUND 1 · RUN THE TEST", "10 km → 16.0 mi · FAIL", "Result goes back to the model.")}
         {round(218, 5.3, "ROUND 2 · SAME TEST", "10 km → 6.0 mi · FAIL", "Feedback goes back again.")}
         {round(380, 7.6, "ROUND 3 · SAME TEST", "10 km → 6.2 mi · PASS", "Pass ends the loop; return the result.", true)}
       </div>
 
       <div style={{ position: "absolute", left: 1130, top: 305, width: 370, height: 570, padding: 20, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
         {call("CALL 1 · FIRST TRY", "Task: km → miles, check 10 km", "miles = km × 1.6", 1.7, 2.2, 3.2)}
         {call("CALL 2 · REVISE", "Task + try 1 + test feedback: got 16.0, expected ≈6.2", "miles = km × 0.60", 4, 4.8, 5.75)}
         {call("CALL 3 · ADJUST AGAIN", "Task + tries 1–2 + feedback: got 6.0, expected ≈6.2", "miles = km × 0.62", 6.5, 7.1)}

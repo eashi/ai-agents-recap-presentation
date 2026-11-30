@@ -13,7 +13,7 @@ const MCPFlow: React.FC = () => {
   return (
     <>
       <div style={{ position: "absolute", left: 1130, top: 515, width: 370, height: 315, padding: 18, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
         <div style={{ position: "absolute", left: 18, top: 52, width: 330, height: 56, padding: "6px 9px", boxSizing: "border-box", borderRadius: 8, background: "var(--inset)", opacity: appear(1.3) * (1 - appear(4.5)) }}>
           <div style={{ color: "var(--accent)", fontSize: 11, fontWeight: 700, letterSpacing: 0.3 }}>INPUT 1 · FULL · TOOLS INCLUDED</div>
           <div style={{ marginTop: 2, fontSize: 13, fontWeight: 700 }}>User: “Find a free room at 2pm.”</div>
@@ -37,7 +37,7 @@ Tools: find_room · check_availability`}</div>
       </div>
 
       <div style={{ position: "absolute", left: 100, top: 565, width: 260, height: 265, padding: 18, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 18, fontWeight: 700, letterSpacing: 2 }}>USER</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 18, fontWeight: 700, letterSpacing: 2 }}>USER</div>
         <div style={{ position: "absolute", left: 16, top: 48, width: 224, height: 78, padding: "11px 12px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(1.3) }}>
           <div style={{ color: "var(--accent)", fontSize: 12, fontWeight: 700, letterSpacing: 0.8 }}>REQUEST</div>
           <div style={{ marginTop: 6, fontSize: 19, lineHeight: 1.2, fontWeight: 700 }}>“Find a free room at 2pm.”</div>
@@ -49,7 +49,7 @@ Tools: find_room · check_availability`}</div>
       </div>
 
       <div className="strong-panel" style={{ position: "absolute", left: 425, top: 565, width: 655, height: 265, padding: 18, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
-        <div style={{ color: "var(--accent)", fontSize: 18, fontWeight: 700, letterSpacing: 2 }}>HARNESS / APP</div>
+        <div className="box-title" style={{ color: "var(--accent)", fontSize: 18, fontWeight: 700, letterSpacing: 2 }}>HARNESS / APP</div>
         <div style={{ position: "absolute", right: 18, top: 16, padding: "5px 8px", borderRadius: 6, background: "var(--inset)", color: "var(--accent)", fontSize: 11, fontWeight: 700, letterSpacing: 0.8 }}>MCP CLIENT</div>
         <div style={{ position: "absolute", left: 18, top: 49, width: 619, height: 36, display: "flex", alignItems: "center", padding: "0 10px", borderRadius: 7, background: "var(--inset)", opacity: authOpacity * authInitiated }}>
           <div style={{ width: 220, color: "var(--accent)", fontSize: 12, fontWeight: 700, letterSpacing: 0.5 }}>INITIATE AUTH</div>
@@ -83,7 +83,7 @@ Tools: find_room · check_availability`}</div>
 
       <div style={{ position: "absolute", left: 590, top: 280, width: 330, height: 235, padding: 16, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
         <div style={{ color: "var(--muted)", fontSize: 13, fontWeight: 700, letterSpacing: 1.2 }}>THIRD-PARTY</div>
-        <div style={{ marginTop: 4, color: "var(--text)", fontSize: 26, fontWeight: 700 }}>MCP server</div>
+        <div className="box-title" style={{ color: "var(--text)", fontSize: 26, fontWeight: 700 }}>MCP server</div>
         <div style={{ marginTop: 3, color: "var(--muted)", fontSize: 15, fontWeight: 700 }}>WORKSPACE</div>
         <div style={{ position: "absolute", left: 18, top: 91, color: "var(--muted)", fontSize: 12, fontWeight: 700, letterSpacing: 0.8 }}>EXPOSED TOOLS</div>
         <div style={{ position: "absolute", left: 18, top: 110, padding: "6px 10px", borderRadius: 8, background: "var(--inset)", color: "var(--accent)", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 15, fontWeight: 700, opacity: appear(0.7) }}>find_room</div>

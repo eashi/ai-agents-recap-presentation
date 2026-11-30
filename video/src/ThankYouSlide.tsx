@@ -9,9 +9,9 @@ type QrLinkProps = {
 };
 
 const QrLink: React.FC<QrLinkProps> = ({ label, url, displayUrl, displaySlug }) => (
-  <div style={{ width: 648, height: 204, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "20px 24px", border: "2px solid var(--border)", borderRadius: 14, background: "var(--panel)", boxSizing: "border-box" }}>
+  <div style={{ position: "relative", width: 648, height: 204, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "20px 24px", border: "2px solid var(--border)", borderRadius: 14, background: "var(--panel)", boxSizing: "border-box" }}>
+    <div className="box-title" style={{ color: "var(--muted)", fontSize: 17, fontWeight: 700, letterSpacing: 2 }}>{label}</div>
     <div style={{ minWidth: 0, maxWidth: 390, overflowWrap: "anywhere" }}>
-      <div style={{ color: "var(--muted)", fontSize: 17, fontWeight: 700, letterSpacing: 2 }}>{label}</div>
       {displayUrl && <div style={{ marginTop: 10, color: "var(--accent)", fontSize: 36, fontWeight: 700 }}>{displayUrl}</div>}
       {displaySlug && <div style={{ marginTop: 4, color: "var(--accent)", fontSize: 36, fontWeight: 700, whiteSpace: "nowrap" }}>{displaySlug}</div>}
     </div>

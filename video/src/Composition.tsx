@@ -38,7 +38,7 @@ export const ModelSlide: React.FC = () => {
     <FlowArrow x1={1072} y1={575} x2={592} y2={575} timings={[[2.6, 4.5]]} />
 
     <div style={{ position: "absolute", left: 100, top: 300, width: 480, height: 390, background: "var(--panel)", border: "2px solid var(--border)", borderRadius: 20, padding: "24px 28px", boxSizing: "border-box" }}>
-      <div style={{ color: teal, fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>YOU</div>
+      <div className="box-title" style={{ color: teal, fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>YOU</div>
       <div style={{ marginTop: 18, color: muted, fontSize: 19, fontWeight: 700, letterSpacing: 2 }}>INPUT</div>
       <div style={{ marginTop: 8, fontSize: 32, fontWeight: 700 }}>“Say hello”</div>
       <div style={{ display: "flex", gap: 8, marginTop: 14 }}><Token>Say</Token><Token>{" hello"}</Token></div>
@@ -50,8 +50,10 @@ export const ModelSlide: React.FC = () => {
     </div>
 
     <div className="strong-panel" style={{ position: "absolute", left: 1080, top: 365, width: 420, height: 245, background: "var(--panel-strong)", borderRadius: 22, display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
-      <div style={{ color: "var(--accent)", fontSize: 22, letterSpacing: 3, fontWeight: 700 }}>BLACK BOX</div>
-      <div style={{ marginTop: 16, fontSize: 51, fontWeight: 700 }}>Model</div>
+      <div className="box-title">
+        <div style={{ color: "var(--accent)", fontSize: 22, letterSpacing: 3, fontWeight: 700 }}>BLACK BOX</div>
+        <div style={{ fontSize: 51, fontWeight: 700 }}>Model</div>
+      </div>
       <div style={{ marginTop: 14, fontSize: 25, color: "var(--muted)" }}>predicts what comes next</div>
     </div>
 

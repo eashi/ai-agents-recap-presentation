@@ -31,7 +31,7 @@ const AgentFlow: React.FC = () => {
   return (
     <>
       <div style={{ position: "absolute", left: 100, top: 305, width: 300, height: 570, padding: 22, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>USER</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>USER</div>
         <div style={{ position: "absolute", left: 20, top: 66, width: 256, height: 145, padding: 16, boxSizing: "border-box", borderRadius: 11, background: "var(--inset)", opacity: appear(0.25) }}>
           <div style={{ color: "var(--accent)", fontSize: 14, fontWeight: 700, letterSpacing: 1 }}>REQUEST</div>
           <div style={{ marginTop: 10, fontSize: 22, lineHeight: 1.25, fontWeight: 700 }}>“Plan an Oslo weekend. I like walking.”</div>
@@ -43,7 +43,7 @@ const AgentFlow: React.FC = () => {
       </div>
 
       <div className="strong-panel" style={{ position: "absolute", left: 485, top: 305, width: 565, height: 570, padding: 23, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
-        <div style={{ color: "var(--accent)", fontSize: 19, fontWeight: 700, letterSpacing: 1.5 }}>AGENT · TRIP PLANNER</div>
+        <div className="box-title" style={{ color: "var(--accent)", fontSize: 19, fontWeight: 700, letterSpacing: 1.5 }}>AGENT · TRIP PLANNER</div>
         {config(23, 56, "ROLE", 0.8, <div style={{ marginTop: 3, fontSize: 15, fontWeight: 700 }}>Plan a short city break</div>)}
         {config(286, 56, "INSTRUCTIONS", 1, <div style={{ marginTop: 3, fontSize: 15, fontWeight: 700 }}>Concise; adapt to weather</div>)}
         {config(23, 122, "CONTEXT", 1.2, <div style={{ marginTop: 3, fontSize: 15, fontWeight: 700 }}>Oslo · Jun 12–14 · walking</div>)}
@@ -89,7 +89,7 @@ const AgentFlow: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", left: 1130, top: 305, width: 370, height: 570, padding: 20, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
         {call(126, "CALL 1 · TRIP PLANNER", "Request + context + tools", "Delegate the weather check", 2.4, 3, 4.65)}
         {call(196, "CALL 2 · WEATHER SCOUT", "Task + Oslo · Jun 12–14 only", "Rain Fri · clearer Sat", 5.5, 6.1, 7.3, "Planner’s other context is not included")}
         {call(144, "CALL 3 · TRIP PLANNER", "Request + context + forecast", "Walk Sat; indoor plans for rain Fri", 8, 8.6)}

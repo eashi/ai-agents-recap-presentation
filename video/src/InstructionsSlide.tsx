@@ -10,7 +10,7 @@ const InstructionsFlow: React.FC = () => {
     <>
       <div style={{ position: "absolute", left: 100, top: 230, width: 410, height: 245, padding: 25, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 1.5 }}>MARKDOWN FILE</div>
+          <div className="box-title" style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 1.5 }}>MARKDOWN FILE</div>
           <div style={{ color: "var(--accent)", fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>REUSE EACH TIME</div>
         </div>
         <div style={{ marginTop: 18, padding: "15px 17px", borderRadius: 11, background: "var(--inset)" }}>
@@ -22,14 +22,14 @@ const InstructionsFlow: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", left: 100, top: 510, width: 410, height: 210, padding: "23px 25px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 1.5 }}>VARIABLE USER REQUEST</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 1.5 }}>VARIABLE USER REQUEST</div>
         <div style={{ marginTop: 14, color: "var(--accent)", fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>THIS TIME</div>
         <div style={{ marginTop: 5, fontSize: 26, lineHeight: 1.2, fontWeight: 700 }}>“Explain photosynthesis simply.”</div>
         <div style={{ marginTop: 12, color: "var(--muted)", fontSize: 18 }}>Next time: “Explain gravity simply.”</div>
       </div>
 
       <div className="strong-panel" style={{ position: "absolute", left: 565, top: 230, width: 550, height: 490, padding: 28, boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
-        <div style={{ color: "var(--accent)", fontSize: 24, fontWeight: 700, letterSpacing: 2 }}>HARNESS</div>
+        <div className="box-title" style={{ color: "var(--accent)", fontSize: 24, fontWeight: 700, letterSpacing: 2 }}>HARNESS</div>
         <div style={{ marginTop: 23, color: "var(--muted)", fontSize: 18, fontWeight: 700, letterSpacing: 1.5 }}>PUTS BOTH INTO THE REQUEST</div>
         <div style={{ position: "absolute", left: 28, top: 110, width: 494, height: 90, padding: "21px 22px", boxSizing: "border-box", border: "2px solid var(--accent)", borderRadius: 12, background: "var(--inset)", opacity: appear(1.9) }}>
           <span style={{ color: "var(--accent)", fontSize: 19, fontWeight: 700 }}>REUSABLE INSTRUCTIONS</span>
@@ -42,7 +42,7 @@ const InstructionsFlow: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", left: 1235, top: 300, width: 305, height: 340, padding: 28, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 23, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 23, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
         <div style={{ marginTop: 34, color: "var(--muted)", fontSize: 18, fontWeight: 700, letterSpacing: 1, opacity: appear(6) }}>EXAMPLE RESPONSE</div>
         <div style={{ marginTop: 12, color: "var(--accent)", fontSize: 28, lineHeight: 1.3, fontWeight: 700, opacity: appear(6) }}>“Plants use sunlight to make food.”</div>
       </div>

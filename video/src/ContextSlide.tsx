@@ -10,8 +10,8 @@ const ContextContents: React.FC = () => {
     <>
       <div style={{ position: "absolute", left: 390, top: 306, width: 820, height: 356, padding: "26px 30px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontSize: 23, letterSpacing: 2, fontWeight: 700, color: "var(--muted)" }}>CONTEXT WINDOW</div>
-          <div style={{ fontSize: 22, fontWeight: 700, color: "var(--muted)" }}>FINITE SPACE · {Math.round(fill)}%</div>
+          <div className="box-title" style={{ fontSize: 23, letterSpacing: 2, fontWeight: 700, color: "var(--muted)" }}>CONTEXT WINDOW</div>
+          <div style={{ marginLeft: "auto", fontSize: 22, fontWeight: 700, color: "var(--muted)" }}>FINITE SPACE · {Math.round(fill)}%</div>
         </div>
         <div style={{ marginTop: 16, height: 12, borderRadius: 10, background: "var(--subtle)", overflow: "hidden" }}>
           <div style={{ height: "100%", background: "var(--accent)", width: `${fill}%` }} />

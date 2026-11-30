@@ -9,7 +9,7 @@ const SessionFlow: React.FC = () => {
   return (
     <>
       <div style={{ position: "absolute", left: 100, top: 330, width: 300, height: 500, padding: 20, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 2 }}>USER</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 2 }}>USER</div>
         <div style={{ position: "absolute", left: 18, top: 71, width: 260, height: 131, padding: "14px 15px", boxSizing: "border-box", borderRadius: 10, background: "var(--inset)", opacity: appear(0.25) }}>
           <div style={{ color: "var(--accent)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>TURN 1 · EARLIER</div>
           <div style={{ marginTop: 9, fontSize: 21, lineHeight: 1.2, fontWeight: 700 }}>“I'm visiting Oslo next week.”</div>
@@ -25,7 +25,7 @@ const SessionFlow: React.FC = () => {
       </div>
 
       <div className="strong-panel" style={{ position: "absolute", left: 470, top: 330, width: 640, height: 500, padding: 20, boxSizing: "border-box", borderRadius: 20, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
-        <div style={{ color: "var(--accent)", fontSize: 19, fontWeight: 700, letterSpacing: 2 }}>SESSION · trip-42</div>
+        <div className="box-title" style={{ color: "var(--accent)", fontSize: 19, fontWeight: 700, letterSpacing: 2 }}>SESSION · trip-42</div>
         <div style={{ position: "absolute", right: 20, top: 17, color: "var(--muted)", fontSize: 13, fontWeight: 700 }}>EXAMPLE ID</div>
         <div style={{ position: "absolute", left: 20, top: 73, width: 600, height: 132, padding: "14px 16px", boxSizing: "border-box", border: "1px solid var(--accent)", borderRadius: 10, background: "var(--inset)", opacity: appear(0.9) }}>
           <div style={{ color: "var(--accent)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>TURN 1 · HISTORY</div>
@@ -44,7 +44,7 @@ const SessionFlow: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", left: 1180, top: 330, width: 320, height: 500, padding: 20, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
         <div style={{ position: "absolute", left: 18, top: 71, width: 280, height: 70, padding: "9px 12px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(1.3) * (1 - appear(4.3)) }}>
           <div style={{ color: "var(--accent)", fontSize: 11, fontWeight: 700, letterSpacing: 0.5 }}>INPUT 1 · FIRST TURN</div>
           <div style={{ marginTop: 5, fontSize: 15, lineHeight: 1.2, fontWeight: 700 }}>“I'm visiting Oslo next week.”</div>

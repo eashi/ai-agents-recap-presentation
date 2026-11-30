@@ -9,7 +9,7 @@ const HostedHarnessFlow: React.FC = () => {
   return (
     <>
       <div style={{ position: "absolute", left: 100, top: 350, width: 320, height: 390, padding: 18, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 17, fontWeight: 700, letterSpacing: 1.6 }}>YOUR APPLICATION</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 17, fontWeight: 700, letterSpacing: 1.6 }}>YOUR APPLICATION</div>
         <div style={{ position: "absolute", left: 16, top: 58, width: 284, height: 138, padding: "12px 13px", boxSizing: "border-box", borderRadius: 10, background: "var(--inset)", opacity: appear(0.25) }}>
           <div style={{ color: "var(--accent)", fontSize: 11, fontWeight: 700, letterSpacing: 0.7 }}>REQUEST · SENT REMOTELY</div>
           <div style={{ marginTop: 7, fontSize: 18, lineHeight: 1.25, fontWeight: 700 }}>“Summarize this support ticket: my shipment is late; when will it arrive?”</div>
@@ -21,11 +21,11 @@ const HostedHarnessFlow: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", left: 490, top: 315, width: 1010, height: 445, boxSizing: "border-box", border: "3px dashed var(--decorative)", borderRadius: 24, background: "var(--boundary)" }}>
-        <div style={{ position: "absolute", left: 26, top: 17, color: "var(--accent)", fontSize: 17, fontWeight: 700, letterSpacing: 1.3 }}>HOSTED AGENT SERVICE</div>
+        <div className="box-title" style={{ color: "var(--accent)", fontSize: 17, fontWeight: 700, letterSpacing: 1.3 }}>HOSTED AGENT SERVICE</div>
         <div style={{ position: "absolute", right: 27, top: 19, color: "var(--muted)", fontSize: 14, fontWeight: 700 }}>REMOTE ENDPOINT · MANAGED RUNTIME</div>
 
         <div className="strong-panel" style={{ position: "absolute", left: 38, top: 75, width: 500, height: 310, padding: 20, boxSizing: "border-box", borderRadius: 18, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
-          <div style={{ color: "var(--accent)", fontSize: 18, fontWeight: 700, letterSpacing: 1.4 }}>HOSTED HARNESS</div>
+          <div className="box-title" style={{ color: "var(--accent)", fontSize: 18, fontWeight: 700, letterSpacing: 1.4 }}>HOSTED HARNESS</div>
           <div style={{ marginTop: 8, color: "var(--muted)", fontSize: 15, fontWeight: 700 }}>Coordinates the request and model call</div>
           <div style={{ position: "absolute", left: 20, top: 91, width: 460, height: 78, padding: "10px 12px", boxSizing: "border-box", border: "1px solid var(--accent)", borderRadius: 9, background: "var(--inset)", opacity: appear(0.7) }}>
             <div style={{ color: "var(--accent)", fontSize: 11, fontWeight: 700, letterSpacing: 0.7 }}>MANAGED ORCHESTRATION</div>
@@ -42,7 +42,7 @@ const HostedHarnessFlow: React.FC = () => {
         </div>
 
         <div style={{ position: "absolute", left: 630, top: 95, width: 340, height: 280, padding: 17, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 18, background: "var(--panel)" }}>
-          <div style={{ color: "var(--accent)", fontSize: 17, fontWeight: 700, letterSpacing: 1.2 }}>MODEL</div>
+          <div className="box-title" style={{ color: "var(--accent)", fontSize: 17, fontWeight: 700, letterSpacing: 1.2 }}>MODEL</div>
           <div style={{ position: "absolute", left: 16, top: 54, width: 304, height: 93, padding: "10px 11px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(2.85) }}>
             <div style={{ color: "var(--accent)", fontSize: 11, fontWeight: 700, letterSpacing: 0.6 }}>INPUT</div>
             <div style={{ marginTop: 5, fontSize: 15, lineHeight: 1.25, fontWeight: 700 }}>Ticket details + “Summarize this support ticket.”</div>

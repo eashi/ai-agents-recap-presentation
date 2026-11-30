@@ -8,8 +8,8 @@ const RAGFlow: React.FC = () => {
 
   return (
     <>
-      <div style={{ position: "absolute", left: 100, top: 490, width: 350, height: 235, padding: 22, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 17, fontWeight: 700, letterSpacing: 1.5 }}>SHAREPOINT · ARTICLES</div>
+      <div style={{ position: "absolute", left: 100, top: 510, width: 350, height: 235, padding: 22, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 17, fontWeight: 700, letterSpacing: 1.5 }}>SHAREPOINT · ARTICLES</div>
         <div style={{ position: "absolute", left: 20, top: 61, width: 306, height: 84, padding: "13px 15px", boxSizing: "border-box", border: "2px solid var(--accent)", borderRadius: 11, background: "var(--inset)" }}>
           <div style={{ color: "var(--accent)", fontSize: 19, fontWeight: 700 }}>Remote work policy</div>
           <div style={{ marginTop: 6, color: "var(--muted)", fontSize: 15 }}>Work arrangements and eligibility</div>
@@ -21,12 +21,12 @@ const RAGFlow: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", left: 100, top: 325, width: 350, height: 145, padding: "20px 22px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 17, fontWeight: 700, letterSpacing: 1.5 }}>USER QUESTION</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 17, fontWeight: 700, letterSpacing: 1.5 }}>USER QUESTION</div>
         <div style={{ marginTop: 12, fontSize: 25, lineHeight: 1.2, fontWeight: 700 }}>“How many days can I work remotely?”</div>
       </div>
 
       <div className="strong-panel" style={{ position: "absolute", left: 520, top: 295, width: 620, height: 435, padding: 24, boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
-        <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>HARNESS</div>
+        <div className="box-title" style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>HARNESS</div>
         <div style={{ position: "absolute", left: 24, top: 70, width: 572, height: 72, padding: "13px 16px", boxSizing: "border-box", borderRadius: 11, background: "var(--panel)", color: "var(--text)", opacity: appear(1.35) }}>
           <div style={{ color: "var(--muted)", fontSize: 14, fontWeight: 700, letterSpacing: 1 }}>CURRENT QUESTION</div>
           <div style={{ marginTop: 5, fontSize: 21, fontWeight: 700 }}>How many days can I work remotely?</div>
@@ -44,15 +44,15 @@ const RAGFlow: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", left: 1190, top: 385, width: 310, height: 265, padding: 25, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
         <div style={{ marginTop: 25, color: "var(--muted)", fontSize: 15, fontWeight: 700, letterSpacing: 1, opacity: appear(6.2) }}>EXAMPLE RESPONSE</div>
         <div style={{ marginTop: 9, color: "var(--accent)", fontSize: 24, lineHeight: 1.22, fontWeight: 700, opacity: appear(6.2) }}>“Up to 2 days a week, with manager approval.”</div>
         <div style={{ marginTop: 12, color: "var(--muted)", fontSize: 14, opacity: appear(6.2) }}>Source: Remote work policy</div>
       </div>
 
       <FlowArrow x1={450} y1={397} x2={520} y2={401} timings={[[0.85, 1.55]]} />
-      <FlowArrow x1={520} y1={476} x2={450} y2={580} timings={[[2.45, 3.05]]} />
-      <FlowArrow x1={450} y1={625} x2={520} y2={578} timings={[[3.35, 4.1]]} />
+      <FlowArrow x1={520} y1={476} x2={450} y2={600} timings={[[2.45, 3.05]]} />
+      <FlowArrow x1={450} y1={645} x2={520} y2={578} timings={[[3.35, 4.1]]} />
       <FlowArrow x1={1140} y1={518} x2={1190} y2={518} timings={[[5.45, 6.05]]} />
 
     </>
