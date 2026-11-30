@@ -43,30 +43,51 @@ const ToolsFlow: React.FC = () => {
 
       <div style={{ position: "absolute", left: 1130, top: 305, width: 370, height: 570, padding: 20, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
         <div className="box-title" style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
-        <div style={{ position: "absolute", left: 20, top: 58, width: 326, height: 100, padding: "12px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(1.6) * (1 - appear(4.35)) }}>
-          <div style={{ color: "var(--accent)", fontSize: 13, fontWeight: 700, letterSpacing: 0.6 }}>INPUT 1 · REQUEST + AVAILABLE TOOLS</div>
-          <div style={{ marginTop: 6, fontSize: 16, fontWeight: 700 }}>Will it rain in Oslo?</div>
-          <div style={{ marginTop: 4, color: "var(--muted)", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 14, fontWeight: 700 }}>get_weather(city)</div>
+        <div style={{ position: "absolute", left: 20, top: 58, width: 326, height: 190, padding: "14px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(1.6) * (1 - appear(4.35)) }}>
+          <div style={{ color: "var(--accent)", fontSize: 15, fontWeight: 700, letterSpacing: 0.6 }}>INPUT 1 · REQUEST + AVAILABLE TOOLS</div>
+          <div style={{ marginTop: 8, padding: "5px 8px" }}>
+            <div style={{ color: "var(--muted)", fontSize: 14, fontWeight: 700 }}>USER</div>
+            <div style={{ fontSize: 20, lineHeight: 1.15, fontWeight: 700 }}>“Will it rain in Oslo?”</div>
+          </div>
+          <div style={{ marginTop: 5, padding: "5px 8px" }}>
+            <div style={{ color: "var(--muted)", fontSize: 14, fontWeight: 700 }}>AVAILABLE TOOL</div>
+            <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 19, lineHeight: 1.15, fontWeight: 700 }}>get_weather(city)</div>
+          </div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 170, width: 326, height: 90, padding: "11px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(2.3) * (1 - appear(4.35)) }}>
+        <div style={{ position: "absolute", left: 20, top: 260, width: 326, height: 90, padding: "11px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(2.3) * (1 - appear(4.35)) }}>
           <div style={{ color: "var(--accent)", fontSize: 13, fontWeight: 700, letterSpacing: 0.6 }}>OUTPUT 1 · TOOL CALL</div>
           <div style={{ marginTop: 6, color: "var(--text)", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 17, lineHeight: 1.2, fontWeight: 700, whiteSpace: "pre-line" }}>{`get_weather({\n  city: "Oslo" })`}</div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 58, width: 326, height: 135, padding: "11px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(4.95) }}>
-          <div style={{ color: "var(--accent)", fontSize: 13, fontWeight: 700, letterSpacing: 0.6 }}>INPUT 2 · HISTORY + AVAILABLE TOOLS</div>
-          <div style={{ marginTop: 6, fontSize: 14, lineHeight: 1.2, fontWeight: 700, whiteSpace: "pre-line" }}>{`User: “Will it rain in Oslo?”\nAssistant call: get_weather(Oslo)\nTool result: 8°C · Rain\nAvailable: get_weather(city)`}</div>
+        <div style={{ position: "absolute", left: 20, top: 58, width: 326, height: 310, padding: "14px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(4.95) }}>
+          <div style={{ color: "var(--accent)", fontSize: 15, fontWeight: 700, letterSpacing: 0.6 }}>INPUT 2 · HISTORY + AVAILABLE TOOLS</div>
+          <div style={{ marginTop: 8, padding: "5px 8px" }}>
+            <div style={{ color: "var(--muted)", fontSize: 14, fontWeight: 700 }}>USER</div>
+            <div style={{ fontSize: 20, lineHeight: 1.15, fontWeight: 700 }}>“Will it rain in Oslo?”</div>
+          </div>
+          <div style={{ marginTop: 5, padding: "5px 8px" }}>
+            <div style={{ color: "var(--muted)", fontSize: 14, fontWeight: 700 }}>ASSISTANT · TOOL CALL</div>
+            <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 19, lineHeight: 1.15, fontWeight: 700 }}>get_weather(Oslo)</div>
+          </div>
+          <div style={{ marginTop: 5, padding: "5px 8px" }}>
+            <div style={{ color: "var(--muted)", fontSize: 14, fontWeight: 700 }}>TOOL · RESULT</div>
+            <div style={{ fontSize: 20, lineHeight: 1.15, fontWeight: 700 }}>8°C · Rain</div>
+          </div>
+          <div style={{ marginTop: 5, padding: "5px 8px" }}>
+            <div style={{ color: "var(--muted)", fontSize: 14, fontWeight: 700 }}>AVAILABLE TOOL</div>
+            <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 19, lineHeight: 1.15, fontWeight: 700 }}>get_weather(city)</div>
+          </div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 205, width: 326, height: 96, padding: "11px 13px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 9, opacity: appear(6.55) }}>
-          <div style={{ color: "var(--muted)", fontSize: 13, fontWeight: 700, letterSpacing: 0.6 }}>OUTPUT 2 · FINAL ANSWER</div>
-          <div style={{ marginTop: 5, color: "var(--accent)", fontSize: 16, lineHeight: 1.15, fontWeight: 700 }}>“Rain expected in Oslo. Bring a raincoat.”</div>
+        <div style={{ position: "absolute", left: 20, top: 380, width: 326, height: 145, padding: "14px 13px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 9, opacity: appear(6.55) }}>
+          <div style={{ color: "var(--muted)", fontSize: 16, fontWeight: 700, letterSpacing: 0.6 }}>OUTPUT 2 · FINAL ANSWER</div>
+          <div style={{ marginTop: 8, color: "var(--accent)", fontSize: 24, lineHeight: 1.2, fontWeight: 700 }}>“Rain expected in Oslo. Bring a raincoat.”</div>
         </div>
       </div>
 
       <FlowArrow x1={400} y1={413} x2={485} y2={413} timings={[[0.65, 1.25]]} />
       <FlowArrow x1={1050} y1={413} x2={1130} y2={413} timings={[[1.25, 1.85]]} end={4.35} />
-      <FlowArrow x1={1130} y1={534} x2={1050} y2={534} timings={[[2.35, 3.05]]} end={4.35} />
-      <FlowArrow x1={1050} y1={655} x2={1130} y2={413} timings={[[4.7, 5.4]]} />
-      <FlowArrow x1={1130} y1={558} x2={1050} y2={783} timings={[[6.45, 7]]} />
+      <FlowArrow x1={1130} y1={580} x2={1050} y2={580} timings={[[2.35, 3.05]]} end={4.35} />
+      <FlowArrow x1={1050} y1={655} x2={1130} y2={655} timings={[[4.7, 5.4]]} />
+      <FlowArrow x1={1130} y1={783} x2={1050} y2={783} timings={[[6.45, 7]]} />
       <FlowArrow x1={485} y1={725} x2={400} y2={725} timings={[[7.15, 7.65]]} />
 
     </>
