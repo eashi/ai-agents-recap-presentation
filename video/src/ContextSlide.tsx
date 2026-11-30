@@ -17,8 +17,8 @@ const ContextContents: React.FC = () => {
           <div style={{ height: "100%", background: "var(--accent)", width: `${fill}%` }} />
         </div>
         <div style={{ marginTop: 24, background: "var(--inset)", borderLeft: "6px solid var(--accent)", borderRadius: 8, padding: "15px 18px", fontSize: 28, lineHeight: 1.5, color: "var(--text)" }}>
-          <div style={{ opacity: appear(0.3), fontWeight: 700 }}>“I live in Oslo.”</div>
-          <div style={{ opacity: appear(1.7) }}>I enjoy hiking, cooking, and reading.</div>
+          <div style={{ opacity: appear(0.3), fontWeight: 700 }}>“I live in Oslo.</div>
+          <div style={{ opacity: appear(1.7), fontWeight: 700 }}>I enjoy hiking, cooking, and reading.</div>
           <div style={{ opacity: appear(3.2), fontWeight: 700 }}>What city do I live in?”</div>
         </div>
       </div>
