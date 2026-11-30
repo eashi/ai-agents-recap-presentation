@@ -8,60 +8,60 @@ const HarnessFlow: React.FC = () => {
 
   return (
     <>
-      <div style={{ position: "absolute", left: 100, top: 315, width: 330, height: 360, padding: "28px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
+      <div style={{ position: "absolute", left: 100, top: 315, width: 330, height: 570, padding: "28px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
         <div className="box-title" style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>USER</div>
-        <div style={{ marginTop: 15, color: "var(--accent)", fontSize: 18, fontWeight: 700, letterSpacing: 1 }}>FIRST MESSAGE</div>
-        <div style={{ marginTop: 4, fontSize: 25, lineHeight: 1.25, fontWeight: 700 }}>“I live in Oslo.”</div>
-        <div style={{ marginTop: 8, opacity: fadeIn(4) }}>
-          <span style={{ color: "var(--accent)", fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>FIRST REPLY </span>
-          <span style={{ color: "var(--accent)", fontSize: 22, fontWeight: 700 }}>“Got it.”</span>
+        <div style={{ marginTop: 15, color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>FIRST MESSAGE</div>
+        <div style={{ marginTop: 6, fontSize: 29, lineHeight: 1.25, fontWeight: 700 }}>“I live in Oslo.”</div>
+        <div style={{ marginTop: 26, opacity: fadeIn(4) }}>
+          <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>FIRST REPLY</div>
+          <div style={{ marginTop: 6, color: "var(--accent)", fontSize: 29, fontWeight: 700 }}>“Got it.”</div>
         </div>
-        <div style={{ marginTop: 8, opacity: fadeIn(4.5) }}>
-          <div style={{ color: "var(--accent)", fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>SECOND MESSAGE</div>
-          <div style={{ marginTop: 2, fontSize: 21, lineHeight: 1.2, fontWeight: 700 }}>“Where do I live?”</div>
+        <div style={{ marginTop: 26, opacity: fadeIn(4.5) }}>
+          <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>SECOND MESSAGE</div>
+          <div style={{ marginTop: 6, fontSize: 27, lineHeight: 1.2, fontWeight: 700 }}>“Where do I live?”</div>
         </div>
-        <div style={{ marginTop: 8, opacity: fadeIn(8) }}>
-          <span style={{ color: "var(--muted)", fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>SECOND REPLY </span>
-          <span style={{ color: "var(--accent)", fontSize: 22, fontWeight: 700 }}>“Oslo.”</span>
+        <div style={{ marginTop: 26, opacity: fadeIn(8) }}>
+          <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>SECOND REPLY</div>
+          <div style={{ marginTop: 6, color: "var(--accent)", fontSize: 29, fontWeight: 700 }}>“Oslo.”</div>
         </div>
       </div>
 
-      <div className="strong-panel" style={{ position: "absolute", left: 590, top: 310, width: 420, height: 365, padding: "26px 28px", boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
+      <div className="strong-panel" style={{ position: "absolute", left: 590, top: 310, width: 420, height: 575, padding: "26px 28px", boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
         <div className="box-title">
           <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>IN BETWEEN</div>
           <div style={{ fontSize: 43, fontWeight: 700 }}>Harness</div>
         </div>
         <div style={{ marginTop: 14, opacity: fadeIn(0.9) }}>
-          <div style={{ color: "var(--accent)", fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>FIRST SEND</div>
-          <div style={{ marginTop: 2, color: "var(--text)", fontSize: 21 }}>“I live in Oslo.”</div>
+          <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>FIRST SEND</div>
+          <div style={{ marginTop: 6, color: "var(--text)", fontSize: 29 }}>“I live in Oslo.”</div>
         </div>
-        <div style={{ marginTop: 8, opacity: fadeIn(3) }}>
-          <div style={{ color: "var(--accent)", fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>FIRST REPLY</div>
-          <div style={{ marginTop: 2, color: "var(--text)", fontSize: 21 }}>“Got it.”</div>
+        <div style={{ marginTop: 28, opacity: fadeIn(3) }}>
+          <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>FIRST REPLY</div>
+          <div style={{ marginTop: 6, color: "var(--text)", fontSize: 29 }}>“Got it.”</div>
         </div>
-        <div style={{ marginTop: 8, opacity: fadeIn(5) }}>
-          <div style={{ color: "var(--accent)", fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>FOLLOW-UP · FULL HISTORY</div>
-          <div style={{ marginTop: 2, color: "var(--text)", fontSize: 18, lineHeight: 1.2 }}>“I live in Oslo.”<br />“Got it.”<br />“Where do I live?”</div>
+        <div style={{ marginTop: 28, opacity: fadeIn(5) }}>
+          <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>FOLLOW-UP · FULL HISTORY</div>
+          <div style={{ marginTop: 6, color: "var(--text)", fontSize: 27, lineHeight: 1.35 }}>“I live in Oslo.”<br />“Got it.”<br />“Where do I live?”</div>
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 1170, top: 315, width: 330, height: 360, padding: "24px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
+      <div style={{ position: "absolute", left: 1170, top: 315, width: 330, height: 570, padding: "24px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
         <div className="box-title" style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
-        <div style={{ position: "absolute", left: 24, top: 65, opacity: fadeIn(2) * (1 - fadeIn(4.5)) }}>
-          <div style={{ color: "var(--muted)", fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>INPUT 1</div>
-          <div style={{ marginTop: 2, fontSize: 20 }}>“I live in Oslo.”</div>
+        <div style={{ position: "absolute", left: 24, top: 43, opacity: fadeIn(2) * (1 - fadeIn(4.5)) }}>
+          <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>INPUT 1</div>
+          <div style={{ marginTop: 6, fontSize: 29 }}>“I live in Oslo.”</div>
         </div>
-        <div style={{ position: "absolute", left: 24, top: 125, opacity: fadeIn(2.5) * (1 - fadeIn(4.5)) }}>
-          <div style={{ color: "var(--muted)", fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>REPLY 1</div>
-          <div style={{ marginTop: 2, color: "var(--accent)", fontSize: 21, fontWeight: 700 }}>“Got it.”</div>
+        <div style={{ position: "absolute", left: 24, top: 150, opacity: fadeIn(2.5) * (1 - fadeIn(4.5)) }}>
+          <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>REPLY 1</div>
+          <div style={{ marginTop: 6, color: "var(--accent)", fontSize: 29, fontWeight: 700 }}>“Got it.”</div>
         </div>
-        <div style={{ position: "absolute", left: 24, top: 65, opacity: fadeIn(6) }}>
-          <div style={{ color: "var(--muted)", fontSize: 16, fontWeight: 700, letterSpacing: 1 }}>INPUT 2 · FULL HISTORY</div>
-          <div style={{ marginTop: 2, fontSize: 17, lineHeight: 1.15 }}>“I live in Oslo.”<br />“Got it.”<br />“Where do I live?”</div>
+        <div style={{ position: "absolute", left: 24, top: 43, right: 24, opacity: fadeIn(6) }}>
+          <div style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 1 }}>INPUT 2 · FULL HISTORY</div>
+          <div style={{ marginTop: 6, fontSize: 27, lineHeight: 1.35 }}>“I live in Oslo.”<br />“Got it.”<br />“Where do I live?”</div>
         </div>
-        <div style={{ position: "absolute", left: 24, top: 160, opacity: fadeIn(6.5) }}>
-          <span style={{ color: "var(--muted)", fontSize: 15, fontWeight: 700, letterSpacing: 1 }}>REPLY 2 </span>
-          <span style={{ color: "var(--accent)", fontSize: 22, fontWeight: 700 }}>“Oslo.”</span>
+        <div style={{ position: "absolute", left: 24, top: 240, opacity: fadeIn(6.5) }}>
+          <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>REPLY 2</div>
+          <div style={{ marginTop: 6, color: "var(--accent)", fontSize: 29, fontWeight: 700 }}>“Oslo.”</div>
         </div>
       </div>
 

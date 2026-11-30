@@ -42,6 +42,7 @@
     - [x] **done** — Fix playback to hold the final frame instead of resetting.
    - [x] **done** — Revise the example and accessible description to focus on input without introducing conversation history; restore automatic playback on navigation.
 3. **Harness** — User ↔ harness ↔ model; show an old message sent first, then resent with a new message. **Implementation: done. Approved to proceed.**
+    - [x] **done** — Expand the three panels into the unused lower slide area and enlarge their text. Verified initial, intermediate and final states, stepped playback, keyboard navigation, reduced motion, lint, and Vite build. **Awaiting review.**
     - [x] **done** — Clear the first model input and reply by step 5, while preserving the later full-history input. Verified stepped playback, lint, and Vite build. **Awaiting review.**
     - [x] **done** — Replace old/new message labels with first/second, and clear the first exchange's arrows by step 5. Verified stepped playback, keyboard navigation, final state, reduced motion, lint, and Vite build. **Awaiting review.**
     - [x] **done** — Show the model replying “Got it” to the first message before the harness resends the old and new messages; update the accessible description, inspect initial/follow-up/final frames, and run lint and build. Existing navigation and reduced-motion integration is unchanged; interactive browser controls remain untested. **Awaiting review.**
