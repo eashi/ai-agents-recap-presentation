@@ -53,12 +53,12 @@ const SessionFlow: React.FC = () => {
           <div style={{ color: "var(--muted)", fontSize: 11, fontWeight: 700, letterSpacing: 0.5 }}>OUTPUT 1</div>
           <div style={{ marginTop: 5, color: "var(--accent)", fontSize: 15, lineHeight: 1.2, fontWeight: 700 }}>“I can help plan your trip.”</div>
         </div>
-        <div style={{ position: "absolute", left: 18, top: 71, width: 280, height: 130, padding: "9px 12px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(4.8) }}>
+        <div style={{ position: "absolute", left: 18, top: 260, width: 280, height: 130, padding: "9px 12px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(4.8) }}>
           <div style={{ color: "var(--accent)", fontSize: 11, fontWeight: 700, letterSpacing: 0.5 }}>INPUT 2 · CURRENT + RELEVANT CONTEXT</div>
           <div style={{ marginTop: 6, fontSize: 15, lineHeight: 1.2, fontWeight: 700 }}>“What should I pack?”</div>
           <div style={{ marginTop: 5, color: "var(--muted)", fontSize: 14, lineHeight: 1.2 }}>“I'm visiting Oslo next week.”</div>
         </div>
-        <div style={{ position: "absolute", left: 18, top: 210, width: 280, height: 107, padding: "9px 12px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 9, opacity: appear(6.1) }}>
+        <div style={{ position: "absolute", left: 18, top: 390, width: 280, height: 90, padding: "9px 12px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 9, opacity: appear(6.1) }}>
           <div style={{ color: "var(--muted)", fontSize: 11, fontWeight: 700, letterSpacing: 0.5 }}>OUTPUT 2 · EXAMPLE</div>
           <div style={{ marginTop: 6, color: "var(--accent)", fontSize: 18, lineHeight: 1.2, fontWeight: 700 }}>“Pack layers and a rain jacket.”</div>
         </div>
@@ -67,8 +67,8 @@ const SessionFlow: React.FC = () => {
       <FlowArrow x1={400} y1={446} x2={470} y2={446} timings={[[0.65, 1.2]]} />
       <FlowArrow x1={1110} y1={438} x2={1180} y2={438} timings={[[1.25, 1.8]]} end={4.3} />
       <FlowArrow x1={1180} y1={514} x2={1110} y2={514} timings={[[2.05, 2.6]]} end={4.3} />
-      <FlowArrow x1={1110} y1={621} x2={1180} y2={438} timings={[[4.65, 5.2]]} />
-      <FlowArrow x1={1180} y1={595} x2={1110} y2={732} timings={[[6.45, 7]]} />
+      <FlowArrow x1={1110} y1={621} x2={1180} y2={621} timings={[[4.65, 5.2]]} />
+      <FlowArrow x1={1180} y1={732} x2={1110} y2={732} timings={[[6.45, 7]]} />
       <FlowArrow x1={400} y1={638} x2={470} y2={638} timings={[[3.45, 4]]} />
       <FlowArrow x1={470} y1={747} x2={400} y2={747} timings={[[7, 7.55]]} />
 

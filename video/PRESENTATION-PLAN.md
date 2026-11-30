@@ -24,6 +24,8 @@
 
 ## Slides
 
+- [x] **done** — Straighten diagonal flow arrows across slides and align the connected cards. Checked the affected slides' reduced-motion final states and card overflow, stepped through Agents, and passed lint and Vite build. Other slides' intermediate playback was not rechecked. **Awaiting review.**
+
 - [x] **done** — On multi-call slides, replace the prior model exchange and its arrows with the next request and response, while retaining history in the harness or session. Verified first and subsequent exchanges in stepped playback, reduced-motion final states, keyboard navigation and restart; lint and build pass. **Awaiting review.**
 
 - [x] **done** — Across slides with moving circles, replace the signals with initially hidden arrows that fade in along their direction at each exchange and hold afterward. Repeated exchanges reveal again. Inspected representative initial, in-progress, repeated-exchange, and held final frames, including horizontal and vertical paths; lint and build pass. Navigation and reduced-motion behavior were reviewed in code; interactive browser checks and individual previews of every slide remain outstanding. **Awaiting review.**
@@ -120,6 +122,7 @@
     - [x] **done** — Register the slide in Remotion Studio and the presentation player with an accessible description; preserve manual navigation and reduced-motion behavior.
     - [x] **done** — Render and inspect initial, in-progress, result, and held final frames; run lint and build checks. Interactive browser controls could not be exercised here. Pause for review.
 11. **Agent Loop** — Show an iterative try → check → feedback → adjust cycle with a code example: two unit-conversion attempts fail, the agent revises again, and a passing test ends the loop. Note that loops may also stop for other reasons. **Implementation: done. Awaiting your review.**
+    - [x] **done** — Enlarge all three model call boxes and their text; verify the slide layout and animation.
     - [x] **done** — Show three attempts, with each failed test feeding back to the agent and a passing validation ending the loop.
     - [x] **done** — Update the accessible description; preserve Remotion Studio/player registration, manual navigation, and reduced-motion behavior.
     - [x] **done** — Inspect initial, in-progress, and held final frames; run lint and build checks. Interactive browser controls could not be exercised here. Pause for review.

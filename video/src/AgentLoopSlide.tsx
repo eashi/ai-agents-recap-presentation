@@ -18,14 +18,14 @@ const AgentLoopFlow: React.FC = () => {
     </div>
   );
 
-  const call = (title: string, input: string, output: string, inStart: number, outStart: number, end?: number) => (
-    <div style={{ position: "absolute", left: 20, top: 56, width: 326, height: 150, padding: "12px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(inStart) * (end === undefined ? 1 : 1 - appear(end)) }}>
-      <div style={label("var(--accent)", 13)}>{title}</div>
-      <div style={{ marginTop: 8, color: "var(--muted)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>IN</div>
-      <div style={{ fontSize: 14, lineHeight: 1.2, fontWeight: 700 }}>{input}</div>
+  const call = (top: number, title: string, input: string, output: string, inStart: number, outStart: number, end?: number) => (
+    <div style={{ position: "absolute", left: 20, top, width: 396, height: 158, padding: "10px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(inStart) * (end === undefined ? 1 : 1 - appear(end)) }}>
+      <div style={label("var(--accent)", 18)}>{title}</div>
+      <div style={{ marginTop: 4, color: "var(--muted)", fontSize: 15, fontWeight: 700, letterSpacing: 0.7 }}>IN</div>
+      <div style={{ fontSize: 18, lineHeight: 1.2, fontWeight: 700 }}>{input}</div>
       <div style={{ opacity: appear(outStart) }}>
-        <div style={{ marginTop: 8, color: "var(--muted)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>OUT</div>
-        <div style={{ color: "var(--accent)", fontFamily: mono, fontSize: 17, fontWeight: 700 }}>{output}</div>
+        <div style={{ marginTop: 4, color: "var(--muted)", fontSize: 15, fontWeight: 700, letterSpacing: 0.7 }}>OUT</div>
+        <div style={{ color: "var(--accent)", fontFamily: mono, fontSize: 20, fontWeight: 700 }}>{output}</div>
       </div>
     </div>
   );
@@ -52,20 +52,20 @@ const AgentLoopFlow: React.FC = () => {
         {round(380, 7.6, "ROUND 3 · SAME TEST", "10 km → 6.2 mi · PASS", "Pass ends the loop; return the result.", true)}
       </div>
 
-      <div style={{ position: "absolute", left: 1130, top: 305, width: 370, height: 570, padding: 20, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
+      <div style={{ position: "absolute", left: 1130, top: 305, width: 440, height: 570, padding: 20, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
         <div className="box-title" style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
-        {call("CALL 1 · FIRST TRY", "Task: km → miles, check 10 km", "miles = km × 1.6", 1.7, 2.2, 3.2)}
-        {call("CALL 2 · REVISE", "Task + try 1 + test feedback: got 16.0, expected ≈6.2", "miles = km × 0.60", 4, 4.8, 5.75)}
-        {call("CALL 3 · ADJUST AGAIN", "Task + tries 1–2 + feedback: got 6.0, expected ≈6.2", "miles = km × 0.62", 6.5, 7.1)}
+        {call(56, "CALL 1 · FIRST TRY", "Task: km → miles, check 10 km", "miles = km × 1.6", 1.7, 2.2, 3.2)}
+        {call(218, "CALL 2 · REVISE", "Task + try 1 + test feedback: got 16.0, expected ≈6.2", "miles = km × 0.60", 4, 4.8, 5.75)}
+        {call(380, "CALL 3 · ADJUST AGAIN", "Task + tries 1–2 + feedback: got 6.0, expected ≈6.2", "miles = km × 0.62", 6.5, 7.1)}
       </div>
 
       <FlowArrow x1={400} y1={413} x2={485} y2={413} timings={[[0.45, 1]]} />
       <FlowArrow x1={1050} y1={410} x2={1130} y2={410} timings={[[1.2, 1.7]]} end={3.2} />
       <FlowArrow x1={1130} y1={470} x2={1050} y2={470} timings={[[2.2, 2.7]]} end={3.2} />
-      <FlowArrow x1={1050} y1={572} x2={1130} y2={410} timings={[[3.55, 4]]} end={5.75} />
-      <FlowArrow x1={1130} y1={470} x2={1050} y2={632} timings={[[4.8, 5.3]]} end={5.75} />
-      <FlowArrow x1={1050} y1={734} x2={1130} y2={410} timings={[[6.1, 6.5]]} />
-      <FlowArrow x1={1130} y1={470} x2={1050} y2={794} timings={[[7.1, 7.6]]} />
+      <FlowArrow x1={1050} y1={572} x2={1130} y2={572} timings={[[3.55, 4]]} end={5.75} />
+      <FlowArrow x1={1130} y1={632} x2={1050} y2={632} timings={[[4.8, 5.3]]} end={5.75} />
+      <FlowArrow x1={1050} y1={734} x2={1130} y2={734} timings={[[6.1, 6.5]]} />
+      <FlowArrow x1={1130} y1={794} x2={1050} y2={794} timings={[[7.1, 7.6]]} />
       <FlowArrow x1={485} y1={760} x2={400} y2={760} timings={[[8.1, 8.6]]} />
     </>
   );

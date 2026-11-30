@@ -72,9 +72,9 @@ const RAGFlow: React.FC = () => {
         <div style={{ marginTop: 18, color: "var(--muted)", fontSize: 19, lineHeight: 1.3, opacity: appear(6.55) }}>Source: Remote work policy</div>
       </div>
 
-      <FlowArrow x1={450} y1={397} x2={520} y2={401} timings={[[0.85, 1.55]]} />
-      <FlowArrow x1={520} y1={476} x2={450} y2={600} timings={[[2.45, 3.05]]} />
-      <FlowArrow x1={450} y1={645} x2={520} y2={578} timings={[[3.35, 4.1]]} />
+      <FlowArrow x1={450} y1={397} x2={520} y2={397} timings={[[0.85, 1.55]]} />
+      <FlowArrow x1={520} y1={520} x2={450} y2={520} timings={[[2.45, 3.05]]} />
+      <FlowArrow x1={450} y1={578} x2={520} y2={578} timings={[[3.35, 4.1]]} />
       <FlowArrow x1={1140} y1={518} x2={1190} y2={518} timings={[[5.45, 6.05]]} />
 
       <div style={{ ...packetStyle, opacity: assemble }}>{packet}</div>

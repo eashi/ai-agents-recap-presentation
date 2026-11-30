@@ -54,11 +54,11 @@ const SkillsFlow: React.FC = () => {
           <div style={{ color: "var(--accent)", fontSize: 13, fontWeight: 700, letterSpacing: 0.6 }}>OUTPUT 1 · MODEL CHOOSES A SKILL</div>
           <div style={{ marginTop: 9, color: "var(--text)", fontFamily: mono, fontSize: 17, fontWeight: 700 }}>load_skill("pdf")</div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 58, width: 326, height: 140, padding: "11px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(6.2) }}>
+        <div style={{ position: "absolute", left: 20, top: 346, width: 326, height: 130, padding: "11px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(6.2) }}>
           <div style={{ color: "var(--accent)", fontSize: 13, fontWeight: 700, letterSpacing: 0.6 }}>INPUT 2 · HISTORY + SKILL FILE</div>
           <div style={{ marginTop: 6, fontSize: 14, lineHeight: 1.25, fontWeight: 700, whiteSpace: "pre-line" }}>{`User: “Summarize this PDF.”\nAssistant call: load_skill(pdf)\nSkill result (pdf/SKILL.md):\n  extract text, list key points\nAvailable: pdf, excel, brand-voice`}</div>
         </div>
-        <div style={{ position: "absolute", left: 20, top: 210, width: 326, height: 96, padding: "11px 13px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 9, opacity: appear(6.9) }}>
+        <div style={{ position: "absolute", left: 20, top: 480, width: 326, height: 96, padding: "11px 13px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 9, opacity: appear(6.9) }}>
           <div style={{ color: "var(--muted)", fontSize: 13, fontWeight: 700, letterSpacing: 0.6 }}>OUTPUT 2 · FINAL ANSWER</div>
           <div style={{ marginTop: 5, color: "var(--accent)", fontSize: 16, lineHeight: 1.15, fontWeight: 700 }}>“Revenue grew 12%; costs stayed flat.”</div>
         </div>
@@ -67,8 +67,8 @@ const SkillsFlow: React.FC = () => {
       <FlowArrow x1={400} y1={410} x2={485} y2={410} timings={[[0.5, 1.1]]} />
       <FlowArrow x1={1050} y1={410} x2={1130} y2={410} timings={[[2.4, 3]]} end={5.35} />
       <FlowArrow x1={1130} y1={540} x2={1050} y2={540} timings={[[3.6, 4.2]]} end={5.35} />
-      <FlowArrow x1={1050} y1={667} x2={1130} y2={410} timings={[[5.7, 6.3]]} />
-      <FlowArrow x1={1130} y1={533} x2={1050} y2={797} timings={[[7, 7.6]]} />
+      <FlowArrow x1={1050} y1={667} x2={1130} y2={667} timings={[[5.7, 6.3]]} />
+      <FlowArrow x1={1130} y1={797} x2={1050} y2={797} timings={[[7, 7.6]]} />
       <FlowArrow x1={485} y1={695} x2={400} y2={695} timings={[[8.5, 9]]} />
     </>
   );
