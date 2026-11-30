@@ -26,7 +26,7 @@ const SkillsFlow: React.FC = () => {
         <div className="box-title" style={{ color: "var(--accent)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>HARNESS</div>
         <div style={{ position: "absolute", left: 23, top: 62, width: 519, height: 172, padding: "13px 15px", boxSizing: "border-box", border: "1px solid var(--accent)", borderRadius: 11, background: "var(--inset)", opacity: appear(1) }}>
           <div style={{ color: "var(--accent)", fontSize: 13, fontWeight: 700, letterSpacing: 0.8 }}>1 · PROBE SKILLS, SEND CATALOG + REQUEST</div>
-          <div style={{ marginTop: 8, fontFamily: mono, fontSize: 15, lineHeight: 1.45, fontWeight: 700, whiteSpace: "pre-line" }}>{`pdf · Extract and summarize PDFs\nexcel · Edit spreadsheets\nbrand-voice · Match company tone`}</div>
+          <div style={{ marginTop: 8, fontFamily: mono, fontSize: 15, lineHeight: 1.45, fontWeight: 700, whiteSpace: "pre-line" }}>{`pdf: Extract and summarize PDFs\nexcel: Edit spreadsheets\nbrand-voice: Match company tone`}</div>
           <div style={{ marginTop: 8, color: "var(--muted)", fontSize: 15, lineHeight: 1.2 }}>Reads only name + description. Full files stay unloaded.</div>
         </div>
         <div style={{ position: "absolute", left: 23, top: 246, width: 519, height: 110, padding: "13px 15px", boxSizing: "border-box", border: "1px solid var(--accent)", borderRadius: 11, background: "var(--inset)", opacity: appear(4.6) }}>
