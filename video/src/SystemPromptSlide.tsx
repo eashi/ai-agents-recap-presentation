@@ -21,7 +21,7 @@ const SystemPromptFlow: React.FC = () => {
       <div className="strong-panel" style={{ position: "absolute", left: 455, top: 280, width: 620, height: 605, padding: "25px", boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
         <div className="box-title" style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 2 }}>HARNESS</div>
         <div style={{ position: "absolute", left: 25, top: 48, width: 570, height: 180, padding: "20px", boxSizing: "border-box", border: "2px solid var(--accent)", borderRadius: 12, background: "var(--inset)" }}>
-          <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>SYSTEM PROMPT · HIGHER PRIORITY</div>
+          <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>SYSTEM PROMPT (HIGHER PRIORITY)</div>
           <div style={{ marginTop: 10, fontSize: 29, lineHeight: 1.25, fontWeight: 700 }}>“You are a weather assistant.<br />Answer weather questions only.”</div>
         </div>
         <div style={{ position: "absolute", left: 25, top: 250, width: 570, height: 125, padding: "20px", boxSizing: "border-box", borderRadius: 12, background: "var(--panel)", color: "var(--text)", opacity: appear(1.7) }}>
@@ -29,7 +29,7 @@ const SystemPromptFlow: React.FC = () => {
           <div style={{ marginTop: 8, fontSize: 29, fontWeight: 700 }}>“What's your favorite movie?”</div>
         </div>
         <div style={{ position: "absolute", left: 25, top: 400, width: 570, height: 125, padding: "20px", boxSizing: "border-box", borderRadius: 12, border: "1px solid var(--accent)", background: "var(--inset)", opacity: appear(6.1) }}>
-          <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>MODEL REPLY · RECEIVED</div>
+          <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>MODEL REPLY</div>
           <div style={{ marginTop: 8, fontSize: 27, lineHeight: 1.2, fontWeight: 700 }}>“I can help with weather questions.”</div>
         </div>
       </div>
@@ -41,7 +41,7 @@ const SystemPromptFlow: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", left: 1081, top: 425, width: 101, textAlign: "center", color: "var(--muted)", fontSize: 14, lineHeight: 1.2, fontWeight: 700, opacity: appear(2.7) }}>SYSTEM PROMPT<br />+ REQUEST</div>
-      <div style={{ position: "absolute", left: 1081, top: 512, width: 101, textAlign: "center", color: "var(--muted)", fontSize: 14, lineHeight: 1.2, fontWeight: 700, opacity: appear(5.2) }}>MODEL REPLY<br />TO HARNESS</div>
+      <div style={{ position: "absolute", left: 1081, top: 524, width: 101, textAlign: "center", color: "var(--muted)", fontSize: 14, lineHeight: 1.2, fontWeight: 700, opacity: appear(5.2) }}>MODEL REPLY</div>
       <FlowArrow x1={412} y1={484} x2={450} y2={484} timings={[[1.7, 2.2]]} />
       <FlowArrow x1={1082} y1={484} x2={1182} y2={484} timings={[[2.7, 3.8]]} />
       <FlowArrow x1={1182} y1={555} x2={1082} y2={555} timings={[[5.2, 6.1]]} />
