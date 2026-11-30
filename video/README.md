@@ -18,7 +18,8 @@ to the next slide; its Backward button (Left Arrow or Page Up) rewinds one step,
 then returns to the previous slide with all its steps shown. The Previous and
 Next buttons jump directly between slides. With reduced motion enabled in the
 operating system, slides open on their final frame and step playback is disabled.
-The deck includes 12 concept slides and a final terminology recap.
+The deck includes 12 concept slides, a final terminology recap, and a Thank You
+slide with blog and LinkedIn QR codes.
 Use the **Theme** button to switch all slides and controls between dark and light.
 The player starts in dark mode each time it is opened.
 

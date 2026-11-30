@@ -11,12 +11,13 @@ import {
   ThemedAgentLoopSlide as AgentLoopSlide, ThemedSkillsSlide as SkillsSlide, ThemedHostedHarnessSlide as HostedHarnessSlide,
   ThemedTerminologyRecapSlide as TerminologyRecapSlide,
   ThemedStoryOpeningSlide as StoryOpeningSlide,
+  ThemedThankYouSlide as ThankYouSlide,
 } from "./ThemedSlides";
 import type { Theme } from "./ThemedSlides";
 import "./presentation.css";
 
 const slides = [
-  { title: "Introduction", component: IntroductionSlide, frames: 180, stepFrames: [], description: "Emad Alashi is a software engineer, architect, and public speaker who designs cloud-native, AI-powered systems. Website: emadashi.com. LinkedIn: linkedin.com/in/emadashi." },
+  { title: "Introduction", component: IntroductionSlide, frames: 180, stepFrames: [], description: "Emad Alashi is a software engineer, architect, and public speaker who designs cloud-native, AI-powered systems. Blog: emadashi.com. LinkedIn: linkedin.com/in/emadashi." },
   { title: "Once Upon a time...", component: StoryOpeningSlide, frames: 180, stepFrames: [30], description: "Once Upon a time... Then, on the next click, ...1000 days ago appears." },
   { title: "Model", component: ModelSlide, frames: 180, stepFrames: [72, 135], description: "The user is on the left and the model is on the right. The prompt ‘Say hello’ travels to the model as illustrative tokens, and possible outputs such as ‘Hello!’ or ‘Hi!’ return left to the user. With sampling, the same input can produce different answers." },
   { title: "Context", component: ContextSlide, frames: 210, stepFrames: [45, 93, 132, 147], description: "The context window is the limited information a model can consider at once, measured in tokens. One example input is: ‘I live in Oslo. I enjoy hiking, cooking, and reading. What city do I live in?’ As the input appears, it fills part of the window; the fill level is illustrative. In long inputs, relevant details can be harder to use. At the limit, content may be trimmed or the request rejected." },
@@ -32,6 +33,7 @@ const slides = [
   { title: "Skills", component: SkillsSlide, frames: 300, stepFrames: [66, 135, 204, 252, 285], description: "The user asks, ‘Summarize this PDF.’ In this example, the harness probes a skills folder and reads only each skill's name and description: pdf, excel, and brand-voice. It sends that catalog with the request to the model as input 1. The model decides which skill it needs and returns the call load_skill('pdf') as output 1. The harness then loads the full pdf/SKILL.md instructions and sends the conversation so far back as input 2: the request, the model's load_skill call, the skill instructions (extract text, list key points), and the available skills. The model gives the example final answer, ‘Revenue grew 12%; costs stayed flat,’ as output 2, and the harness relays it to the user. Skills let the model load detailed instructions only when needed; loading mechanisms and file formats vary by harness." },
   { title: "Hosted Harness", component: HostedHarnessSlide, frames: 270, stepFrames: [54, 99, 165, 201, 240], description: "An application sends a support-ticket summary request to a remote endpoint for a hosted agent service. Inside the service boundary, the hosted harness coordinates the request, context, and model call. The model returns an example summary to the harness, which sends the reply back to the application. This illustrates one hosted pattern; hosting arrangements, model options, and data handling vary by provider." },
   { title: "Terminology recap", component: TerminologyRecapSlide, frames: 300, stepFrames: [], description: "All thirteen terms appear together: Model, which predicts text from input; Context, information the model can use; Harness, software around the model; System Prompt, higher-priority guidance; Instructions, reusable directions for a task; RAG, retrieved content added to context; Tools, functions or services an agent can use; MCP, a protocol for connecting capabilities; Session, related turns and state; Agents, roles, instructions, tools and context; Agent Loop, trying, checking and adjusting; Skills, reusable instructions loaded on demand; and Hosted Harness, a harness run as a service." },
+  { title: "Thank You", component: ThankYouSlide, frames: 180, stepFrames: [], description: "Thank you. Scan the blog QR code for emadashi.com or the LinkedIn QR code to connect with Emad Alashi." },
 ];
 
 const Presentation = () => {
@@ -164,7 +166,6 @@ const Presentation = () => {
           <button className="next" type="button" onClick={() => move(1)} disabled={index === slides.length - 1}>Next →</button>
         </div>
       </nav>
-      <p className="hint">{!reducedMotion && slide.stepFrames.length > 0 ? "Click the slide or Continue to play each animation step. Clicker: → / Page Down advances; ← / Page Up goes back." : "Clicker: → / Page Down goes forward; ← / Page Up goes back."}</p>
     </main>
   );
 };

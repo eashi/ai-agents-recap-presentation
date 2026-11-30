@@ -9,6 +9,7 @@ import {
   ThemedAgentLoopSlide as AgentLoopSlide, ThemedSkillsSlide as SkillsSlide, ThemedHostedHarnessSlide as HostedHarnessSlide,
   ThemedTerminologyRecapSlide as TerminologyRecapSlide,
   ThemedStoryOpeningSlide as StoryOpeningSlide,
+  ThemedThankYouSlide as ThankYouSlide,
 } from "./ThemedSlides";
 
 export const RemotionRoot: React.FC = () => {
@@ -154,6 +155,15 @@ export const RemotionRoot: React.FC = () => {
         component={TerminologyRecapSlide}
         defaultProps={{ theme: "dark" }}
         durationInFrames={300}
+        fps={30}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="15-Thank-You"
+        component={ThankYouSlide}
+        defaultProps={{ theme: "dark" }}
+        durationInFrames={180}
         fps={30}
         width={1600}
         height={900}
