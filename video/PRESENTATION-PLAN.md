@@ -24,6 +24,8 @@
 
 ## Slides
 
+- [x] **done** — On multi-call slides, replace the prior model exchange and its arrows with the next request and response, while retaining history in the harness or session. Verified first and subsequent exchanges in stepped playback, reduced-motion final states, keyboard navigation and restart; lint and build pass. **Awaiting review.**
+
 - [x] **done** — Across slides with moving circles, replace the signals with initially hidden arrows that fade in along their direction at each exchange and hold afterward. Repeated exchanges reveal again. Inspected representative initial, in-progress, repeated-exchange, and held final frames, including horizontal and vertical paths; lint and build pass. Navigation and reduced-motion behavior were reviewed in code; interactive browser checks and individual previews of every slide remain outstanding. **Awaiting review.**
 
 - [x] **done** — Replace the remaining directional connectors on slides 7–12 with integrated arrows and align their animated signals, including return paths on Session and Agents. Inspected initial, in-progress, and held final frames; lint and build pass. Navigation and reduced-motion behavior were reviewed in code; interactive browser checks remain outstanding. **Awaiting review.**
@@ -34,9 +36,14 @@
     - [x] **done** — Move the model to the right; show the user's prompt travelling right and possible outputs returning left to the user. Update the accessible description; render and inspect initial, in-progress, and final frames; run lint and build. Navigation and reduced-motion behavior remain integrated; interactive browser controls were not exercised.
     - [x] **done** — Reveal possible outputs only as the second, return arrow reaches the user; render and inspect the initial, first-trigger, in-progress return, second-trigger, and final states; run lint and build. Navigation and reduced-motion behavior remain integrated; interactive browser controls were not exercised.
 2. **Context** — Visualize a finite context window filling with a single input; explain that relevant details can be harder to use in long inputs and that the window has limits. **Implementation: done. Approved to proceed.**
+    - [x] **done** — Remove the fourth reveal step and finish the progress bar with the third message. Verified three-step playback and held 88% final state; lint and Vite build pass. **Awaiting review.**
+    - [x] **done** — Center the context window and remove the visible illustrative label. Verified horizontal alignment and final label in the browser; lint and Vite build pass. **Awaiting review.**
+    - [x] **done** — Remove the limited-space panel and show an illustrative percentage that follows the progress bar. Verified stepped playback, final state, reduced motion, keyboard navigation, lint, and Vite build. **Awaiting review.**
     - [x] **done** — Fix playback to hold the final frame instead of resetting.
    - [x] **done** — Revise the example and accessible description to focus on input without introducing conversation history; restore automatic playback on navigation.
 3. **Harness** — User ↔ harness ↔ model; show an old message sent first, then resent with a new message. **Implementation: done. Approved to proceed.**
+    - [x] **done** — Clear the first model input and reply by step 5, while preserving the later full-history input. Verified stepped playback, lint, and Vite build. **Awaiting review.**
+    - [x] **done** — Replace old/new message labels with first/second, and clear the first exchange's arrows by step 5. Verified stepped playback, keyboard navigation, final state, reduced motion, lint, and Vite build. **Awaiting review.**
     - [x] **done** — Show the model replying “Got it” to the first message before the harness resends the old and new messages; update the accessible description, inspect initial/follow-up/final frames, and run lint and build. Existing navigation and reduced-motion integration is unchanged; interactive browser controls remain untested. **Awaiting review.**
    - [x] **done** — Keep old-message arrows visible when follow-up arrows appear, and reveal each label with its associated arrow. Inspected initial, follow-up, and held final frames; lint and build pass. Navigation and reduced motion were reviewed in code; interactive browser checks remain outstanding. **Awaiting review.**
    - [x] **done** — Add directional connector arrows aligned with the message and answer signals. Inspect initial, in-progress, and held final frames; run lint and build. Navigation and reduced-motion behavior were reviewed in code; interactive browser checks remain outstanding. **Awaiting review before revising another slide.**

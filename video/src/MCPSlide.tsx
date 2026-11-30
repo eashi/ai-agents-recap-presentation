@@ -14,23 +14,23 @@ const MCPFlow: React.FC = () => {
     <>
       <div style={{ position: "absolute", left: 1130, top: 515, width: 370, height: 315, padding: 18, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
         <div style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
-        <div style={{ position: "absolute", left: 18, top: 52, width: 330, height: 56, padding: "6px 9px", boxSizing: "border-box", borderRadius: 8, background: "var(--inset)", opacity: appear(1.3) }}>
+        <div style={{ position: "absolute", left: 18, top: 52, width: 330, height: 56, padding: "6px 9px", boxSizing: "border-box", borderRadius: 8, background: "var(--inset)", opacity: appear(1.3) * (1 - appear(4.5)) }}>
           <div style={{ color: "var(--accent)", fontSize: 11, fontWeight: 700, letterSpacing: 0.3 }}>INPUT 1 · FULL · TOOLS INCLUDED</div>
           <div style={{ marginTop: 2, fontSize: 13, fontWeight: 700 }}>User: “Find a free room at 2pm.”</div>
           <div style={{ marginTop: 2, color: "var(--muted)", fontSize: 12, fontWeight: 700 }}>Tools: find_room · check_availability</div>
         </div>
-        <div style={{ position: "absolute", left: 18, top: 112, width: 330, height: 36, padding: "6px 9px", boxSizing: "border-box", borderRadius: 8, border: "1px solid var(--border)", display: "flex", alignItems: "center", gap: 10, opacity: appear(2.55) }}>
+        <div style={{ position: "absolute", left: 18, top: 112, width: 330, height: 36, padding: "6px 9px", boxSizing: "border-box", borderRadius: 8, border: "1px solid var(--border)", display: "flex", alignItems: "center", gap: 10, opacity: appear(2.55) * (1 - appear(4.5)) }}>
           <div style={{ width: 78, flexShrink: 0, color: "var(--muted)", fontSize: 11, fontWeight: 700, letterSpacing: 0.5 }}>OUTPUT 1</div>
           <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 14, fontWeight: 700 }}>find_room({`{`} time: "2pm" {`}`})</div>
         </div>
-        <div style={{ position: "absolute", left: 18, top: 153, width: 330, height: 96, padding: "7px 9px", boxSizing: "border-box", borderRadius: 8, background: "var(--inset)", opacity: appear(4.65) }}>
+        <div style={{ position: "absolute", left: 18, top: 52, width: 330, height: 96, padding: "7px 9px", boxSizing: "border-box", borderRadius: 8, background: "var(--inset)", opacity: appear(4.85) }}>
           <div style={{ color: "var(--accent)", fontSize: 11, fontWeight: 700, letterSpacing: 0.3 }}>INPUT 2 · FULL HISTORY + TOOLS</div>
           <div style={{ marginTop: 3, whiteSpace: "pre-line", fontSize: 13, lineHeight: 1.2, fontWeight: 700 }}>{`User: “Find a free room at 2pm.”
 Assistant tool call: find_room({time: "2pm"})
 Tool result: Cedar room · available
 Tools: find_room · check_availability`}</div>
         </div>
-        <div style={{ position: "absolute", left: 18, top: 259, width: 330, height: 40, padding: "6px 9px", boxSizing: "border-box", borderRadius: 8, border: "1px solid var(--border)", display: "flex", alignItems: "center", gap: 10, opacity: appear(5.75) }}>
+        <div style={{ position: "absolute", left: 18, top: 158, width: 330, height: 40, padding: "6px 9px", boxSizing: "border-box", borderRadius: 8, border: "1px solid var(--border)", display: "flex", alignItems: "center", gap: 10, opacity: appear(5.75) }}>
           <div style={{ width: 78, flexShrink: 0, color: "var(--muted)", fontSize: 11, fontWeight: 700, letterSpacing: 0.5 }}>OUTPUT 2</div>
           <div style={{ color: "var(--accent)", fontSize: 14, fontWeight: 700 }}>Cedar room is free.</div>
         </div>

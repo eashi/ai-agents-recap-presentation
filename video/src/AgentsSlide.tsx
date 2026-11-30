@@ -15,8 +15,8 @@ const AgentFlow: React.FC = () => {
     </div>
   );
 
-  const call = (top: number, height: number, title: string, input: string, output: string, inStart: number, outStart: number, note?: string) => (
-    <div style={{ position: "absolute", left: 20, top, width: 326, height, padding: "12px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(inStart) }}>
+  const call = (height: number, title: string, input: string, output: string, inStart: number, outStart: number, end?: number, note?: string) => (
+    <div style={{ position: "absolute", left: 20, top: 56, width: 326, height, padding: "12px 13px", boxSizing: "border-box", borderRadius: 9, background: "var(--inset)", opacity: appear(inStart) * (end === undefined ? 1 : 1 - appear(end)) }}>
       <div style={label("var(--accent)", 13)}>{title}</div>
       <div style={{ marginTop: 8, color: "var(--muted)", fontSize: 12, fontWeight: 700, letterSpacing: 0.7 }}>IN</div>
       <div style={{ fontSize: 15, lineHeight: 1.2, fontWeight: 700 }}>{input}</div>
@@ -90,18 +90,18 @@ const AgentFlow: React.FC = () => {
 
       <div style={{ position: "absolute", left: 1130, top: 305, width: 370, height: 570, padding: 20, boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
         <div style={{ color: "var(--muted)", fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>MODEL</div>
-        {call(56, 126, "CALL 1 · TRIP PLANNER", "Request + context + tools", "Delegate the weather check", 2.4, 3)}
-        {call(194, 196, "CALL 2 · WEATHER SCOUT", "Task + Oslo · Jun 12–14 only", "Rain Fri · clearer Sat", 5.5, 6.1, "Planner’s other context is not included")}
-        {call(402, 144, "CALL 3 · TRIP PLANNER", "Request + context + forecast", "Walk Sat; indoor plans for rain Fri", 8, 8.6)}
+        {call(126, "CALL 1 · TRIP PLANNER", "Request + context + tools", "Delegate the weather check", 2.4, 3, 4.65)}
+        {call(196, "CALL 2 · WEATHER SCOUT", "Task + Oslo · Jun 12–14 only", "Rain Fri · clearer Sat", 5.5, 6.1, 7.3, "Planner’s other context is not included")}
+        {call(144, "CALL 3 · TRIP PLANNER", "Request + context + forecast", "Walk Sat; indoor plans for rain Fri", 8, 8.6)}
       </div>
 
       <FlowArrow x1={400} y1={413} x2={485} y2={413} timings={[[0.65, 1.2]]} />
-      <FlowArrow x1={1050} y1={395} x2={1130} y2={395} timings={[[1.9, 2.4]]} />
-      <FlowArrow x1={1130} y1={455} x2={1050} y2={455} timings={[[3.3, 3.8]]} />
-      <FlowArrow x1={1050} y1={548} x2={1130} y2={548} timings={[[5, 5.5]]} />
-      <FlowArrow x1={1130} y1={680} x2={1050} y2={680} timings={[[6.4, 6.9]]} />
-      <FlowArrow x1={1050} y1={792} x2={1130} y2={792} timings={[[7.5, 8]]} />
-      <FlowArrow x1={1130} y1={835} x2={1050} y2={835} timings={[[8.9, 9.4]]} />
+      <FlowArrow x1={1050} y1={395} x2={1130} y2={395} timings={[[1.9, 2.4]]} end={4.65} />
+      <FlowArrow x1={1130} y1={455} x2={1050} y2={455} timings={[[3.3, 3.8]]} end={4.65} />
+      <FlowArrow x1={1050} y1={548} x2={1130} y2={395} timings={[[5, 5.5]]} end={7.3} />
+      <FlowArrow x1={1130} y1={480} x2={1050} y2={680} timings={[[6.4, 6.9]]} end={7.3} />
+      <FlowArrow x1={1050} y1={792} x2={1130} y2={395} timings={[[7.65, 8]]} />
+      <FlowArrow x1={1130} y1={455} x2={1050} y2={835} timings={[[8.9, 9.4]]} />
       <FlowArrow x1={485} y1={816} x2={400} y2={816} timings={[[10, 10.5]]} />
     </>
   );

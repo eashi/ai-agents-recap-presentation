@@ -2,7 +2,7 @@ import { useId } from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 
 /** A connector revealed in its direction of travel. Timings are in seconds. */
-export const FlowArrow: React.FC<{ x1: number; y1: number; x2: number; y2: number; timings: [number, number][] }> = ({ x1, y1, x2, y2, timings }) => {
+export const FlowArrow: React.FC<{ x1: number; y1: number; x2: number; y2: number; timings: [number, number][]; end?: number }> = ({ x1, y1, x2, y2, timings, end }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const id = useId().replace(/:/g, "");
@@ -24,7 +24,8 @@ export const FlowArrow: React.FC<{ x1: number; y1: number; x2: number; y2: numbe
   const timing = timings[current];
   const progress = timing ? interpolate(seconds, timing, [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
   const next = timings[current + 1];
-  const opacity = current < 0 ? 0 : next ? interpolate(seconds, [next[0] - 0.2, next[0]], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  const opacity = (current < 0 ? 0 : next ? interpolate(seconds, [next[0] - 0.2, next[0]], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1) *
+    (end === undefined ? 1 : interpolate(seconds, [end, end + 0.35], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   const fadeLength = Math.min(24, length / 2);
   const edge = -8 + progress * (length + 16 + fadeLength);
   const edgeX = startX + ux * edge;
