@@ -22,22 +22,19 @@ const InstructionsFlow: React.FC = () => {
       </div>
 
       <div style={{ position: "absolute", left: 100, top: 570, width: 410, height: 315, padding: "23px 25px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 20, background: "var(--panel)" }}>
-        <div className="box-title" style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 1.5 }}>VARIABLE USER REQUEST</div>
-        <div style={{ marginTop: 14, color: "var(--accent)", fontSize: 21, fontWeight: 700, letterSpacing: 1 }}>THIS TIME</div>
-        <div style={{ marginTop: 7, fontSize: 30, lineHeight: 1.25, fontWeight: 700 }}>“Explain photosynthesis simply.”</div>
-        <div style={{ marginTop: 22, color: "var(--muted)", fontSize: 23, lineHeight: 1.3 }}>Next time: “Explain gravity simply.”</div>
+        <div className="box-title" style={{ color: "var(--muted)", fontSize: 19, fontWeight: 700, letterSpacing: 1.5 }}>USER REQUEST</div>
+        <div style={{ marginTop: 7, fontSize: 30, lineHeight: 1.25, fontWeight: 700 }}>“Explain photosynthesis.”</div>
       </div>
 
       <div className="strong-panel" style={{ position: "absolute", left: 565, top: 230, width: 550, height: 655, padding: 28, boxSizing: "border-box", borderRadius: 22, background: "var(--panel-strong)", color: "var(--text)", boxShadow: "0 12px 30px var(--shadow)" }}>
         <div className="box-title" style={{ color: "var(--accent)", fontSize: 24, fontWeight: 700, letterSpacing: 2 }}>HARNESS</div>
-        <div style={{ marginTop: 23, color: "var(--muted)", fontSize: 21, fontWeight: 700, letterSpacing: 1.5 }}>PUTS BOTH INTO THE REQUEST</div>
         <div style={{ position: "absolute", left: 28, top: 120, width: 494, height: 120, padding: "21px 22px", boxSizing: "border-box", border: "2px solid var(--accent)", borderRadius: 12, background: "var(--inset)", opacity: appear(1.9) }}>
           <div style={{ color: "var(--accent)", fontSize: 21, fontWeight: 700 }}>REUSABLE INSTRUCTIONS</div>
           <div style={{ marginTop: 8, color: "var(--text)", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 24 }}>writing-helper.md</div>
         </div>
         <div style={{ position: "absolute", left: 28, top: 365, width: 494, height: 120, padding: "21px 22px", boxSizing: "border-box", borderRadius: 12, background: "var(--panel)", color: "var(--text)", opacity: appear(3.2) }}>
-          <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700 }}>CURRENT REQUEST</div>
-          <div style={{ marginTop: 8, color: "var(--text)", fontSize: 26, fontWeight: 700 }}>Photosynthesis…</div>
+          <div style={{ color: "var(--muted)", fontSize: 21, fontWeight: 700 }}>USER REQUEST</div>
+          <div style={{ marginTop: 8, color: "var(--text)", fontSize: 26, fontWeight: 700 }}>Explain photosynthesis.</div>
         </div>
       </div>
 
