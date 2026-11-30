@@ -1,4 +1,4 @@
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill } from "remotion";
 
 const terms = [
   { title: "Model", reminder: "Predicts text from input" },
@@ -12,26 +12,20 @@ const terms = [
   { title: "Session", reminder: "Related turns and state" },
   { title: "Agents", reminder: "Roles, instructions, tools and context" },
   { title: "Agent Loop", reminder: "Try, check, and adjust" },
+  { title: "Skills", reminder: "Reusable instructions loaded on demand" },
   { title: "Hosted Harness", reminder: "A harness run as a service" },
 ];
 
-const RecapGrid: React.FC = () => {
-  const frame = useCurrentFrame();
-
-  return (
-    <div style={{ position: "absolute", left: 100, top: 305, width: 1400, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "15px 20px" }}>
-      {terms.map((term, index) => {
-        const start = index * 24;
-        return (
-          <div key={term.title} style={{ height: 112, padding: "17px 22px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 16, background: "var(--panel)", opacity: interpolate(frame, [start, start + 15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
-            <div style={{ color: "var(--accent)", fontSize: 28, fontWeight: 700 }}>{term.title}</div>
-            <div style={{ marginTop: 8, color: "var(--muted)", fontSize: 21 }}>{term.reminder}</div>
-          </div>
-        );
-      })}
-    </div>
-  );
-};
+const RecapGrid: React.FC = () => (
+  <div style={{ position: "absolute", left: 100, top: 275, width: 1400, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px 20px" }}>
+    {terms.map((term, index) => (
+      <div key={term.title} style={{ height: 100, padding: "14px 20px", boxSizing: "border-box", border: "2px solid var(--border)", borderRadius: 16, background: "var(--panel)", gridColumn: index === terms.length - 1 ? "2" : undefined }}>
+        <div style={{ color: "var(--accent)", fontSize: 27, fontWeight: 700 }}>{term.title}</div>
+        <div style={{ marginTop: 6, color: "var(--muted)", fontSize: 20 }}>{term.reminder}</div>
+      </div>
+    ))}
+  </div>
+);
 
 export const TerminologyRecapSlide: React.FC = () => (
   <AbsoluteFill style={{ background: "var(--slide)", color: "var(--text)", fontFamily: '"Arial", "Helvetica Neue", sans-serif' }}>
