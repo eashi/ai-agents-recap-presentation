@@ -24,12 +24,7 @@ export const IntroductionSlide: React.FC = () => (
     </div>
     <div style={{ display: "flex", flexDirection: "column", gap: 18, marginTop: 48 }}>
       <div>
-        <span style={{ color: "var(--muted)", fontSize: 24, fontWeight: 700, letterSpacing: 2, marginRight: 20 }}>BLOG</span>
-        <span style={{ color: "var(--accent)", fontSize: 80, fontWeight: 700 }}>emadashi.com</span>
-      </div>
-      <div>
-        <span style={{ color: "var(--muted)", fontSize: 24, fontWeight: 700, letterSpacing: 2, marginRight: 20 }}>LINKEDIN</span>
-        <span style={{ color: "var(--accent)", fontSize: 50, fontWeight: 700 }}>linkedin.com<span style={{ fontSize: 80, fontWeight: 700 }}>/in/emadashi</span></span>
+        <span style={{ color: "var(--accent)", fontSize: 100, fontWeight: 700 }}>emadashi.com</span>
       </div>
     </div>
   </AbsoluteFill>
