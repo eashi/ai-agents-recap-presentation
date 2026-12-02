@@ -33,3 +33,16 @@ npm run present
 ```
 
 Open the local address printed in the terminal. Use **Next** and **Previous** or the arrow/Page Up/Page Down keys to navigate. Click the slide or choose **Continue** to reveal animation steps; **Restart steps** replays them. The presentation also supports a light/dark theme switch and respects the operating system's reduced-motion preference.
+
+## Use a development container
+
+Install Docker and the Visual Studio Code **Dev Containers** extension, then open the repository folder in VS Code. Choose **Reopen in Container** from the Command Palette (or the prompt VS Code shows). The container uses Node.js 22 and runs `npm ci` in `video` when it is created.
+
+Once the container is ready, start the presentation from its integrated terminal:
+
+```bash
+cd video
+npm run present
+```
+
+Open the forwarded **Presentation** port (5173) when VS Code prompts you. To edit compositions in Remotion Studio instead, run `npm run dev` from `video`; open its forwarded **Remotion Studio** port (3000).
